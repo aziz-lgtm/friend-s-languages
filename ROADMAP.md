@@ -3,7 +3,7 @@
 This moves the site from hand-written static HTML to **Next.js (App Router) + React + TypeScript + Tailwind CSS**.
 The work is split into branches, and they are built **in the order below**. Each branch starts from an up-to-date `main` and is merged back into `main` before the next one begins.
 
-## Where the project is today
+## Starting point (the old site, now in `legacy/`)
 
 | What | Now |
 |---|---|
@@ -17,7 +17,7 @@ The work is split into branches, and they are built **in the order below**. Each
 ## Target stack
 
 - **Next.js** (latest), set up with the default **`create-next-app`** options: TypeScript, ESLint, **Tailwind CSS**, App Router, `@/*` import alias
-- **Static export** (`output: 'export'`): every page is pre-built, so it can be hosted anywhere with no server
+- **Static export** (`output: 'export'`): every page is pre-built, so it can be hosted anywhere with no server. Next.js does not support the starter's `cacheComponents` and `partialPrefetching` options with static export, so they are switched off
 - **Styling:** Tailwind classes in the components, with no separate CSS file per component. The site's colours (cream, ink, gold, muted, card, Turkish red…) become Tailwind theme colours in `app/globals.css`, each with a light and a dark value, so classes like `bg-card` or `text-tr-red` switch with the theme. Tailwind's `dark:` variant follows the theme toggle (`data-theme` on `<html>`), not only the system setting
 - **Font:** Poppins via `next/font`
 - **Content** stored as typed data (`.ts`), not markup, so all lessons share one set of components, and adding a language means adding data
@@ -66,8 +66,7 @@ data/
     tips/index.ts                     the four skills, and which have content
 public/audio/turkish/a1/, public/audio/turkish/a2/   mp3 files (to be added)
 scripts/extract-lessons.mjs           one-off: converts the old lesson HTML into data files
-postcss.config.mjs                    Tailwind's PostCSS plugin
-next.config.ts                        static export setting
+next.config.ts                        static export + Tailwind loader (@tailwindcss/turbopack)
 tsconfig.json, eslint.config.mjs, package.json
 ```
 
@@ -145,7 +144,7 @@ tsconfig.json, eslint.config.mjs, package.json
 
 ## Progress
 
-- [ ] 1. `chore/setup-nextjs`
+- [x] 1. `chore/setup-nextjs`
 - [ ] 2. `feat/theme-and-layout`
 - [ ] 3. `feat/content-data`
 - [ ] 4. `feat/home-page`
