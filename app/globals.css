@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Site colours (light + dark) are added in feat/theme-and-layout */
+
+@theme inline {
+  --font-sans: var(--font-poppins), sans-serif;
+}
