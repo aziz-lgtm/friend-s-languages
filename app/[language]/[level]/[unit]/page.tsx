@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AudioPlayer from "@/components/lesson/AudioPlayer";
+import EnglishToggle from "@/components/lesson/EnglishToggle";
 import LessonBanner from "@/components/lesson/LessonBanner";
 import LessonNote from "@/components/lesson/LessonNote";
 import LessonShell from "@/components/lesson/LessonShell";
@@ -40,8 +41,9 @@ export default async function LessonPage({ params }: PageProps<"/[language]/[lev
         label={language.ui.listen}
         unsupported={language.ui.audioUnsupported}
       />
-      <LessonNote note={lesson.note} />
-      <LessonStory language={language} lesson={lesson} />
+      <EnglishToggle intro={<LessonNote note={lesson.note} />}>
+        <LessonStory language={language} lesson={lesson} />
+      </EnglishToggle>
     </LessonShell>
   );
 }

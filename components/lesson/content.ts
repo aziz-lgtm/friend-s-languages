@@ -4,4 +4,6 @@ export const lessonContent = {
   pageTitle: (seriesName: string, episode: number, title: string) => `${seriesName} ${episode}: ${title}`,
   /** Where a lesson's recording lives, under public/ */
   audioSrc: (languageSlug: string, levelSlug: string, file: string) => `/audio/${languageSlug}/${levelSlug}/${file}`,
+  hideEnglish: "Hide English",
+  showEnglish: "Show English",
 };
