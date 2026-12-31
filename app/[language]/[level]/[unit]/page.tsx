@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AudioPlayer from "@/components/lesson/AudioPlayer";
 import EnglishToggle from "@/components/lesson/EnglishToggle";
 import LessonBanner from "@/components/lesson/LessonBanner";
+import LessonCounter from "@/components/lesson/LessonCounter";
 import LessonNote from "@/components/lesson/LessonNote";
 import LessonShell from "@/components/lesson/LessonShell";
 import LessonStory from "@/components/lesson/LessonStory";
@@ -44,6 +45,7 @@ export default async function LessonPage({ params }: PageProps<"/[language]/[lev
       <EnglishToggle intro={<LessonNote note={lesson.note} />}>
         <LessonStory language={language} lesson={lesson} />
       </EnglishToggle>
+      <LessonCounter counterKey={lesson.counterKey} title={language.ui.counterTitle} />
     </LessonShell>
   );
 }

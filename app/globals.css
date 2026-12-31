@@ -41,6 +41,8 @@
   --lang-soft: var(--glow-gold);
   --lang-glow: var(--glow-gold);
   --lang-banner: linear-gradient(135deg, var(--gold) 0%, var(--gold) 100%);
+  --lang-counter: linear-gradient(150deg, var(--gold), var(--soft-text));
+  --lang-counter-ink: var(--ink);
 
   /* The floating menu button and panel line up with the 820px page column */
   --menu-top: calc(12px + 2.1rem + 8px);
@@ -87,6 +89,9 @@
   --lang-glow: var(--glow-red);
   /* Lesson banner: the same in both themes, as on the old site */
   --lang-banner: linear-gradient(135deg, #e30a17 0%, #a90c16 100%);
+  /* Lesson counter body and its +1 text, also fixed */
+  --lang-counter: linear-gradient(150deg, #e30a17, #8c0a13);
+  --lang-counter-ink: #8c0a13;
 }
 
 /*

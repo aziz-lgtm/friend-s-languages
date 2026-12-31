@@ -6,4 +6,9 @@ export const lessonContent = {
   audioSrc: (languageSlug: string, levelSlug: string, file: string) => `/audio/${languageSlug}/${levelSlug}/${file}`,
   hideEnglish: "Hide English",
   showEnglish: "Show English",
+  counterHint: "Tap the button each time you finish the lesson.",
+  addOne: "Add one",
+  undo: "Undo",
+  reset: "Reset",
+  resetConfirm: "Reset the count to 0?",
 };
