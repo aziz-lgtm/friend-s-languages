@@ -1,36 +1,151 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Koe
 
-## Getting Started
+**Learn a language the way people really speak it, from your first words to B2.**
 
-First, run the development server:
+Koe is a free, open-source website for learning languages through short dialog stories. Every lesson is a scene from everyday life: a first day at school, shopping, a family dinner, a trip. You read along, listen, hide the translation when you're ready, and pick up new words one lesson at a time.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## The mission
+
+Koe aims to take a learner from zero to **B2**, the level where you can follow the main ideas of complex speech and text and hold a conversation with native speakers with some fluency.
+
+Getting there takes a lot of good material: dialogs at every level, clear tips, audio, and eventually many languages. No single person can write all of that. That's why Koe is open source. Anyone can help, whether you're a native speaker, a teacher, a learner who spotted a mistake, a voice for the audio, or a developer.
+
+## How a lesson works
+
+- **A story, not a word list.** Each lesson is a dialog between recurring characters, so learners follow people they know from lesson to lesson.
+- **The line-by-line translation can be hidden.** Read with the English first, then hide it and test yourself.
+- **Every line is labelled.** A tag shows its level (A1–B2) and the grammar it uses, such as `-(I)yor` or `-mAk istemek`, so learners see the structures they are meeting.
+- **Key words stand out.** Words from the core vocabulary list are in bold.
+- **Narrated audio** for every dialog. Recordings are still being added.
+- **A practice counter** remembers how many times you've studied each lesson, saved in your browser.
+- **Tips by skill:** Pronunciation & Speaking, Reading, Writing and Listening.
+
+## What's available now
+
+| Language | Lessons | Tips |
+|---|---|---|
+| Turkish | 12 dialogs from the "Elif ile Yusuf" series (11 in the A1 section, 1 in A2), with grammar from A1 up to B2 | Pronunciation & Speaking (3 tips). Reading, Writing and Listening are waiting for content |
+
+## Project status
+
+Koe is moving from hand-written HTML pages to a **Next.js** app. The work happens one branch at a time, in the order listed in **[ROADMAP.md](ROADMAP.md)**, which also tracks progress.
+
+Until the move is finished, the complete working site is in [`legacy/`](legacy/). Open `legacy/index.html` in a browser to use it.
+
+## Architecture
+
+### Overview
+
+- **Next.js 16** (App Router) with **React 19** and **TypeScript**
+- **Static export.** `npm run build` turns every page into plain HTML in `out/`. There is no server, no database and no user accounts, so the site can be hosted for free almost anywhere (GitHub Pages, Netlify, Vercel…). The little that is personal, like the light/dark theme and practice counts, is kept in the browser's `localStorage`.
+- **Content is data, not markup.** Lessons, characters and tips are typed TypeScript objects in `data/<language>/`. Pages never hard-code lesson text. Adding a lesson means adding a data file. Adding a language means adding a folder and one entry in `data/languages.ts`.
+- **One set of components for every language.** The same lesson, tips and card components render Turkish today and any language added later.
+- **Tailwind CSS 4.** The site's colours are theme tokens in `app/globals.css`, each with a light and a dark value. Dark mode follows the theme toggle.
+
+```mermaid
+flowchart LR
+  data["data/<br/>languages, lessons,<br/>characters, tips"] --> routes["app/<br/>routes with<br/>generateStaticParams"]
+  routes --> components["components/<br/>shared UI"]
+  components --> build["npm run build"]
+  build --> out["out/<br/>static HTML, CSS, JS"]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+At build time, every route asks the data which pages exist (every language, level, lesson and skill). Next.js then renders each one to a static HTML file.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| URL | Page |
+|---|---|
+| `/` | Language picker |
+| `/turkish` | A language's home: level cards and a Tips card |
+| `/turkish/a1` | The lessons in one level |
+| `/turkish/a1/unit-1` | A lesson |
+| `/turkish/tips` | The four skill cards |
+| `/turkish/tips/pronunciation` | Tips for one skill |
 
-## Learn More
+### Folder structure
 
-To learn more about Next.js, take a look at the following resources:
+This is the target layout. Parts of it arrive branch by branch, as listed in the roadmap.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/                         routes (page files stay thin: they only compose components)
+  layout.tsx                 font, theme, nav, footer
+  globals.css                Tailwind + theme colours (light/dark)
+  page.tsx                   /
+  [language]/page.tsx        /turkish
+  [language]/[level]/…       unit lists and lessons
+  [language]/tips/…          skill cards and tips pages
+components/                  one component per file, grouped by feature
+  ui/  home/  language/  level/  lesson/  tips/
+data/
+  types.ts                   shared types: Language, Lesson, Scene, Line, Tip…
+  languages.ts               the list of languages
+  turkish/                   everything for one language in one folder
+    characters.ts
+    lessons/a1/unit-1.ts …
+    tips/
+public/audio/turkish/…       lesson recordings (mp3)
+legacy/                      the old HTML site, removed when the move is done
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### A lesson as data
 
-## Deploy on Vercel
+A dialog line looks roughly like this. The final types are written in the `feat/content-data` branch.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```ts
+{
+  speaker: "yusuf",
+  text: "**İyiyim**, **teşekkür ederim**. Benim **ismim** Yusuf.",
+  translation: "I'm fine, thank you. My name is Yusuf.",
+  grammar: { level: "A1", note: "possessives" },
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`**double asterisks**` mark core vocabulary and are rendered in bold. Speakers, with their name, initial and avatar colour, are defined once per language in `characters.ts`.
+
+## Getting started
+
+You need **Node.js 20.9 or newer**.
+
+```bash
+npm install
+npm run dev      # start the site at http://localhost:3000
+npm run lint     # check the code
+npm run build    # build the static site into out/
+```
+
+## Contributing
+
+Every contribution moves the mission forward, big or small.
+
+### Ways to help
+
+- **Write content.** New dialogs, more levels, or tips for Reading, Writing and Listening (those pages are waiting).
+- **Check the language.** Fix translations, grammar labels or unnatural phrasing. Native speakers and teachers are especially welcome.
+- **Record audio.** Narrate a dialog so learners can listen along.
+- **Bring a new language.** Start with a few dialogs and the language entry.
+- **Write code.** Pick up the next branch in [ROADMAP.md](ROADMAP.md), fix a bug, or improve accessibility and design.
+- **Report problems.** Open an issue for anything wrong, from a typo to a broken page.
+
+### Workflow
+
+1. **Open or comment on an issue** to say what you'll work on, so two people don't do the same thing.
+2. **Fork the repo and create a branch** from `main`, named by type: `feat/…`, `fix/…`, `content/…` or `docs/…`.
+3. **Keep the change focused.** One feature, one fix or one lesson per pull request.
+4. **Check before you push:** `npm run lint` and `npm run build` must both pass.
+5. **Open a pull request** that explains what changed and why. For content, say which language and level it targets.
+
+### Code conventions
+
+- TypeScript everywhere.
+- One component per `.tsx` file, inside `components/<feature>/`. Generic pieces go in `components/ui/`.
+- Data and types live in `.ts` files under `data/`, never inside components.
+- `page.tsx` files stay thin: they load data and compose components.
+- Style with Tailwind classes and the theme colours from `globals.css`, not separate CSS files.
+
+### Content guidelines
+
+- Write dialogs the way people really talk, not textbook sentences.
+- Every line needs a translation and a grammar tag with its CEFR level (A1, A2, B1 or B2).
+- Mark core vocabulary in bold with `**…**`.
+- Keep characters consistent with earlier lessons in the same series.

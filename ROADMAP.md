@@ -130,7 +130,8 @@ tsconfig.json, eslint.config.mjs, package.json
 
 ### 11. `chore/cleanup-and-release`
 - Delete `legacy/`
-- Add `not-found.tsx`, page metadata, and a README (how to run it, how to add a lesson, a language or tips, where audio files go)
+- Add `not-found.tsx` and page metadata
+- Update the README to match the finished app: how to add a lesson, a language or tips, and where audio files go
 - Final `npm run lint` and `npm run build`, then check the exported site
 - **Done when:** the build is clean and no old HTML is left
 
