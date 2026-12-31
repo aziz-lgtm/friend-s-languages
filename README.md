@@ -38,7 +38,7 @@ Until the move is finished, the complete working site is in [`legacy/`](legacy/)
 
 - **Next.js 16** (App Router) with **React 19** and **TypeScript**
 - **Static export.** `npm run build` turns every page into plain HTML in `out/`. There is no server, no database and no user accounts, so the site can be hosted for free almost anywhere (GitHub Pages, Netlify, Vercel…). The little that is personal, like the light/dark theme and practice counts, is kept in the browser's `localStorage`.
-- **Content is data, not markup.** Lessons, characters and tips are typed TypeScript objects in `data/<language>/`. Pages never hard-code lesson text. Adding a lesson means adding a data file. Adding a language means adding a folder and one entry in `data/languages.ts`.
+- **Content is data, not markup.** Lessons, characters and tips are typed TypeScript objects in `data/<language>/`. Pages never hard-code lesson text. Adding a lesson means adding a data file. Adding a language means adding a folder and registering it in `data/languages.ts` and `data/content.ts`.
 - **One set of components for every language.** The same lesson, tips and card components render Turkish today and any language added later.
 - **Tailwind CSS 4.** The site's colours are theme tokens in `app/globals.css`, each with a light and a dark value. Dark mode follows the theme toggle.
 
@@ -80,29 +80,43 @@ components/                  one component per file, grouped by feature
 lib/                         small helpers, e.g. the theme script
 data/
   types.ts                   shared types: Language, Lesson, Scene, Line, Tip…
-  languages.ts               the list of languages
+  languages.ts               light list of languages (for the menu)
+  content.ts                 every language's full content + lookup helpers
   turkish/                   everything for one language in one folder
-    characters.ts
-    lessons/a1/unit-1.ts …
-    tips/
+    info.ts                  names, language code, tagline, description
+    index.ts                 the whole language: series, UI text, characters, levels, skills
+    characters.ts            the speakers
+    lessons/a1/unit-1.ts …   one file per lesson
+    tips/                    tips per skill
 public/audio/turkish/…       lesson recordings (mp3)
+scripts/extract-lessons.mjs  one-off converter from the old HTML lessons
 legacy/                      the old HTML site, removed when the move is done
 ```
 
 ### A lesson as data
 
-A dialog line looks roughly like this. The final types are written in the `feat/content-data` branch.
+Two dialog lines from `data/turkish/lessons/a1/unit-1.ts`:
 
 ```ts
 {
   speaker: "yusuf",
-  text: "**İyiyim**, **teşekkür ederim**. Benim **ismim** Yusuf.",
-  translation: "I'm fine, thank you. My name is Yusuf.",
+  text: "**İyiyim**, **teşekkür ederim**. Benim **ismim** Yusuf. **Bu** da nişanlım Elif.",
+  translation: "I’m fine, thank you. My name is Yusuf. And this is my fiancée, Elif.",
   grammar: { level: "A1", note: "possessives" },
-}
+},
+{
+  speaker: "ogretmen",
+  text: "Yusuf Bey, **nerede** Türkçe **konuşuyorsunuz**?",
+  translation: "Yusuf Bey, where do you speak Turkish?",
+  grammar: { level: "A1", note: "-(I)yor", pattern: true },
+},
 ```
 
-`**double asterisks**` mark core vocabulary and are rendered in bold. Speakers, with their name, initial and avatar colour, are defined once per language in `characters.ts`.
+- `**double asterisks**` mark core vocabulary and are rendered in bold.
+- `pattern: true` marks a grammar note that is a suffix pattern, shown in a code font.
+- `speaker` must be one of the language's characters (name, initial and avatar colour, defined once in `characters.ts`). TypeScript rejects a misspelled speaker or an unknown level.
+
+All the shapes are defined in [`data/types.ts`](data/types.ts).
 
 ## Getting started
 

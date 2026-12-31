@@ -1,10 +1,15 @@
+import { languages } from "./languages";
+
 export type NavLink = {
   href: string;
   label: string;
 };
 
-// Links in the site menu. Each new language adds one.
+// Links in the site menu: Home, then one per language
 export const navLinks: NavLink[] = [
   { href: "/", label: "Home" },
-  { href: "/turkish", label: "Turkish Lessons" },
+  ...languages.map((language) => ({
+    href: `/${language.slug}`,
+    label: `${language.name} Lessons`,
+  })),
 ];
