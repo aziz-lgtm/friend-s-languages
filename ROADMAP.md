@@ -52,12 +52,12 @@ components/                           every component styled with Tailwind class
   home/      HomeHero, LanguageList, LanguageCard, content.ts
   language/  LanguageHero, SectionList, SectionCard, CardStack, content.ts
   level/     UnitList (unit cards reuse SectionCard), content.ts
-  lesson/    LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
-             Scene, DialogLine, LessonCounter
+  lesson/    LessonShell, TilePattern, LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
+             LessonStory, Scene, DialogLine, GrammarTag, LessonCounter, content.ts
   tips/      SkillGrid, SkillCard, SkillIcon, SkillTips, TipArticle, TipExample, ComingSoon, content.ts
 lib/
   theme.ts                            theme storage key + the script that applies the theme before first paint
-  page-data.ts                        finds the language, level or skill a URL points to, or shows the 404 page
+  page-data.ts                        finds the language, level, lesson or skill a URL points to, or shows the 404 page
 data/
   types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
   navigation.ts                       links in the site menu (Home + one per language)
@@ -134,6 +134,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - `LessonBanner`, `AudioPlayer` (same settings: loop, no download, `preload="none"`), `LessonNote`, `Scene` (title + English subtitle), `DialogLine` (avatar, bubble, name, Turkish, English, grammar tag; the learner, Yusuf, speaks from the right), `TulipRow`
 - Per-page `<title>` from the lesson data
 - **Done when:** each of the 12 lessons matches its legacy page side by side, in both themes and on a phone-width screen
+- **Result:** 25,110 of 25,120 measurements match the old pages (12 lessons; light, dark, 1400px, 601px, 600px and 375px; every line, avatar, bubble, grammar tag and scene title). The 10 that differ are the seller (`satici`) avatar in A1 unit 10, now teal as decided below. The toggle and the counter (branches 9 and 10) were left out of the comparison. One change on purpose: the old lesson pages pushed the menu bar 48px lower than on the other pages; it now stays in the same place on every page, and the card starts 2–3px higher
 
 ### 9. `feat/english-toggle`
 - `EnglishToggle`: sticky "Hide English / Show English" button that hides every English line and scene subtitle on the page
@@ -168,7 +169,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 5. `feat/language-page`
 - [x] 6. `feat/tips-pages`
 - [x] 7. `feat/level-pages`
-- [ ] 8. `feat/lesson-page`
+- [x] 8. `feat/lesson-page`
 - [ ] 9. `feat/english-toggle`
 - [ ] 10. `feat/lesson-counter`
 - [ ] 11. `chore/cleanup-and-release`

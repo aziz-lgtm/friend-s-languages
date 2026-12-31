@@ -9,7 +9,7 @@ export default function HomeHero() {
       <h1 className="mb-4 text-[clamp(1.9rem,5.5vw,2.8rem)] font-semibold leading-[1.2] tracking-[0.01em]">
         {homeContent.title}
       </h1>
-      <p className="mx-auto max-w-[560px] text-[1.05rem] text-muted">{homeContent.intro}</p>
+      <p className="mx-auto max-w-140 text-[1.05rem] text-muted">{homeContent.intro}</p>
     </header>
   );
 }

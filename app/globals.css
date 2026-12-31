@@ -40,6 +40,7 @@
   --lang-dark: var(--ink);
   --lang-soft: var(--glow-gold);
   --lang-glow: var(--glow-gold);
+  --lang-banner: linear-gradient(135deg, var(--gold) 0%, var(--gold) 100%);
 
   /* The floating menu button and panel line up with the 820px page column */
   --menu-top: calc(12px + 2.1rem + 8px);
@@ -72,7 +73,8 @@
 
 /*
   Each language's colours: lang (main), lang-dark (headings), lang-soft (pale fill)
-  and lang-glow (page background glow). Used through bg-lang, text-lang-dark…
+  lang-glow (page background glow) and lang-banner (lesson banner). Used through
+  bg-lang, text-lang-dark…
   They apply inside any element with data-language="<slug>" (a card on the home page),
   and to the whole page while that language's section is open (see below).
   A new language adds one rule like this.
@@ -83,6 +85,8 @@
   --lang-dark: var(--tr-red-dark);
   --lang-soft: var(--tr-red-soft);
   --lang-glow: var(--glow-red);
+  /* Lesson banner: the same in both themes, as on the old site */
+  --lang-banner: linear-gradient(135deg, #e30a17 0%, #a90c16 100%);
 }
 
 /*

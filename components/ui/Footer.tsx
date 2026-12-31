@@ -7,7 +7,7 @@ type FooterProps = {
 // Each page sets its own footer text, as on the old site
 export default function Footer({ children }: FooterProps) {
   return (
-    <footer className="p-[18px] text-center text-[0.8rem] tracking-[0.05em] text-muted">
+    <footer className="p-4.5 text-center text-[0.8rem] tracking-wider text-muted">
       {children}
     </footer>
   );

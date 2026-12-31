@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import AudioPlayer from "@/components/lesson/AudioPlayer";
+import LessonBanner from "@/components/lesson/LessonBanner";
+import LessonNote from "@/components/lesson/LessonNote";
+import LessonShell from "@/components/lesson/LessonShell";
+import LessonStory from "@/components/lesson/LessonStory";
+import { lessonContent } from "@/components/lesson/content";
+import { requireLanguage, requireLesson, requireLevel } from "@/lib/page-data";
+
+// One page per lesson: every level and unit of each language (the language comes from the parent layout)
+export function generateStaticParams({ params }: { params: { language: string } }) {
+  return requireLanguage(params.language).levels.flatMap((level) =>
+    level.lessons.map((lesson) => ({ level: level.slug, unit: lesson.slug })),
+  );
+}
+
+// Any other level or unit is a 404
+export const dynamicParams = false;
+
+async function loadLesson(params: PageProps<"/[language]/[level]/[unit]">["params"]) {
+  const { language: languageSlug, level: levelSlug, unit } = await params;
+  const language = requireLanguage(languageSlug);
+  const level = requireLevel(language, levelSlug);
+  return { language, level, lesson: requireLesson(level, unit) };
+}
+
+export async function generateMetadata({ params }: PageProps<"/[language]/[level]/[unit]">): Promise<Metadata> {
+  const { language, lesson } = await loadLesson(params);
+  return { title: lessonContent.pageTitle(language.series.name, lesson.episode, lesson.title) };
+}
+
+export default async function LessonPage({ params }: PageProps<"/[language]/[level]/[unit]">) {
+  const { language, level, lesson } = await loadLesson(params);
+
+  return (
+    <LessonShell footer={language.series.footer} languageCode={language.code}>
+      <LessonBanner language={language} lesson={lesson} />
+      <AudioPlayer
+        src={lessonContent.audioSrc(language.slug, level.slug, lesson.audio)}
+        label={language.ui.listen}
+        unsupported={language.ui.audioUnsupported}
+      />
+      <LessonNote note={lesson.note} />
+      <LessonStory language={language} lesson={lesson} />
+    </LessonShell>
+  );
+}
