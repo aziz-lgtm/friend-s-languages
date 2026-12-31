@@ -40,6 +40,7 @@ app/
   layout.tsx                          root layout: font, theme, nav, footer
   globals.css                         Tailwind import + theme colours (light/dark) + dark variant
   page.tsx                            /                      language picker
+  [language]/layout.tsx               builds one set of pages per language; marks the section so it takes the language colour
   [language]/page.tsx                 /turkish               A1, A2, Tips cards
   [language]/[level]/page.tsx         /turkish/a1            unit list
   [language]/[level]/[unit]/page.tsx  /turkish/a1/unit-1     lesson
@@ -49,13 +50,14 @@ app/
 components/                           every component styled with Tailwind classes
   ui/        SiteNav, ThemeToggle, Footer, BackLink, CrescentStar, LanguageEmblem, TulipRow
   home/      HomeHero, LanguageList, LanguageCard, content.ts
-  language/  LanguageHero, SectionCard
+  language/  LanguageHero, SectionList, SectionCard, content.ts
   level/     UnitCard
   lesson/    LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
              Scene, DialogLine, LessonCounter
   tips/      SkillCard, TipArticle, TipExample, ComingSoon
 lib/
   theme.ts                            theme storage key + the script that applies the theme before first paint
+  page-data.ts                        finds the content a URL points to, or shows the 404 page
 data/
   types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
   navigation.ts                       links in the site menu (Home + one per language)
@@ -113,6 +115,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - Hero, then three `SectionCard`s: Turkish A1, Turkish A2, Tips
 - Every page under `/turkish` switches the accent colour and background glow to Turkish red
 - **Done when:** the page matches `legacy/turkish/index.html` and each card opens the right page
+- **Result:** same positions, sizes and colours as the old page in light, dark and phone views. The red switch is pure CSS (`:has()` on `<html>`), so it is right from the first paint and also when moving between pages without a reload. The cards link to `/turkish/a1`, `/turkish/a2` and `/turkish/tips`, which branches 6 and 7 build
 
 ### 6. `feat/tips-pages`
 - `/[language]/tips`: the four `SkillCard`s (Pronunciation & Speaking, Reading, Writing, Listening), each opening its own page
@@ -160,7 +163,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 2. `feat/theme-and-layout`
 - [x] 3. `feat/content-data`
 - [x] 4. `feat/home-page`
-- [ ] 5. `feat/language-page`
+- [x] 5. `feat/language-page`
 - [ ] 6. `feat/tips-pages`
 - [ ] 7. `feat/level-pages`
 - [ ] 8. `feat/lesson-page`
