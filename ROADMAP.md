@@ -50,14 +50,14 @@ app/
 components/                           every component styled with Tailwind classes
   ui/        SiteNav, ThemeToggle, PageShell, Footer, BackLink, RichText, CrescentStar, LanguageEmblem, TulipRow
   home/      HomeHero, LanguageList, LanguageCard, content.ts
-  language/  LanguageHero, SectionList, SectionCard, content.ts
-  level/     UnitCard
+  language/  LanguageHero, SectionList, SectionCard, CardStack, content.ts
+  level/     UnitList (unit cards reuse SectionCard), content.ts
   lesson/    LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
              Scene, DialogLine, LessonCounter
   tips/      SkillGrid, SkillCard, SkillIcon, SkillTips, TipArticle, TipExample, ComingSoon, content.ts
 lib/
   theme.ts                            theme storage key + the script that applies the theme before first paint
-  page-data.ts                        finds the language or skill a URL points to, or shows the 404 page
+  page-data.ts                        finds the language, level or skill a URL points to, or shows the 404 page
 data/
   types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
   navigation.ts                       links in the site menu (Home + one per language)
@@ -127,6 +127,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - `/[language]/[level]` for `a1` and `a2`
 - The unit list is built from the lesson data, so titles always match the lessons (this fixes the "Elif ile Yusuf 11" label on A2)
 - **Done when:** `/turkish/a1` lists 11 units, `/turkish/a2` lists 1, and every card opens the right lesson
+- **Result:** both pages match `legacy/turkish/unit-a1/` and `unit-a2/` in light, dark and phone views. Cards are numbered from 1 within each level, so the A2 card now reads "1 · Elif ile Yusuf 1" (it said 11). The cards link to `/turkish/<level>/unit-N`, which branch 8 builds
 
 ### 8. `feat/lesson-page`
 - `/[language]/[level]/[unit]` for all 12 lessons
@@ -166,7 +167,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 4. `feat/home-page`
 - [x] 5. `feat/language-page`
 - [x] 6. `feat/tips-pages`
-- [ ] 7. `feat/level-pages`
+- [x] 7. `feat/level-pages`
 - [ ] 8. `feat/lesson-page`
 - [ ] 9. `feat/english-toggle`
 - [ ] 10. `feat/lesson-counter`
