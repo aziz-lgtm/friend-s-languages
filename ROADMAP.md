@@ -58,6 +58,7 @@ components/                           every component styled with Tailwind class
 lib/
   theme.ts                            theme storage key + the script that applies the theme before first paint
   page-data.ts                        finds the language, level, lesson or skill a URL points to, or shows the 404 page
+  lesson-count.ts                     reads and saves a lesson's study count in localStorage, shared across tabs
 data/
   types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
   navigation.ts                       links in the site menu (Home + one per language)
@@ -145,6 +146,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - `LessonCounter`: +1, Undo, and Reset (asks for confirmation)
 - Keeps the old `localStorage` keys (`lesson-count:elif-ile-yusuf-…`), so counts carry over when the new site runs on the same address as the old one
 - **Done when:** counts survive a reload and each lesson keeps its own count
+- **Result:** on all 12 lessons the counter measures the same as the old one (light, dark, four widths). Tested in Chrome: +1 saves to the old key and survives a reload, Undo stops at 0, Reset asks first, each lesson has its own count, and a second open tab updates too. The count is read with `useSyncExternalStore` (`lib/lesson-count.ts`), so the server page shows 0 and the saved count appears without a hydration warning
 
 ### 11. `chore/cleanup-and-release`
 - Delete `legacy/`
@@ -172,7 +174,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 7. `feat/level-pages`
 - [x] 8. `feat/lesson-page`
 - [x] 9. `feat/english-toggle`
-- [ ] 10. `feat/lesson-counter`
+- [x] 10. `feat/lesson-counter`
 - [ ] 11. `chore/cleanup-and-release`
 
 ## Decisions made in this plan (easy to change)
