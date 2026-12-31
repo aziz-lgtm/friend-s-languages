@@ -35,7 +35,7 @@ export default function DialogLine({ line, speaker }: DialogLineProps) {
         <div>
           <RichText text={line.text} strongClassName="font-semibold" />
         </div>
-        <div lang="en" className="mt-1.5 text-[0.88rem] leading-[1.6] text-soft-text">
+        <div lang="en" className="mt-1.5 text-[0.88rem] leading-[1.6] text-soft-text in-data-[english=hidden]:hidden">
           {line.translation}
         </div>
         <GrammarTag grammar={line.grammar} />

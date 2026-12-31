@@ -14,7 +14,7 @@ export default function Scene({ scene, language }: SceneProps) {
         {scene.title}
       </h2>
       {scene.translation && (
-        <div lang="en" className="mt-1.5 text-center text-[0.88rem] leading-[1.6] text-soft-text">
+        <div lang="en" className="mt-1.5 text-center text-[0.88rem] leading-[1.6] text-soft-text in-data-[english=hidden]:hidden">
           {scene.translation}
         </div>
       )}

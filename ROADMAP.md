@@ -139,6 +139,7 @@ tsconfig.json, eslint.config.mjs, package.json
 ### 9. `feat/english-toggle`
 - `EnglishToggle`: sticky "Hide English / Show English" button that hides every English line and scene subtitle on the page
 - **Done when:** the toggle works on every lesson and stays reachable while scrolling
+- **Result:** on all 12 lessons the button, and the page with English hidden, measure the same as the old pages (light, dark, four widths); it stays 12px from the top while scrolling. Hiding is pure CSS (`in-data-[english=hidden]:hidden`), so the lesson text stays server-rendered
 
 ### 10. `feat/lesson-counter`
 - `LessonCounter`: +1, Undo, and Reset (asks for confirmation)
@@ -170,7 +171,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 6. `feat/tips-pages`
 - [x] 7. `feat/level-pages`
 - [x] 8. `feat/lesson-page`
-- [ ] 9. `feat/english-toggle`
+- [x] 9. `feat/english-toggle`
 - [ ] 10. `feat/lesson-counter`
 - [ ] 11. `chore/cleanup-and-release`
 
