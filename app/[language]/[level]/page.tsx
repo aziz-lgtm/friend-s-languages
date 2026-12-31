@@ -21,7 +21,7 @@ async function loadLevel(params: PageProps<"/[language]/[level]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/[language]/[level]">): Promise<Metadata> {
   const { language } = await loadLevel(params);
-  return { title: `${languageContent.title(language.name)} — Koe` };
+  return { title: `${languageContent.title(language.name)} — Koe`, description: language.description };
 }
 
 export default async function LevelPage({ params }: PageProps<"/[language]/[level]">) {

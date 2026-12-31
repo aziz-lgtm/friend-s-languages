@@ -12,8 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Not app code: the old HTML site, and a VS Code extension's runtime files
-    "legacy/**",
+    // Not app code: a VS Code extension's runtime files
     ".github/modernize/**",
   ]),
 ]);

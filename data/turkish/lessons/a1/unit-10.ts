@@ -1,4 +1,3 @@
-// Generated from legacy/turkish/unit-a1/unit-10.html by scripts/extract-lessons.mjs
 import type { Lesson } from "@/data/types";
 import type { TurkishSpeaker } from "../../characters";
 

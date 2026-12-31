@@ -7,7 +7,7 @@ import { requireLanguage } from "@/lib/page-data";
 
 export async function generateMetadata({ params }: PageProps<"/[language]">): Promise<Metadata> {
   const language = requireLanguage((await params).language);
-  return { title: `${languageContent.title(language.name)} — Koe` };
+  return { title: `${languageContent.title(language.name)} — Koe`, description: language.description };
 }
 
 export default async function LanguagePage({ params }: PageProps<"/[language]">) {
