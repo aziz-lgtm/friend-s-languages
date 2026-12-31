@@ -108,6 +108,8 @@ A dialog line looks roughly like this. The final types are written in the `feat/
 You need **Node.js 20.9 or newer**.
 
 ```bash
+git clone https://github.com/aziz-lgtm/friend-s-languages.git
+cd friend-s-languages
 npm install
 npm run dev      # start the site at http://localhost:3000
 npm run lint     # check the code
@@ -125,11 +127,11 @@ Every contribution moves the mission forward, big or small.
 - **Record audio.** Narrate a dialog so learners can listen along.
 - **Bring a new language.** Start with a few dialogs and the language entry.
 - **Write code.** Pick up the next branch in [ROADMAP.md](ROADMAP.md), fix a bug, or improve accessibility and design.
-- **Report problems.** Open an issue for anything wrong, from a typo to a broken page.
+- **Report problems.** [Open an issue](https://github.com/aziz-lgtm/friend-s-languages/issues) for anything wrong, from a typo to a broken page.
 
 ### Workflow
 
-1. **Open or comment on an issue** to say what you'll work on, so two people don't do the same thing.
+1. **Open or comment on an [issue](https://github.com/aziz-lgtm/friend-s-languages/issues)** to say what you'll work on, so two people don't do the same thing.
 2. **Fork the repo and create a branch** from `main`, named by type: `feat/…`, `fix/…`, `content/…` or `docs/…`.
 3. **Keep the change focused.** One feature, one fix or one lesson per pull request.
 4. **Check before you push:** `npm run lint` and `npm run build` must both pass.
@@ -149,3 +151,7 @@ Every contribution moves the mission forward, big or small.
 - Every line needs a translation and a grammar tag with its CEFR level (A1, A2, B1 or B2).
 - Mark core vocabulary in bold with `**…**`.
 - Keep characters consistent with earlier lessons in the same series.
+
+## License
+
+Koe is licensed under the [Apache License 2.0](LICENSE). By contributing, you agree that your contributions are licensed under the same terms.
