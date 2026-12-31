@@ -1,19 +1,17 @@
+import HomeHero from "@/components/home/HomeHero";
+import LanguageList from "@/components/home/LanguageList";
+import { homeContent } from "@/components/home/content";
 import Footer from "@/components/ui/Footer";
+import { allLanguages } from "@/data/content";
 
-// Placeholder until feat/home-page builds the language picker
 export default function HomePage() {
   return (
     <>
-      <main className="mx-auto flex w-full max-w-page flex-1 flex-col items-center justify-center gap-3 px-4 py-16 text-center">
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-muted">
-          Welcome to Koe
-        </p>
-        <h1 className="text-3xl font-semibold">The place for learning languages</h1>
-        <p className="text-muted">
-          The new site is being built. Türkçe dersleri yakında burada.
-        </p>
+      <main className="mx-auto mt-6 mb-20 w-full max-w-page px-4">
+        <HomeHero />
+        <LanguageList languages={allLanguages} />
       </main>
-      <Footer>Koe · The place for learning languages</Footer>
+      <Footer>{homeContent.footer}</Footer>
     </>
   );
 }

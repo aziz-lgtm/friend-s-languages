@@ -19,6 +19,7 @@
   --soft-text: #5a4a30;
   --tr-red: #e30a17;
   --tr-red-dark: #a90c16;
+  --tr-red-soft: rgba(227, 10, 23, 0.08);
   --bubble-me: #fbe6e1;
   --bubble-me-border: rgba(169, 12, 22, 0.18);
   --audio-border: rgba(201, 162, 75, 0.4);
@@ -33,6 +34,10 @@
   --accent: var(--gold);
   --accent-text: var(--ink);
   --glow: var(--glow-gold);
+
+  /* A language's own colour (lang) and a pale version of it (lang-soft); see [data-language] below */
+  --lang: var(--gold);
+  --lang-soft: var(--glow-gold);
 
   /* The floating menu button and panel line up with the 820px page column */
   --menu-top: calc(12px + 2.1rem + 8px);
@@ -51,6 +56,7 @@
   --soft-text: #dcccac;
   --tr-red: #ff5346;
   --tr-red-dark: #ff9284;
+  --tr-red-soft: rgba(255, 83, 70, 0.14);
   --bubble-me: #3a1f1a;
   --bubble-me-border: rgba(255, 146, 132, 0.22);
   --audio-border: rgba(227, 183, 104, 0.3);
@@ -60,6 +66,12 @@
   --shadow-page-near: rgba(0, 0, 0, 0.35);
   --glow-gold: rgba(227, 183, 104, 0.1);
   --glow-red: rgba(227, 10, 23, 0.18);
+}
+
+/* Each language's colour. Any element with data-language="<slug>" uses it through bg-lang, text-lang… */
+[data-language="turkish"] {
+  --lang: var(--tr-red);
+  --lang-soft: var(--tr-red-soft);
 }
 
 @theme inline {
@@ -76,6 +88,9 @@
   --color-soft-text: var(--soft-text);
   --color-tr-red: var(--tr-red);
   --color-tr-red-dark: var(--tr-red-dark);
+  --color-tr-red-soft: var(--tr-red-soft);
+  --color-lang: var(--lang);
+  --color-lang-soft: var(--lang-soft);
   --color-bubble-me: var(--bubble-me);
   --color-bubble-me-border: var(--bubble-me-border);
   --color-audio-border: var(--audio-border);
