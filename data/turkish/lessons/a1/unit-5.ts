@@ -1,0 +1,295 @@
+// Generated from legacy/turkish/unit-a1/unit-5.html by scripts/extract-lessons.mjs
+import type { Lesson } from "@/data/types";
+import type { TurkishSpeaker } from "../../characters";
+
+const lesson: Lesson<TurkishSpeaker> = {
+  slug: "unit-5",
+  episode: 7,
+  title: "Akşam yemeği",
+  audio: "elif-ile-yusuf-yemek.mp3",
+  counterKey: "lesson-count:elif-ile-yusuf-yemek",
+  note: {
+    text: "Elif’in annesi ve babası akşam yemeğine geliyor. Elif ve Yusuf’un onlara bir haberi var. **Kalın** kelimeler 401–500 arası kelimeler.",
+    translation: "Elif’s parents are coming to dinner. Elif and Yusuf have some news for them. The words in bold are words 401 to 500. The label under each line shows its level and grammar.",
+  },
+  scenes: [
+    {
+      title: "1. Mutfakta telaş",
+      translation: "Rush in the kitchen",
+      lines: [
+        {
+          speaker: "elif",
+          text: "Yusuf, ben geldim! **Kolay gelsin**, ne **pişiriyorsun**?",
+          translation: "Yusuf, I’m home! May it come easy, what are you cooking?",
+          grammar: { level: "A1", note: "-(I)yor", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Bugün **akşam yemeğini** ben **hazırlıyorum**: **pilav**, **makarna** ve **salata**.",
+          translation: "I’m preparing dinner today: rice, pasta and salad.",
+          grammar: { level: "A1", note: "-(I)yor", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Bu kadar yemeği kim yiyecek?",
+          translation: "Who’s going to eat this much food?",
+          grammar: { level: "A1", note: "-(y)AcAk", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Annenle baban! **Geçen** hafta onları davet etmiştim, ama sana söylemeyi **unuttum**.",
+          translation: "Your mum and dad! I had invited them last week, but I forgot to tell you.",
+          grammar: { level: "B1", note: "-mIştI, -mAyI unutmak", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Yemek yapacağına bana **haber** verseydin! Evi bile **temizlemedik**!",
+          translation: "Instead of cooking, you should have let me know! We haven’t even cleaned the house!",
+          grammar: { level: "B2", note: "-(y)AcAğInA, -sAydI", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Baban şimdi **mesaj** attı, yoldaymışlar.",
+          translation: "Your dad just sent a message, they’re on their way.",
+          grammar: { level: "A2", note: "-(y)mIş", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Sana **kızgın** olmam **lazım**, ama zamanımız yok!",
+          translation: "I should be angry with you, but we don’t have time!",
+          grammar: { level: "A2", note: "-mAm lazım", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "**Sorun** değil. Bana **yardım edersen** her şey on dakikada **hazır** olur.",
+          translation: "No problem. If you help me, everything will be ready in ten minutes.",
+          grammar: { level: "B1", note: "-(A/I)rsA", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Masaya **tabak**, **bardak**, **çatal**, **kaşık** ve **bıçak** **koy**.",
+          translation: "Put plates, glasses, forks, spoons and knives on the table.",
+          grammar: { level: "A1", note: "commands, -(y)A", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "**İçecek** olarak **meyve suyu** yapayım mı? Üç **tane** **portakal** ve bir **muz** var.",
+          translation: "Shall I make fruit juice as a drink? There are three oranges and a banana.",
+          grammar: { level: "A2", note: "olarak, -(y)AyIm mI", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Güzel **fikir**. Peki, bu **patatesler** neden simsiyah?",
+          translation: "Good idea. But why are these potatoes pitch black?",
+          grammar: { level: "A2", note: "simsiyah" },
+        },
+        {
+          speaker: "yusuf",
+          text: "**İnternetteki** tarifte **tam** bir saat yazıyordu!",
+          translation: "The recipe on the internet said exactly one hour!",
+          grammar: { level: "B1", note: "-(I)yordu", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "O, tavuk tarifiymiş!",
+          translation: "It turns out that was a chicken recipe!",
+          grammar: { level: "A2", note: "-(y)mIş", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "O zaman hemen **tekrar** yapayım.",
+          translation: "Then let me make them again right away.",
+          grammar: { level: "A2", note: "-(y)AyIm", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "**Dur**, **koşma**! Bu **gömlek** ve **pantolon** çok kirli. Önce üstünü değiştir.",
+          translation: "Stop, don’t run! This shirt and these trousers are very dirty. Change your clothes first.",
+          grammar: { level: "A1", note: "-mA", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Hangi **kıyafeti** giyeyim?",
+          translation: "Which outfit should I wear?",
+          grammar: { level: "A2", note: "-(y)AyIm", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Mavi gömleğini giy, o **renk** sana çok yakışıyor. Ben kırmızı **elbisemi** giyeceğim.",
+          translation: "Wear your blue shirt, that colour really suits you. I’m going to wear my red dress.",
+          grammar: { level: "A1", note: "-(I)n, -(I)m", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Kapı çalıyor! **Ayakkabılarımı** bulamıyorum, **kaybetmişim**!",
+          translation: "Someone’s at the door! I can’t find my shoes, I must have lost them!",
+          grammar: { level: "A2", note: "-(y)AmA, -mIş", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Evde ayakkabı giymiyoruz ki! **Çantamı** masadan al, ben kapıyı açayım.",
+          translation: "But we don’t wear shoes at home! Take my bag off the table, I’ll open the door.",
+          grammar: { level: "B1", note: "ki" },
+        },
+        {
+          speaker: "yusuf",
+          text: "**Yani** ben misafirleri bu önlükle mi karşılayacağım?",
+          translation: "So am I going to welcome the guests in this apron?",
+          grammar: { level: "A1", note: "-(y)lA, -(y)AcAk", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Önlüğü **çıkar** ve gülümse! Annem kesin **çiçek** getirmiştir.",
+          translation: "Take off the apron and smile! Mum has surely brought flowers.",
+          grammar: { level: "B2", note: "-mIştIr", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Bir daha birini davet etmeden önce sana üç **kere** soracağım!",
+          translation: "Before I invite anyone again, I’ll ask you three times!",
+          grammar: { level: "A2", note: "-mAdAn önce", pattern: true },
+        },
+      ],
+    },
+    {
+      title: "2. Güzel haber",
+      translation: "Good news",
+      lines: [
+        {
+          speaker: "baba",
+          text: "**Elinize sağlık**! Patatesler biraz… ilginç olmuş.",
+          translation: "Well done, thank you for the meal! The potatoes have turned out a bit… interesting.",
+          grammar: { level: "A2", note: "-mIş", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "**Afiyet olsun**! O benim **özel** tarifim.",
+          translation: "Enjoy your meal! That’s my special recipe.",
+          grammar: { level: "A1", note: "-(I)m", pattern: true },
+        },
+        {
+          speaker: "anne",
+          text: "Yusuf, balayında düşmüşsün. **Geçmiş olsun**!",
+          translation: "Yusuf, I heard you fell on your honeymoon. I hope you’re better!",
+          grammar: { level: "A2", note: "-mIş", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Teşekkür ederim, artık **rahat** yürüyorum. Hatta **spor** yapıyorum, **futbol** oynuyorum.",
+          translation: "Thank you, I walk comfortably now. I even do sport and play football.",
+          grammar: { level: "A1", note: "-(I)yor", pattern: true },
+        },
+        {
+          speaker: "baba",
+          text: "Hadi, bize balayınızı **anlatın**!",
+          translation: "Come on, tell us about your honeymoon!",
+          grammar: { level: "A1", note: "-(y)In", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Rize’ye gittik: **yüksek** **dağlar**, yeşil **ağaçlar** ve **deniz**… **Güneş** çıkıyor, beş dakika sonra **yağmur** başlıyordu!",
+          translation: "We went to Rize: high mountains, green trees and the sea… The sun would come out, and five minutes later it would start to rain!",
+          grammar: { level: "B1", note: "-(I)yordu", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Dağda **kar** bile vardı! Bakın, **fotoğraflar** **resim** gibi.",
+          translation: "There was even snow on the mountain! Look, the photos are like paintings.",
+          grammar: { level: "A1", note: "vardı, gibi" },
+        },
+        {
+          speaker: "anne",
+          text: "Siz evlendiğinizden **beri** biz evde **yalnızız**. Akşamları **televizyonda** **film** izliyoruz.",
+          translation: "Ever since you got married, we’ve been alone at home. In the evenings we watch films on television.",
+          grammar: { level: "B2", note: "-DIğIndAn beri", pattern: true },
+        },
+        {
+          speaker: "baba",
+          text: "Emre de **bilgisayarın** başından hiç **ayrılmıyor**, hep **oyun** oynuyor!",
+          translation: "And Emre never leaves the computer, he’s always playing games!",
+          grammar: { level: "A1", note: "-DAn", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Yemekten sonra **müzik** yapalım mı? Emre bana bir **Türk** **şarkısı** **öğretti**.",
+          translation: "Shall we make some music after dinner? Emre taught me a Turkish song.",
+          grammar: { level: "A2", note: "-(y)AlIm mI", pattern: true },
+        },
+        {
+          speaker: "baba",
+          text: "Sonra! Şirketimizin **Avrupa’da** ve **Amerika’da** yeni **müşterileri** var. **İngilizce** bilen birini arıyorum. Benimle çalışır mısın?",
+          translation: "Later! Our company has new customers in Europe and America. I’m looking for someone who knows English. Would you work with me?",
+          grammar: { level: "B1", note: "-(y)An", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "**Ciddi** misiniz? Ama ben **mühendis** değilim, daha önce sadece **garson** olarak çalıştım.",
+          translation: "Are you serious? But I’m not an engineer, I’ve only worked as a waiter before.",
+          grammar: { level: "A2", note: "olarak" },
+        },
+        {
+          speaker: "baba",
+          text: "Önemli değil, seni **tanıyorum**: **güçlü** ve çalışkansın. **Ayrıca** kızımı **mutsuz** edecek olursan seni hemen bulurum!",
+          translation: "It doesn’t matter, I know you: you’re strong and hard-working. Besides, if you ever make my daughter unhappy, I’ll find you right away!",
+          grammar: { level: "B2", note: "-(y)AcAk olursa", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "Baba, **polis** gibi konuşma!",
+          translation: "Dad, don’t talk like a police officer!",
+          grammar: { level: "A1", note: "-mA, gibi", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Kabul ediyorum! **Yardımınız** için çok teşekkür ederim.",
+          translation: "I accept! Thank you very much for your help.",
+          grammar: { level: "A1", note: "için" },
+        },
+        {
+          speaker: "elif",
+          text: "Bizim de size bir haberimiz var. Yusuf, elimi **tut**.",
+          translation: "We have some news for you too. Yusuf, hold my hand.",
+          grammar: { level: "A1", note: "-(I)mIz var", pattern: true },
+        },
+        {
+          speaker: "anne",
+          text: "Ne oldu? **Öyle** bakmayın! Yoksa siz de **Almanya’ya** mı taşınıyorsunuz?",
+          translation: "What’s happened? Don’t look like that! You’re not moving to Germany too, are you?",
+          grammar: { level: "B1", note: "yoksa" },
+        },
+        {
+          speaker: "elif",
+          text: "Hayır anne! Ailemizin **sayısı** artıyor: **Gelecek** yaz bir bebeğimiz **doğacak**!",
+          translation: "No, Mum! Our family is getting bigger: next summer our baby will be born!",
+          grammar: { level: "A1", note: "-(y)AcAk", pattern: true },
+        },
+        {
+          speaker: "anne",
+          text: "**Dünyanın** en mutlu kadını benim! Hayır, **üzgün** değilim, sevinçten ağlıyorum!",
+          translation: "I’m the happiest woman in the world! No, I’m not sad, I’m crying with joy!",
+          grammar: { level: "B1", note: "en, -DAn (cause)", pattern: true },
+        },
+        {
+          speaker: "baba",
+          text: "O zaman yarın **öğle yemeği** benden! **Diğer** akrabaları da çağıralım.",
+          translation: "Then lunch is on me tomorrow! Let’s invite the other relatives too.",
+          grammar: { level: "A2", note: "-(y)AlIm", pattern: true },
+        },
+        {
+          speaker: "yusuf",
+          text: "Harika! **Yine** ben pişireyim mi?",
+          translation: "Great! Shall I cook again?",
+          grammar: { level: "A2", note: "-(y)AyIm mI", pattern: true },
+        },
+        {
+          speaker: "elif",
+          text: "**Geri** kalan patatesleri gördükten sonra mı? Asla!",
+          translation: "After seeing the potatoes that are left over? Never!",
+          grammar: { level: "A2", note: "-DIktAn sonra", pattern: true },
+        },
+      ],
+    },
+  ],
+};
+
+export default lesson;

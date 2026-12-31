@@ -58,13 +58,16 @@ lib/
   theme.ts                            theme storage key + the script that applies the theme before first paint
 data/
   types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
-  navigation.ts                       links in the site menu
-  languages.ts                        list of languages (Turkish for now): names, colour, levels
+  navigation.ts                       links in the site menu (Home + one per language)
+  languages.ts                        light list of languages, no lesson data (used by the menu)
+  content.ts                          full content of every language + lookup helpers for the routes
   turkish/                            everything for one language lives in its own folder
+    info.ts                           name, native name, code, tagline, description
+    index.ts                          the whole language: series, UI text, characters, levels, skills
     characters.ts                     speakers: name, initial, avatar colour
-    lessons/a1/unit-1.ts …            one file per lesson
+    lessons/a1/unit-1.ts …            one file per lesson (generated)
     lessons/a2/unit-1.ts
-    lessons/index.ts                  lookup helpers for the routes
+    lessons/index.ts                  the levels and their lessons (generated)
     tips/pronunciation.ts             the three pronunciation tips
     tips/index.ts                     the four skills, and which have content
 public/audio/turkish/a1/, public/audio/turkish/a2/   mp3 files (to be added)
@@ -98,6 +101,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - `data/turkish/characters.ts` holds every speaker's display name, initial and avatar colour
 - `data/turkish/tips/` holds the three pronunciation tips and the list of four skills
 - **Done when:** the data type-checks, and the counts match the old pages (12 lessons, 27 scenes, 668 lines, 3 tips)
+- **Result:** counts match, and a line-by-line comparison with the old pages in Chrome found no differences in titles, notes, scenes, speakers, text, translations, grammar tags or the 1,152 bold words
 
 ### 4. `feat/home-page`
 - `/`: hero ("The place for learning languages") and a `LanguageCard` for each entry in `data/languages.ts`
@@ -153,7 +157,7 @@ tsconfig.json, eslint.config.mjs, package.json
 
 - [x] 1. `chore/setup-nextjs`
 - [x] 2. `feat/theme-and-layout`
-- [ ] 3. `feat/content-data`
+- [x] 3. `feat/content-data`
 - [ ] 4. `feat/home-page`
 - [ ] 5. `feat/language-page`
 - [ ] 6. `feat/tips-pages`
@@ -169,4 +173,4 @@ tsconfig.json, eslint.config.mjs, package.json
 - **Nav:** Home and Turkish Lessons. Each new language adds a link.
 - **Tips:** only Pronunciation & Speaking has content. Reading, Writing and Listening show a "coming soon" page until their content exists.
 - **Audio:** the player points at `public/audio/turkish/<level>/<file>.mp3`. The mp3 files still need to be added.
-- **Avatar colours:** the shop seller (`satici`) uses two different colours in different units; one is chosen.
+- **Avatar colours:** the shop seller (`satici`) used two colours on the old pages (teal in A1 units 3 and 8, blue in unit 10); it is teal everywhere now.
