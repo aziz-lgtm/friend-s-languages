@@ -3,7 +3,9 @@
 This moves the site from hand-written static HTML to **Next.js (App Router) + React + TypeScript + Tailwind CSS**.
 The work is split into branches, and they are built **in the order below**. Each branch starts from an up-to-date `main` and is merged back into `main` before the next one begins.
 
-## Starting point (the old site, now in `legacy/`)
+**Status: done.** All 11 branches are merged, and the old HTML site has been removed. The sections below record how it was built and checked.
+
+## Starting point (the old site, kept in `legacy/` until branch 11)
 
 | What | Now |
 |---|---|
@@ -46,7 +48,7 @@ app/
   [language]/[level]/[unit]/page.tsx  /turkish/a1/unit-1     lesson
   [language]/tips/page.tsx            /turkish/tips          skill cards
   [language]/tips/[skill]/page.tsx    /turkish/tips/reading  tips for one skill
-  not-found.tsx
+  not-found.tsx                       the 404 page, for unknown addresses and for notFound()
 components/                           every component styled with Tailwind classes
   ui/        SiteNav, ThemeToggle, PageShell, Footer, BackLink, RichText, CrescentStar, LanguageEmblem, TulipRow
   home/      HomeHero, LanguageList, LanguageCard, content.ts
@@ -55,6 +57,7 @@ components/                           every component styled with Tailwind class
   lesson/    LessonShell, TilePattern, LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
              LessonStory, Scene, DialogLine, GrammarTag, LessonCounter, content.ts
   tips/      SkillGrid, SkillCard, SkillIcon, SkillTips, TipArticle, TipExample, ComingSoon, content.ts
+  not-found/ NotFoundMessage, content.ts
 lib/
   theme.ts                            theme storage key + the script that applies the theme before first paint
   page-data.ts                        finds the language, level, lesson or skill a URL points to, or shows the 404 page
@@ -68,13 +71,12 @@ data/
     info.ts                           name, native name, code, tagline, description
     index.ts                          the whole language: series, UI text, characters, levels, skills
     characters.ts                     speakers: name, initial, avatar colour
-    lessons/a1/unit-1.ts …            one file per lesson (generated)
+    lessons/a1/unit-1.ts …            one file per lesson
     lessons/a2/unit-1.ts
-    lessons/index.ts                  the levels and their lessons (generated)
+    lessons/index.ts                  the levels and their lessons
     tips/pronunciation.ts             the three pronunciation tips
     tips/index.ts                     the four skills, and which have content
 public/audio/turkish/a1/, public/audio/turkish/a2/   mp3 files (to be added)
-scripts/extract-lessons.mjs           one-off: converts the old lesson HTML into data files
 next.config.ts                        static export + Tailwind loader (@tailwindcss/turbopack)
 tsconfig.json, eslint.config.mjs, package.json
 ```
@@ -154,6 +156,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - Update the README to match the finished app: how to add a lesson, a language or tips, and where audio files go
 - Final `npm run lint` and `npm run build`, then check the exported site
 - **Done when:** the build is clean and no old HTML is left
+- **Result:** `legacy/` is gone, and so is `scripts/extract-lessons.mjs`, which only read it (it is in the git history; the lesson files are now edited by hand). The 404 page uses the home page's heading style, with a link home, in both themes. Lint, type check and a clean build pass; the export has 23 HTML pages, each opens in Chrome with its own title and no errors, and unknown addresses get the 404 page. The README now explains how to add a lesson, a level, tips, audio and a language
 
 ## How each branch is finished
 
@@ -175,7 +178,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 8. `feat/lesson-page`
 - [x] 9. `feat/english-toggle`
 - [x] 10. `feat/lesson-counter`
-- [ ] 11. `chore/cleanup-and-release`
+- [x] 11. `chore/cleanup-and-release`
 
 ## Decisions made in this plan (easy to change)
 

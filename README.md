@@ -28,9 +28,9 @@ Getting there takes a lot of good material: dialogs at every level, clear tips, 
 
 ## Project status
 
-Koe is moving from hand-written HTML pages to a **Next.js** app. The work happens one branch at a time, in the order listed in **[ROADMAP.md](ROADMAP.md)**, which also tracks progress.
+Koe started as hand-written HTML pages and is now a **Next.js** app. The move was done one branch at a time; **[ROADMAP.md](ROADMAP.md)** records each step and how it was checked. Every page was compared with the old site in Chrome (light and dark themes, desktop and phone widths) before the old HTML was removed.
 
-Until the move is finished, the complete working site is in [`legacy/`](legacy/). Open `legacy/index.html` in a browser to use it.
+Next: more lessons, tips for Reading, Writing and Listening, the audio recordings, and more languages. See [Contributing](#contributing).
 
 ## Architecture
 
@@ -62,10 +62,9 @@ At build time, every route asks the data which pages exist (every language, leve
 | `/turkish/a1/unit-1` | A lesson |
 | `/turkish/tips` | The four skill cards |
 | `/turkish/tips/pronunciation` | Tips for one skill |
+| anything else | The 404 page (`app/not-found.tsx`) |
 
 ### Folder structure
-
-This is the target layout. Parts of it arrive branch by branch, as listed in the roadmap.
 
 ```
 app/                         routes (page files stay thin: they only compose components)
@@ -75,9 +74,13 @@ app/                         routes (page files stay thin: they only compose com
   [language]/page.tsx        /turkish
   [language]/[level]/…       unit lists and lessons
   [language]/tips/…          skill cards and tips pages
-components/                  one component per file, grouped by feature
-  ui/  home/  language/  level/  lesson/  tips/
-lib/                         small helpers, e.g. the theme script
+  not-found.tsx              the 404 page
+components/                  one component per file, grouped by feature; each folder's content.ts holds its English text
+  ui/  home/  language/  level/  lesson/  tips/  not-found/
+lib/
+  theme.ts                   applies the saved light/dark theme before the first paint
+  page-data.ts               finds the language, level, lesson or skill in a URL, or shows the 404 page
+  lesson-count.ts            the practice counter's storage (localStorage, kept in step across tabs)
 data/
   types.ts                   shared types: Language, Lesson, Scene, Line, Tip…
   languages.ts               light list of languages (for the menu)
@@ -88,9 +91,7 @@ data/
     characters.ts            the speakers
     lessons/a1/unit-1.ts …   one file per lesson
     tips/                    tips per skill
-public/audio/turkish/…       lesson recordings (mp3)
-scripts/extract-lessons.mjs  one-off converter from the old HTML lessons
-legacy/                      the old HTML site, removed when the move is done
+public/audio/turkish/a1/…    lesson recordings (mp3)
 ```
 
 ### A lesson as data
@@ -118,6 +119,45 @@ Two dialog lines from `data/turkish/lessons/a1/unit-1.ts`:
 
 All the shapes are defined in [`data/types.ts`](data/types.ts).
 
+## Adding content
+
+Everything below is data. You don't need to touch a component or a route: the build picks up new lessons, levels, tips and languages by itself.
+
+### A lesson
+
+1. Copy an existing lesson, for example `data/turkish/lessons/a1/unit-11.ts`, to the next free name in its level (`unit-12.ts`).
+2. Fill in the fields:
+   - `slug`: the file name (`"unit-12"`). It becomes the URL `/turkish/a1/unit-12`.
+   - `episode`: the episode number in the series, shown under the title.
+   - `title`, `note` and the `scenes` with their `lines`. Every line needs a `speaker` from `characters.ts`, a `translation` and a `grammar` tag.
+   - `audio`: the recording's file name, e.g. `"elif-ile-yusuf-yeni-ev.mp3"` (see [Audio](#audio)).
+   - `counterKey`: a new, unique key such as `"lesson-count:elif-ile-yusuf-yeni-ev"`. Learners' practice counts are saved under it, so never change it once the lesson is live.
+3. Import the lesson in `data/turkish/lessons/index.ts` and add it to its level's `lessons` list. The list order is the order on the level page.
+4. Run `npm run dev` and open the new page.
+
+A new character goes in `data/turkish/characters.ts` (name, initial, avatar colour). TypeScript then accepts it as a `speaker`.
+
+### A level
+
+Add an entry to `levels` in `data/turkish/lessons/index.ts` with a `slug` (`"b1"`), its `cefr` level, a short `description` for its card, and its lessons in a folder of the same name (`lessons/b1/`). The language page shows a card for every level.
+
+### Tips
+
+Tips live in `data/turkish/tips/`, one file per skill. To fill one of the empty skills, create e.g. `reading.ts` exporting a `Tip[]` (copy the shape of `pronunciation.ts`), and use it instead of `tips: []` in `data/turkish/tips/index.ts`. A skill with no tips shows a "coming soon" page.
+
+### Audio
+
+Recordings go in `public/audio/<language>/<level>/`, named after the lesson's `audio` field. For example, `audio: "elif-ile-yusuf-ilk-ders.mp3"` in `data/turkish/lessons/a1/unit-1.ts` is played from `public/audio/turkish/a1/elif-ile-yusuf-ilk-ders.mp3`. Use MP3, and keep files small (mono, around 64 kbps is plenty for speech).
+
+### A language
+
+1. Copy `data/turkish/` to a folder named after the language (`data/french/`) and replace its content: `info.ts` (slug, names, BCP 47 code, tagline, description), `index.ts` (series, interface text in the language, levels, skills), `characters.ts`, the lessons and the tips.
+2. Register it in two lists: its info in `data/languages.ts` (for the menu and the home page) and its full content in `data/content.ts` (for the pages).
+3. Give it its colours: in `app/globals.css`, copy the `[data-language="turkish"]` rule and change the slug and colours. Without the rule, its pages use the site's gold.
+4. Optional: an emblem. Add a case to `components/ui/LanguageEmblem.tsx` (Turkish uses the crescent and star). Until then the emblem shows the first letter of the language's name.
+
+The language then appears in the menu and on the home page, and all its pages are built.
+
 ## Getting started
 
 You need **Node.js 20.9 or newer**.
@@ -141,7 +181,7 @@ Every contribution moves the mission forward, big or small.
 - **Check the language.** Fix translations, grammar labels or unnatural phrasing. Native speakers and teachers are especially welcome.
 - **Record audio.** Narrate a dialog so learners can listen along.
 - **Bring a new language.** Start with a few dialogs and the language entry.
-- **Write code.** Pick up the next branch in [ROADMAP.md](ROADMAP.md), fix a bug, or improve accessibility and design.
+- **Write code.** Fix a bug, pick up an [open issue](https://github.com/aziz-lgtm/friend-s-languages/issues), or improve accessibility and design.
 - **Report problems.** [Open an issue](https://github.com/aziz-lgtm/friend-s-languages/issues) for anything wrong, from a typo to a broken page.
 
 ### Workflow
@@ -156,7 +196,7 @@ Every contribution moves the mission forward, big or small.
 
 - TypeScript everywhere.
 - One component per `.tsx` file, inside `components/<feature>/`. Generic pieces go in `components/ui/`.
-- Data and types live in `.ts` files under `data/`, never inside components.
+- Data and types live in `.ts` files under `data/`, never inside components. Interface text lives in each feature's `content.ts`.
 - `page.tsx` files stay thin: they load data and compose components.
 - Style with Tailwind classes and the theme colours from `globals.css`, not separate CSS files.
 
