@@ -48,16 +48,16 @@ app/
   [language]/tips/[skill]/page.tsx    /turkish/tips/reading  tips for one skill
   not-found.tsx
 components/                           every component styled with Tailwind classes
-  ui/        SiteNav, ThemeToggle, Footer, BackLink, CrescentStar, LanguageEmblem, TulipRow
+  ui/        SiteNav, ThemeToggle, PageShell, Footer, BackLink, RichText, CrescentStar, LanguageEmblem, TulipRow
   home/      HomeHero, LanguageList, LanguageCard, content.ts
   language/  LanguageHero, SectionList, SectionCard, content.ts
   level/     UnitCard
   lesson/    LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
              Scene, DialogLine, LessonCounter
-  tips/      SkillCard, TipArticle, TipExample, ComingSoon
+  tips/      SkillGrid, SkillCard, SkillIcon, SkillTips, TipArticle, TipExample, ComingSoon, content.ts
 lib/
   theme.ts                            theme storage key + the script that applies the theme before first paint
-  page-data.ts                        finds the content a URL points to, or shows the 404 page
+  page-data.ts                        finds the language or skill a URL points to, or shows the 404 page
 data/
   types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
   navigation.ts                       links in the site menu (Home + one per language)
@@ -121,6 +121,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - `/[language]/tips`: the four `SkillCard`s (Pronunciation & Speaking, Reading, Writing, Listening), each opening its own page
 - `/[language]/tips/[skill]`: `TipArticle` and `TipExample` for skills with content, and `ComingSoon` for the rest. Each page has a back link
 - **Done when:** all five pages match `legacy/turkish/tips/` and the back links work
+- **Result:** 470 of 500 measurements match the old pages (light, dark, 1400px, 601px, 600px and 375px). The 30 that differ are expected: the "←" in back links is drawn 12% larger (Next.js scales its fallback font, and Poppins has no arrow), and "Dinleme" is now capitalised the Turkish way (DİNLEME). Also fixed: the background glow repeated every screen height on long pages (`h-full` on `<html>` from the starter); it now spans the whole page as on the old site
 
 ### 7. `feat/level-pages`
 - `/[language]/[level]` for `a1` and `a2`
@@ -164,7 +165,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 3. `feat/content-data`
 - [x] 4. `feat/home-page`
 - [x] 5. `feat/language-page`
-- [ ] 6. `feat/tips-pages`
+- [x] 6. `feat/tips-pages`
 - [ ] 7. `feat/level-pages`
 - [ ] 8. `feat/lesson-page`
 - [ ] 9. `feat/english-toggle`

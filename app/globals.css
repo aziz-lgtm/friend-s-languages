@@ -126,8 +126,12 @@
   --shadow-page: 0 20px 60px var(--shadow-page-far), 0 2px 8px var(--shadow-page-near);
   --shadow-menu: 0 10px 30px rgba(0, 0, 0, 0.18);
   --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.15);
+  --shadow-tile: 0 8px 20px var(--shadow-soft);
 
   --container-page: 820px;
+
+  /* sm: = 601px and wider. The old site switched to its phone layout at 600px and below. */
+  --breakpoint-sm: 37.5625rem;
 }
 
 @layer base {
