@@ -1,0 +1,166 @@
+# ROADMAP: Koe language lessons → React + Next.js
+
+This moves the site from hand-written static HTML to **Next.js (App Router) + React + TypeScript + Tailwind CSS**.
+The work is split into branches, and they are built **in the order below**. Each branch starts from an up-to-date `main` and is merged back into `main` before the next one begins.
+
+## Where the project is today
+
+| What | Now |
+|---|---|
+| Pages | `index.html`: language picker with one card (Turkish)<br>`turkish/index.html`: Turkish home with three cards (A1, A2, Tips)<br>`turkish/unit-a1/index.html`, `turkish/unit-a2/index.html`: unit lists<br>12 lesson pages (`turkish/unit-a1/unit-1…11.html`, `turkish/unit-a2/unit-1.html`)<br>`turkish/tips/index.html`: four skill cards, plus one page per skill (only Pronunciation & Speaking has content) |
+| Content | 12 "Elif ile Yusuf" dialogs: 27 scenes, 668 lines, ~25 characters. Each line has Turkish (key words in bold), English, and a grammar tag (level A1–B2 plus a note). 3 pronunciation tips |
+| Styling | ~520 lines of CSS copied into every page, with light/dark colour variables |
+| Behaviour | Dark-mode toggle, hamburger menu, Hide/Show English, a lesson counter saved in `localStorage` |
+| Gaps | `theme.js` and the `.mp3` audio files are not in the folder. The A2 list labels its only lesson "Elif ile Yusuf 11", but the page is episode 15 |
+| Git | This folder has no repository of its own yet. Branch 1 creates one |
+
+## Target stack
+
+- **Next.js** (latest), set up with the default **`create-next-app`** options: TypeScript, ESLint, **Tailwind CSS**, App Router, `@/*` import alias
+- **Static export** (`output: 'export'`): every page is pre-built, so it can be hosted anywhere with no server
+- **Styling:** Tailwind classes in the components, with no separate CSS file per component. The site's colours (cream, ink, gold, muted, card, Turkish red…) become Tailwind theme colours in `app/globals.css`, each with a light and a dark value, so classes like `bg-card` or `text-tr-red` switch with the theme. Tailwind's `dark:` variant follows the theme toggle (`data-theme` on `<html>`), not only the system setting
+- **Font:** Poppins via `next/font`
+- **Content** stored as typed data (`.ts`), not markup, so all lessons share one set of components, and adding a language means adding data
+
+## Routes
+
+| URL | Page | Replaces |
+|---|---|---|
+| `/` | Language picker | `index.html` |
+| `/turkish` | Turkish home: A1, A2 and Tips cards | `turkish/index.html` |
+| `/turkish/a1`, `/turkish/a2` | Unit list | `turkish/unit-a1/index.html`, `turkish/unit-a2/index.html` |
+| `/turkish/a1/unit-1` … | Lesson | `turkish/unit-a1/unit-1.html` … |
+| `/turkish/tips` | Four skill cards | `turkish/tips/index.html` |
+| `/turkish/tips/pronunciation`, `/reading`, `/writing`, `/listening` | Tips for one skill | `turkish/tips/*.html` |
+
+## Folder structure (end state)
+
+```
+app/
+  layout.tsx                          root layout: font, theme, nav, footer
+  globals.css                         Tailwind import + theme colours (light/dark) + dark variant
+  page.tsx                            /                      language picker
+  [language]/page.tsx                 /turkish               A1, A2, Tips cards
+  [language]/[level]/page.tsx         /turkish/a1            unit list
+  [language]/[level]/[unit]/page.tsx  /turkish/a1/unit-1     lesson
+  [language]/tips/page.tsx            /turkish/tips          skill cards
+  [language]/tips/[skill]/page.tsx    /turkish/tips/reading  tips for one skill
+  not-found.tsx
+components/                           every component styled with Tailwind classes
+  ui/        SiteNav, ThemeToggle, Footer, BackLink, CrescentStar, TulipRow
+  home/      HomeHero, LanguageCard
+  language/  LanguageHero, SectionCard
+  level/     UnitCard
+  lesson/    LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
+             Scene, DialogLine, LessonCounter
+  tips/      SkillCard, TipArticle, TipExample, ComingSoon
+data/
+  types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
+  languages.ts                        list of languages (Turkish for now): names, colour, levels
+  turkish/                            everything for one language lives in its own folder
+    characters.ts                     speakers: name, initial, avatar colour
+    lessons/a1/unit-1.ts …            one file per lesson
+    lessons/a2/unit-1.ts
+    lessons/index.ts                  lookup helpers for the routes
+    tips/pronunciation.ts             the three pronunciation tips
+    tips/index.ts                     the four skills, and which have content
+public/audio/turkish/a1/, public/audio/turkish/a2/   mp3 files (to be added)
+scripts/extract-lessons.mjs           one-off: converts the old lesson HTML into data files
+postcss.config.mjs                    Tailwind's PostCSS plugin
+next.config.ts                        static export setting
+tsconfig.json, eslint.config.mjs, package.json
+```
+
+## Branches
+
+### 1. `chore/setup-nextjs`
+- `git init` in this folder. The first commit on `main` holds this roadmap and the current HTML site.
+- Create the Next.js app with the default `create-next-app` options (TypeScript, ESLint, Tailwind, App Router)
+- Move the old HTML site into `legacy/` to compare against during the migration
+- Set up Poppins with `next/font`, and static export in `next.config.ts`
+- Replace the starter page with a placeholder home page
+- **Done when:** `npm run dev` serves the placeholder, and `npm run lint` and `npm run build` pass
+
+### 2. `feat/theme-and-layout`
+- Add the colour tokens (light + dark) as Tailwind theme colours in `globals.css`, and point the `dark:` variant at `data-theme`
+- Root layout with `SiteNav` (brand, Home, Turkish Lessons, hamburger on narrow screens) and `Footer`
+- `ThemeToggle`: same `koe-theme` key in `localStorage`, follows the system setting by default, and a small inline script stops the wrong theme flashing on load (this replaces the missing `theme.js`)
+- **Done when:** the theme survives a reload, the menu opens and closes, and both themes match the old pages
+
+### 3. `feat/content-data`
+- Write the types in `data/types.ts` and the language list in `data/languages.ts`
+- Write `scripts/extract-lessons.mjs` and run it once to turn the 12 HTML lessons into `data/turkish/lessons/**.ts` (title, episode, subtitle, audio file, note, scenes, lines, grammar tags)
+- Bold words are kept as `**word**` markers and rendered as `<strong>` by a small helper, so no raw HTML is injected
+- `data/turkish/characters.ts` holds every speaker's display name, initial and avatar colour
+- `data/turkish/tips/` holds the three pronunciation tips and the list of four skills
+- **Done when:** the data type-checks, and the counts match the old pages (12 lessons, 27 scenes, 668 lines, 3 tips)
+
+### 4. `feat/home-page`
+- `/`: hero ("The place for learning languages") and a `LanguageCard` for each entry in `data/languages.ts`
+- **Done when:** the page matches `legacy/index.html` and the Turkish card opens `/turkish`
+
+### 5. `feat/language-page`
+- `/[language]` with `generateStaticParams` (only `turkish` for now)
+- Hero, then three `SectionCard`s: Turkish A1, Turkish A2, Tips
+- **Done when:** the page matches `legacy/turkish/index.html` and each card opens the right page
+
+### 6. `feat/tips-pages`
+- `/[language]/tips`: the four `SkillCard`s (Pronunciation & Speaking, Reading, Writing, Listening), each opening its own page
+- `/[language]/tips/[skill]`: `TipArticle` and `TipExample` for skills with content, and `ComingSoon` for the rest. Each page has a back link
+- **Done when:** all five pages match `legacy/turkish/tips/` and the back links work
+
+### 7. `feat/level-pages`
+- `/[language]/[level]` for `a1` and `a2`
+- The unit list is built from the lesson data, so titles always match the lessons (this fixes the "Elif ile Yusuf 11" label on A2)
+- **Done when:** `/turkish/a1` lists 11 units, `/turkish/a2` lists 1, and every card opens the right lesson
+
+### 8. `feat/lesson-page`
+- `/[language]/[level]/[unit]` for all 12 lessons
+- `LessonBanner`, `AudioPlayer` (same settings: loop, no download, `preload="none"`), `LessonNote`, `Scene` (title + English subtitle), `DialogLine` (avatar, bubble, name, Turkish, English, grammar tag; the learner, Yusuf, speaks from the right), `TulipRow`
+- Per-page `<title>` from the lesson data
+- **Done when:** each of the 12 lessons matches its legacy page side by side, in both themes and on a phone-width screen
+
+### 9. `feat/english-toggle`
+- `EnglishToggle`: sticky "Hide English / Show English" button that hides every English line and scene subtitle on the page
+- **Done when:** the toggle works on every lesson and stays reachable while scrolling
+
+### 10. `feat/lesson-counter`
+- `LessonCounter`: +1, Undo, and Reset (asks for confirmation)
+- Keeps the old `localStorage` keys (`lesson-count:elif-ile-yusuf-…`), so counts carry over when the new site runs on the same address as the old one
+- **Done when:** counts survive a reload and each lesson keeps its own count
+
+### 11. `chore/cleanup-and-release`
+- Delete `legacy/`
+- Add `not-found.tsx`, page metadata, and a README (how to run it, how to add a lesson, a language or tips, where audio files go)
+- Final `npm run lint` and `npm run build`, then check the exported site
+- **Done when:** the build is clean and no old HTML is left
+
+## How each branch is finished
+
+1. Branch from the latest `main`.
+2. Build only that branch's scope.
+3. `npm run lint` and `npm run build` must pass, and the new pages are checked in the browser against `legacy/`.
+4. Merge into `main` (`--no-ff`, so each branch shows as one unit in history).
+5. Tick it off below.
+
+## Progress
+
+- [ ] 1. `chore/setup-nextjs`
+- [ ] 2. `feat/theme-and-layout`
+- [ ] 3. `feat/content-data`
+- [ ] 4. `feat/home-page`
+- [ ] 5. `feat/language-page`
+- [ ] 6. `feat/tips-pages`
+- [ ] 7. `feat/level-pages`
+- [ ] 8. `feat/lesson-page`
+- [ ] 9. `feat/english-toggle`
+- [ ] 10. `feat/lesson-counter`
+- [ ] 11. `chore/cleanup-and-release`
+
+## Decisions made in this plan (easy to change)
+
+- **Routes are per language** (`/[language]/…`), so a second language is added through data, not new page files.
+- **Nav:** Home and Turkish Lessons. Each new language adds a link.
+- **Tips:** only Pronunciation & Speaking has content. Reading, Writing and Listening show a "coming soon" page until their content exists.
+- **Audio:** the player points at `public/audio/turkish/<level>/<file>.mp3`. The mp3 files still need to be added.
+- **Avatar colours:** the shop seller (`satici`) uses two different colours in different units; one is chosen.

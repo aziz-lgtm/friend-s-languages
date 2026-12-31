@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elif ile Yusuf 9: Yıl dönümü ve yolculuk</title>
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tr-red:#E30A17;
+    --tr-red-dark:#a90c16;
+    --tr-cream:#fdf6ec;
+    --tr-gold:#c9a24b;
+    --tr-ink:#2b1b12;
+    --muted:#8a7a5f;
+    --card-bg:#fffdf9;
+    --card-border:rgba(201,162,75,0.35);
+    --shadow-1:rgba(43,27,18,0.18);
+    --shadow-2:rgba(43,27,18,0.08);
+    --audio-bg-1:#fbf1de;
+    --audio-bg-2:#f7e6c4;
+    --audio-border:rgba(201,162,75,0.4);
+    --note-bg:#fbf1de;
+    --note-text:#5a4a30;
+    --bg-glow:rgba(227,10,23,0.10);
+    --bubble-me:#fbe6e1;
+    --bubble-me-border:rgba(169,12,22,0.18);
+  }
+
+  html[data-theme="dark"]{
+    --tr-red:#ff5346;
+    --tr-red-dark:#ff9284;
+    --tr-cream:#15100c;
+    --tr-gold:#e3b768;
+    --tr-ink:#f0e6d8;
+    --muted:#b8a687;
+    --card-bg:#211a14;
+    --card-border:rgba(227,183,104,0.25);
+    --shadow-1:rgba(0,0,0,0.5);
+    --shadow-2:rgba(0,0,0,0.35);
+    --audio-bg-1:#2a2018;
+    --audio-bg-2:#241b13;
+    --audio-border:rgba(227,183,104,0.3);
+    --note-bg:#2a2018;
+    --note-text:#dcccac;
+    --bg-glow:rgba(227,10,23,0.18);
+    --bubble-me:#3a1f1a;
+    --bubble-me-border:rgba(255,146,132,0.22);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Poppins', sans-serif;
+    color:var(--tr-ink);
+    background:
+      radial-gradient(circle at 15% 10%, var(--bg-glow), transparent 40%),
+      radial-gradient(circle at 85% 85%, var(--bg-glow), transparent 40%),
+      var(--tr-cream);
+    padding:48px 16px 80px;
+    line-height:1.85;
+    transition: background .25s ease, color .25s ease;
+  }
+
+  /* subtle Turkish tile-inspired background pattern */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.05;
+    background-image:
+      radial-gradient(var(--tr-red) 2px, transparent 2px);
+    background-size:34px 34px;
+    z-index:0;
+  }
+
+  .page{
+    position:relative;
+    z-index:1;
+    max-width:820px;
+    margin:0 auto;
+    background:var(--card-bg);
+    border-radius:18px;
+    box-shadow:0 20px 60px var(--shadow-1), 0 2px 8px var(--shadow-2);
+    overflow:clip;
+    border:1px solid var(--card-border);
+    transition: background .25s ease, border-color .25s ease;
+  }
+
+  .banner{
+    background:linear-gradient(135deg, #E30A17 0%, #a90c16 100%);
+    color:#fffdf9;
+    padding:44px 32px 34px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .banner::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(120deg, rgba(255,255,255,0.08) 0%, transparent 45%);
+  }
+
+  .crescent-star{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:14px;
+    position:relative;
+    z-index:1;
+  }
+
+  .crescent-star svg{
+    width:34px;
+    height:34px;
+    fill:#fffdf9;
+    opacity:0.95;
+  }
+
+  .eyebrow{
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    font-weight:400;
+    color:rgba(255,253,249,0.85);
+    margin:0 0 8px;
+    position:relative;
+    z-index:1;
+  }
+
+  h1{
+    font-family:'Poppins', sans-serif;
+    font-weight:700;
+    font-size:clamp(2rem, 5vw, 2.9rem);
+    line-height:1.25;
+    margin:0;
+    letter-spacing:0.03em;
+    position:relative;
+    z-index:1;
+    text-shadow:0 2px 10px rgba(0,0,0,0.15);
+  }
+
+  .subtitle{
+    margin:10px 0 0;
+    font-weight:300;
+    color:rgba(255,253,249,0.9);
+    font-size:1.05rem;
+    position:relative;
+    z-index:1;
+  }
+
+  .gold-divider{
+    height:3px;
+    background:linear-gradient(90deg, transparent, var(--tr-gold), transparent);
+  }
+
+  .audio-wrap{
+    margin:26px 32px 0;
+    padding:18px 20px;
+    background:linear-gradient(135deg, var(--audio-bg-1), var(--audio-bg-2));
+    border:1px solid var(--audio-border);
+    border-radius:10px;
+    text-align:center;
+  }
+
+  .audio-label{
+    margin:0 0 10px;
+    font-weight:600;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    color:var(--tr-red-dark);
+  }
+
+  .audio-wrap audio{
+    width:100%;
+    max-width:520px;
+    accent-color:var(--tr-red);
+  }
+
+  .note{
+    margin:26px 32px 0;
+    padding:18px 20px;
+    background:var(--note-bg);
+    border-left:4px solid var(--tr-gold);
+    border-radius:6px;
+    font-size:0.92rem;
+    color:var(--note-text);
+    line-height:1.7;
+  }
+
+  .note strong{ color:var(--tr-red-dark); }
+
+  .toolbar{
+    position:sticky;
+    top: 12px;
+    z-index:2;
+    pointer-events:none;
+    display:flex;
+    justify-content:center;
+    margin:22px 32px 0;
+  }
+
+  .en-toggle{
+    pointer-events:auto;
+    font:inherit;
+    font-size:0.88rem;
+    font-weight:500;
+    line-height:1.4;
+    color:var(--tr-red-dark);
+    background:var(--card-bg);
+    border:1.5px solid var(--tr-gold);
+    border-radius:999px;
+    padding:9px 22px;
+    cursor:pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .en-toggle:hover{ border-color:var(--tr-red); background:var(--note-bg); }
+  .en-toggle:focus-visible{ outline:3px solid var(--tr-gold); outline-offset:2px; }
+
+  .story{ padding:36px 40px 20px; }
+
+  .scene + .scene{ margin-top:48px; }
+
+  .story h2{
+    font-weight:600;
+    text-align:center;
+    color:var(--tr-red-dark);
+    font-size:1.7rem;
+    line-height:1.35;
+    margin:0;
+  }
+
+  .story h2::before,
+  .story h2::after{
+    content:"❊";
+    color:var(--tr-gold);
+    font-size:1rem;
+    margin:0 14px;
+    vertical-align:middle;
+  }
+
+  .scene-sub{
+    text-align:center;
+    color:var(--note-text);
+    font-size:0.92rem;
+    margin:4px 0 0;
+  }
+
+  .dialog{
+    list-style:none;
+    margin:26px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .line{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    max-width:88%;
+  }
+
+  .avatar{
+    flex:none;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    font-size:0.95rem;
+    line-height:1;
+    color:#fffdf9;
+    background:#5a4a30;
+  }
+  .elif .avatar{ background:#E30A17; }
+  .anne .avatar{ background:#8c0a13; }
+  .baba .avatar{ background:#5a4a30; }
+  .gorevli .avatar{ background:#2f6b66; }
+  .yusuf .avatar{ background:#c9a24b; color:#2b1b12; }
+
+  .bubble{
+    min-width:0;
+    background:var(--note-bg);
+    border:1px solid var(--card-border);
+    border-radius:4px 16px 16px 16px;
+    padding:12px 18px 14px;
+    line-height:1.7;
+    overflow-wrap:break-word;
+  }
+
+  .name{
+    display:block;
+    font-weight:600;
+    font-size:0.8rem;
+    line-height:1.5;
+    color:var(--tr-red-dark);
+    margin-bottom:2px;
+  }
+
+  .bubble strong{ font-weight:600; }
+  .name strong{ font-weight:inherit; }
+
+  .en{
+    color:var(--note-text);
+    font-size:0.88rem;
+    line-height:1.6;
+    margin-top:6px;
+  }
+
+  /* Yusuf, the learner, speaks from the right */
+  .yusuf{ align-self:flex-end; flex-direction:row-reverse; }
+  .yusuf .bubble{
+    background:var(--bubble-me);
+    border-color:var(--bubble-me-border);
+    border-radius:16px 4px 16px 16px;
+  }
+
+  .gram{
+    margin-top:9px;
+    padding-top:7px;
+    border-top:1px solid var(--card-border);
+    font-size:0.8rem;
+    line-height:1.5;
+    color:var(--note-text);
+  }
+  .gram b{ font-weight:600; color:var(--tr-red-dark); margin-right:4px; }
+  .gram code{ font-family:ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace; font-size:0.95em; }
+
+  body.hide-en .en{ display:none; }
+
+  .tulip-row{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    padding:36px 0 14px;
+  }
+
+  .tulip-row svg{
+    width:26px;
+    height:26px;
+    fill:var(--tr-red);
+    opacity:0.85;
+  }
+
+  footer{
+    text-align:center;
+    padding:18px;
+    font-size:0.8rem;
+    color:var(--muted);
+    letter-spacing:0.05em;
+  }
+
+  @media (max-width:600px){
+    .story{ padding:28px 16px 12px; }
+    .note{ margin:22px 16px 0; }
+    .audio-wrap{ margin:22px 16px 0; }
+    .toolbar{ margin:20px 16px 0; }
+    .banner{ padding:34px 20px 26px; }
+    .story h2{ font-size:1.4rem; }
+    .story h2::before, .story h2::after{ margin:0 8px; }
+    .line{ max-width:100%; gap:8px; }
+    .avatar{ width:32px; height:32px; font-size:0.85rem; }
+    .bubble{ padding:10px 14px 12px; }
+  }
+
+  nav.site {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1.5rem 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  nav.site .brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--tr-ink);
+    text-decoration: none;
+    font-size: 1.05rem;
+    margin-right: auto;
+  }
+  nav.site a.link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+    padding: .3rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  nav.site a.link:hover { color: var(--tr-ink); }
+  nav.site a.link.active { color: var(--tr-red); border-color: var(--tr-red); }
+
+  nav.site .theme-toggle {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--card-border);
+    background: var(--card-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    line-height: 1;
+    transition: border-color .2s ease, transform .3s ease;
+  }
+  nav.site .theme-toggle:hover { border-color: var(--tr-red); transform: rotate(15deg); }
+
+  nav.site .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-left: auto;
+  }
+  nav.site .nav-toggle {
+    display: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--card-border);
+    background: var(--card-bg);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--tr-ink);
+    margin-left: auto;
+  }
+  @media (max-width: 1280px) {
+    nav.site { flex-wrap: wrap; }
+    nav.site .nav-toggle { display: inline-flex; }
+    nav.site .nav-links {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      margin: 1rem 0 0;
+    }
+    nav.site .nav-links.open { display: flex; }
+    nav.site { position: relative; z-index: 10; }
+    nav.site .nav-toggle {
+      position: fixed;
+      top: 12px;
+      right: max(16px, calc((100vw - 820px) / 2 + 16px));
+      z-index: 10;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    nav.site .nav-links.open {
+      position: fixed;
+      top: calc(12px + 2.1rem + 8px);
+      right: max(16px, calc((100vw - 820px) / 2 + 16px));
+      z-index: 10;
+      margin: 0;
+      padding: 1rem 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+  }
+
+  /* lesson counter (tasbih) */
+  .tasbih{ padding:20px 16px 34px; text-align:center; }
+  .tasbih-title{ margin:0; font-weight:600; color:var(--tr-red-dark); }
+  .tasbih-sub{ margin:2px 0 18px; font-size:0.88rem; color:var(--note-text); }
+
+  .tasbih-body{
+    width:220px;
+    margin:0 auto;
+    padding:24px 24px 30px;
+    background:linear-gradient(150deg, #E30A17, #8c0a13);
+    border:3px solid #c9a24b;
+    border-radius:72px 72px 96px 96px;
+    box-shadow:0 14px 30px var(--shadow-1);
+  }
+
+  .tasbih-screen{
+    display:block;
+    padding:8px 14px;
+    background:#dfe6cf;
+    color:#1d2a16;
+    border-radius:10px;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,0.35);
+    font:600 2.5rem/1.15 ui-monospace, Menlo, Consolas, monospace;
+    text-align:right;
+  }
+
+  .tasbih-add{
+    width:112px;
+    height:112px;
+    margin-top:22px;
+    background:#fbeed0;
+    color:#8c0a13;
+    border:4px solid #c9a24b;
+    border-radius:50%;
+    box-shadow:0 7px 0 #7a5a1e;
+    font:700 1.9rem 'Poppins', sans-serif;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .tasbih-add:active{ transform:translateY(5px); box-shadow:0 2px 0 #7a5a1e; }
+  .tasbih-row{ display:flex; justify-content:center; gap:10px; margin-top:22px; }
+  .tasbih-row button{
+    padding:8px 16px;
+    background:rgba(0,0,0,0.2);
+    color:#fffdf9;
+    border:1px solid rgba(255,253,249,0.6);
+    border-radius:999px;
+    font:500 0.82rem 'Poppins', sans-serif;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .tasbih-row button:hover{ background:rgba(0,0,0,0.35); }
+  .tasbih-body button:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+</style>
+</head>
+<body>
+  <nav class="site">
+    <a class="brand" href="../../index.html">Koe</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a class="link" href="../../index.html">Home</a>
+      <a class="link active" href="../index.html">Turkish Lessons</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><span class="icon">🌙</span></button>
+    </div>
+  </nav>
+  <div class="page">
+    <div class="banner">
+      <div class="crescent-star" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14.5 2C8.7 2 4 6.7 4 12.5S8.7 23 14.5 23c2.6 0 5-1 6.8-2.6-1.3.5-2.7.8-4.2.8-6 0-10.9-4.9-10.9-10.9 0-4 2.2-7.5 5.5-9.3-1.2.3-2.4.8-3.4 1.5C10.4 3 12.4 2 14.5 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.6-.5z"/></svg>
+      </div>
+      <p class="eyebrow">Türkçe Diyalog · A1–B2</p>
+      <h1>Yıl dönümü ve yolculuk</h1>
+      <p class="subtitle">Elif ile Yusuf, 9. bölüm</p>
+    </div>
+    <div class="gold-divider"></div>
+
+    <div class="audio-wrap">
+      <p class="audio-label">🎧 Diyaloğu dinle</p>
+      <!-- Put your recording in this folder as elif-ile-yusuf-yolculuk.mp3, or change src below -->
+      <audio controls loop controlsList="nodownload" oncontextmenu="return false" preload="none" src="elif-ile-yusuf-yolculuk.mp3">
+        Tarayıcınız audio etiketini desteklemiyor.
+      </audio>
+    </div>
+
+    <div class="note">
+      Elif ve Yusuf evleneli bir sene oldu. Sonra Zehra ile Endonezya’ya gidiyorlar. <strong>Kalın</strong> kelimeler 601–700 arası kelimeler.
+      <div class="en" lang="en">Elif and Yusuf have been married for a year. Then they go to Indonesia with Zehra. The words in bold are words 601 to 700. The label under each line shows its level and grammar.</div>
+    </div>
+
+    <div class="toolbar">
+      <button class="en-toggle" id="enToggle" type="button" lang="en">Hide English</button>
+    </div>
+
+    <div class="story">
+      <section class="scene">
+        <h2>1. Yıl dönümü</h2>
+        <div class="scene-sub en" lang="en">The anniversary</div>
+        <ol class="dialog">
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Sabahtan beri ayaktayım. Önce bir <strong>duş alayım</strong>.</div>
+              <div class="en" lang="en">I’ve been on my feet since the morning. Let me have a shower first.</div>
+              <div class="gram" lang="en"><b>A1</b> <code>-DAn beri</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Tamam, ben <strong>maçı</strong> izlerim. Bizim <strong>takım</strong> iki aydır kaybetmiyor!</div>
+              <div class="en" lang="en">OK, I’ll watch the match. Our team hasn’t lost for two months!</div>
+              <div class="gram" lang="en"><b>A1</b> <code>-DIr (for)</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Maç mı? Bugünün <strong>tarihine</strong> bak! <strong>Evleneli</strong> tam bir <strong>sene</strong> oldu!</div>
+              <div class="en" lang="en">A match? Look at today’s date! It’s been exactly a year since we got married!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(y)AlI</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Öyle mi? Ne yazık ki tamamen unuttum. <strong>Şirkette</strong> çok iş vardı.</div>
+              <div class="en" lang="en">Really? Unfortunately I completely forgot. There was a lot of work at the company.</div>
+              <div class="gram" lang="en"><b>B2</b> ne yazık ki</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Hiç değilse küçük bir <strong>hediye</strong> almalıydın!</div>
+              <div class="en" lang="en">You should at least have bought a small present!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>hiç değilse, -mAlIydI</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr"><strong>Ağlama</strong>, lütfen! Aa, <strong>elektrikler</strong> <strong>kesildi</strong>. Üstelik sokakta da <strong>ışık</strong> yok!</div>
+              <div class="en" lang="en">Don’t cry, please! Oh, the power’s gone off. What’s more, there’s no light in the street either!</div>
+              <div class="gram" lang="en"><b>B2</b> üstelik</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr"><strong>Sakin</strong> ol ve sakın kalkma, bir yerini <strong>kırarsın</strong>!</div>
+              <div class="en" lang="en">Stay calm and don’t you dare get up, you’ll break something!</div>
+              <div class="gram" lang="en"><b>A2</b> sakın</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr"><strong>Dikkat</strong> et, elimi tut. Duvara dokuna dokuna balkona gidelim.</div>
+              <div class="en" lang="en">Be careful, hold my hand. Let’s go to the balcony, feeling our way along the wall.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(y)A -(y)A</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bunlar ne? Hazırlanmış bir masa, mumlar, <strong>yıldızlar</strong>… Meğer unutmamışsın!</div>
+              <div class="en" lang="en">What’s all this? A table laid ready, candles, stars… So you hadn’t forgotten after all!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mIş + noun, meğer</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Unutmuş gibi yaptım. Sadece bir <strong>şakaydı</strong>!</div>
+              <div class="en" lang="en">I pretended to have forgotten. It was only a joke!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mIş gibi yapmak</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Çok iyi bir <strong>oyuncusun</strong>, ama hiç <strong>komik</strong> değil. Ağlamak üzereydim!</div>
+              <div class="en" lang="en">You’re a very good actor, but it isn’t funny at all. I was about to cry!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAk üzere (about to)</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Özür dilerim <strong>sevgilim</strong>. Madem barıştık, şimdi hediyeni aç.</div>
+              <div class="en" lang="en">I’m sorry, my darling. Since we’ve made up, open your present now.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>madem, -(I)ş-</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bir kolye! Yıldızlar kadar güzel ve çok <strong>ince</strong>. Boynuma <strong>takar</strong> mısın?</div>
+              <div class="en" lang="en">A necklace! It’s as beautiful as the stars, and very fine. Will you put it on my neck?</div>
+              <div class="gram" lang="en"><b>A2</b> kadar (as … as)</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Tabii. Annemin de böyle bir kolyesi var, ama seninki daha güzel!</div>
+              <div class="en" lang="en">Of course. My mum has a necklace like this too, but yours is more beautiful!</div>
+              <div class="gram" lang="en"><b>A1</b> <code>-ki (seninki)</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Ben de sana bir <strong>şiir</strong> yazdım. <strong>Bitirinceye</strong> kadar üç gece uyumadım!</div>
+              <div class="en" lang="en">And I’ve written you a poem. I didn’t sleep for three nights until I finished it!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)IncAyA kadar</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Senin <strong>sesinden</strong> duymak istiyorum. Bana okumaz mısın?</div>
+              <div class="en" lang="en">I want to hear it in your voice. Won’t you read it to me?</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAz mIsIn</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">“<strong>Aşk</strong> bitmez bir yol, <strong>hayat</strong> güzel bir <strong>an</strong>; sen yanımdaysan korkmam karanlıktan.”</div>
+              <div class="en" lang="en">“Love is an endless road, life a beautiful moment; if you’re beside me, I don’t fear the dark.”</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAz + noun</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Sanki ünlü bir <strong>yazar</strong> yazmış! <strong>Metinde</strong> tek bir <strong>hata</strong> yok.</div>
+              <div class="en" lang="en">It’s as if a famous writer wrote it! There isn’t a single mistake in the text.</div>
+              <div class="gram" lang="en"><b>B2</b> sanki</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr"><strong>Gülme</strong>! Öğrenciyken <strong>boş zamanlarımda</strong> hep <strong>yazı</strong> yazardım. Beğendiysen sana yine yazarım.</div>
+              <div class="en" lang="en">Don’t laugh! When I was a student I always used to write in my free time. If you liked it, I’ll write for you again.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(A/I)rdI, -DIysA</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Çok beğendim! Senin gülüşün, bakışın, her şeyin bir <strong>sanat</strong>.</div>
+              <div class="en" lang="en">I liked it very much! Your smile, your look, everything about you is an art.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(y)Iş</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bu <strong>konuda</strong> <strong>dizilerden</strong> mi ders aldın? Emre söyledi, gizli gizli dizi izliyormuşsun!</div>
+              <div class="en" lang="en">Did you take lessons in this from TV series? Emre told me that you’ve been secretly watching series!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(I)yormuş</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Doğru, ama diziler sayesinde Türkçem çok gelişti!</div>
+              <div class="en" lang="en">True, but thanks to the series my Turkish has improved a lot!</div>
+              <div class="gram" lang="en"><b>B2</b> sayesinde</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Hapşu! Galiba biraz üşüdüm.</div>
+              <div class="en" lang="en">Achoo! I think I’m a bit cold.</div>
+              <div class="gram" lang="en"><b>A2</b> galiba</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr"><strong>Çok yaşa</strong>! Evin <strong>dışında</strong> hava sekiz <strong>derece</strong> olduğundan üşüdün. İçeri girelim.</div>
+              <div class="en" lang="en">Bless you! You got cold because it’s eight degrees outside the house. Let’s go in.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIğIndAn</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Işıklar geldi! <strong>Karşı</strong> dairede müzik <strong>çalıyor</strong>. Kendimi ilk günkü gibi <strong>hissediyorum</strong>.</div>
+              <div class="en" lang="en">The lights are back! Music is playing in the flat opposite. I feel like I did on the very first day.</div>
+              <div class="gram" lang="en"><b>A1</b> <code>-ki (günkü)</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">O zaman <strong>dans</strong> edelim! İster yavaş ister hızlı, sen seç.</div>
+              <div class="en" lang="en">Then let’s dance! Whether slow or fast, you choose.</div>
+              <div class="gram" lang="en"><b>B2</b> ister… ister</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr"><strong>Yumuşak</strong> bir müzik olsun. Zehra bütün gün ağlayıp durdu, <strong>henüz</strong> yeni uyudu.</div>
+              <div class="en" lang="en">Let it be soft music. Zehra kept crying all day, she’s only just fallen asleep.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(y)Ip durmak</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Tamam, sessizce dans ederiz. Ay, istemeden ayağına bastım!</div>
+              <div class="en" lang="en">OK, we’ll dance quietly. Oh, I stepped on your foot without meaning to!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-CA (sessizce)</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr"><strong>Hâlâ</strong> öğrenemedin! Ne kadar çok çalışırsan o kadar kötü dans ediyorsun!</div>
+              <div class="en" lang="en">You still haven’t learned! The more you practise, the worse you dance!</div>
+              <div class="gram" lang="en"><b>B2</b> ne kadar… o kadar</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Elimden geldiği kadar yapıyorum. Önemli olan <strong>eğlenceli</strong> olması!</div>
+              <div class="en" lang="en">I’m doing as well as I can. What matters is that it’s fun!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-DIğI kadar</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Biz gerçekten çok <strong>ilginç</strong> bir <strong>çiftiz</strong>!</div>
+              <div class="en" lang="en">We really are a very interesting couple!</div>
+              <div class="gram" lang="en"><b>A1</b> personal endings</div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="scene">
+        <h2>2. Havaalanında</h2>
+        <div class="scene-sub en" lang="en">At the airport</div>
+        <ol class="dialog">
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bavulları <strong>topladım</strong>. Geceden öğlene kadar uçacağız, <strong>yaklaşık</strong> on iki saat!</div>
+              <div class="en" lang="en">I’ve packed the suitcases. We’ll be flying from night until noon, about twelve hours!</div>
+              <div class="gram" lang="en"><b>A1</b> <code>-DAn -(y)A kadar</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Zehracığım, benim <strong>akıllı</strong> kızım! Babaanneni görmeye gidiyoruz. Sıkılma diye oyuncaklarını da aldım.</div>
+              <div class="en" lang="en">My dear little Zehra, my clever girl! We’re going to see your grandmother. I’ve packed your toys too, so you don’t get bored.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-CIğIm, diye</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Yola çıkacağınız zaman bana haber vermenizi söylemiştim! Trafik yüzünden az kalsın sizi kaçırıyordum!</div>
+              <div class="en" lang="en">I’d told you to let me know when you were going to leave! Because of the traffic, I almost missed you!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AcAğI zaman, -mAsInI söylemek, yüzünden, az kalsın</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Hâlbuki sana mesaj atmıştım. <strong>Hafta içi</strong> telefonuna hiç bakmıyorsun!</div>
+              <div class="en" lang="en">But I had sent you a message. You never look at your phone on weekdays!</div>
+              <div class="gram" lang="en"><b>B2</b> hâlbuki</div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Dün şirkette küçük bir <strong>kaza</strong> oldu. Neyse ki bütün <strong>işçiler</strong> iyi.</div>
+              <div class="en" lang="en">There was a small accident at the company yesterday. Luckily all the workers are fine.</div>
+              <div class="gram" lang="en"><b>B2</b> neyse ki</div>
+            </div>
+          </li>
+          <li class="line gorevli">
+            <span class="avatar" aria-hidden="true">G</span>
+            <div class="bubble">
+              <span class="name">Görevli</span>
+              <div class="tr"><strong>Girişte</strong> <strong>sıra</strong> var, lütfen şurada bekleyin ve pasaportlarınızı birer birer gösterin.</div>
+              <div class="en" lang="en">There’s a queue at the entrance, please wait over there and show your passports one by one.</div>
+              <div class="gram" lang="en"><b>A2</b> <code>şura-, birer birer</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Görevli bana çantamda <strong>sigara</strong> olup olmadığını sordu!</div>
+              <div class="en" lang="en">The officer asked me whether there were any cigarettes in my bag!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)Ip -mAdIğInI sormak</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Sende mi? Sen tanıdığım en <strong>sağlıklı</strong>, en sigarasız adamsın!</div>
+              <div class="en" lang="en">In yours? You’re the healthiest, most cigarette-free man I know!</div>
+              <div class="gram" lang="en"><b>A2</b> <code>-lI, -sIz</code></div>
+            </div>
+          </li>
+          <li class="line gorevli">
+            <span class="avatar" aria-hidden="true">G</span>
+            <div class="bubble">
+              <span class="name">Görevli</span>
+              <div class="tr">Bavulunuz otuz beş <strong>kilo</strong>. Beş kilosunu çıkarmadıkça şirketimizce kabul edilemez.</div>
+              <div class="en" lang="en">Your suitcase is thirty-five kilos. Unless you take out five kilos, it can’t be accepted by our company.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAdIkçA, -CA (by)</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Yarısı Zehra’nın oyuncakları! Ya onları ya benim kitaplarımı bırakalım.</div>
+              <div class="en" lang="en">Half of it is Zehra’s toys! Let’s leave either those or my books.</div>
+              <div class="gram" lang="en"><b>B1</b> yarısı, ya… ya</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Fazla para ödemeyeceksek kitaplarını babama veriver!</div>
+              <div class="en" lang="en">If we’re not going to pay extra, just give your books to my dad!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AcAksA, -(y)Iver-</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Olur. Hadi, <strong>çıkış</strong> kapısına doğru <strong>düz</strong> yürüyün. <strong>İyi yolculuklar</strong>!</div>
+              <div class="en" lang="en">Fine. Come on, walk straight on towards the departure gate. Have a good trip!</div>
+              <div class="gram" lang="en"><b>A2</b> <code>-(y)A doğru</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Koltuklar çok <strong>dar</strong> ve <strong>sert</strong>. Yol boyunca uyuyamayacağım!</div>
+              <div class="en" lang="en">The seats are very narrow and hard. I won’t be able to sleep the whole way!</div>
+              <div class="gram" lang="en"><b>A2</b> boyunca</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Öğlen <strong>varacağımız</strong> için şimdi biraz uyumaya çalış.</div>
+              <div class="en" lang="en">Since we’ll arrive at noon, try to sleep a little now.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AcAğI için, -mAyA çalışmak</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Şu <strong>videoya</strong> bak! Endonezya <strong>kuzeyden</strong> <strong>güneye</strong>, <strong>doğudan</strong> <strong>batıya</strong> ada dolu!</div>
+              <div class="en" lang="en">Look at this video! Indonesia is full of islands, from north to south and from east to west!</div>
+              <div class="gram" lang="en"><b>A1</b> <code>-DAn -(y)A</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Köyümüze uçakla gitmek isterdim. Ne var ki orada havaalanı yok, <strong>gemiyle</strong> gideceğiz.</div>
+              <div class="en" lang="en">I’d have liked to go to our village by plane. However, there’s no airport there, so we’ll go by ship.</div>
+              <div class="gram" lang="en"><b>B2</b> ne var ki</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Rüzgâr esiyorsa ve deniz kötüyse <strong>tehlikeli</strong> değil mi?</div>
+              <div class="en" lang="en">If the wind is blowing and the sea is rough, isn’t it dangerous?</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(I)yorsa, -(y)sA</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Hava kötü olduğu takdirde kaptan zaten <strong>izin</strong> vermez. İki ada <strong>arasında</strong> sadece otuz <strong>kilometre</strong> var.</div>
+              <div class="en" lang="en">If the weather is bad, the captain won’t allow it anyway. There are only thirty kilometres between the two islands.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIğI takdirde</code></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="scene">
+        <h2>3. Endonezya’da</h2>
+        <div class="scene-sub en" lang="en">In Indonesia</div>
+        <ol class="dialog">
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Sen uyuduğun sırada denizin <strong>ortasında</strong> yunuslar gördüm! Ne güzel <strong>hayvanlar</strong>! Üstlerinde de <strong>kuşlar</strong> uçuyordu.</div>
+              <div class="en" lang="en">While you were asleep, I saw dolphins in the middle of the sea! What beautiful animals! And birds were flying above them.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIğI sırada</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Beni uyandırabilirdin!</div>
+              <div class="en" lang="en">You could have woken me up!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-(y)AbilirdI</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Zehra’yı kıskandırırcasına uyuyordun! Gülmeden edemedim!</div>
+              <div class="en" lang="en">You were sleeping as if to make Zehra jealous! I couldn’t help laughing!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(A/I)rcAsInA, -mAdAn edememek</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Bak, evimiz şu <strong>geniş</strong> bahçeli ev, denize yüz <strong>metre</strong>. Babamın dediğine göre annem biz gelene dek kapıda beklemiş!</div>
+              <div class="en" lang="en">Look, our house is the one with the wide garden, a hundred metres from the sea. According to my dad, my mum waited at the door until we came!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIğInA göre, -(y)AnA dek</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Annen ne kadar güler yüzlü! Herkes bizim için giyinip süslenmiş. Hemen kucaklaştık!</div>
+              <div class="en" lang="en">How friendly your mum is! Everyone has got dressed up for us. We hugged each other straight away!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(A/I)r + noun, -(I)n-, -lAş-</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Babam bütün köyü <strong>davet</strong> etmiş. Bunun yanı sıra <strong>gazeteden</strong> bir <strong>grup</strong> da fotoğraf çekmeye gelmiş!</div>
+              <div class="en" lang="en">My dad has invited the whole village. In addition, a group from the newspaper has come to take photos too!</div>
+              <div class="gram" lang="en"><b>B2</b> bunun yanı sıra</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Yol yorgunluğuna rağmen çok mutluyum. Burası gerçekten görülesi bir yer! Gerek annen gerek baban çok tatlı!</div>
+              <div class="en" lang="en">In spite of being tired from the journey, I’m very happy. This is a place really worth seeing! Both your mum and your dad are so sweet!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>noun + -(y)A rağmen, -(y)AsI, gerek… gerek</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Daha görülecek çok yer var! Babam sana <strong>doğum</strong> yerimi göstermem gerektiğini söyledi.</div>
+              <div class="en" lang="en">There are many more places to see! My dad said that I should show you the place where I was born.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AcAk + noun, -mAsI gerektiğini söylemek</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Çok isterim! İki <strong>kültür</strong> arasında büyük <strong>fark</strong> var. Bununla birlikte, aile sevgisi aynı.</div>
+              <div class="en" lang="en">I’d love that! There’s a big difference between the two cultures. Nevertheless, the love of a family is the same.</div>
+              <div class="gram" lang="en"><b>B2</b> bununla birlikte</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Seni tanımaları için yarın eski arkadaşlarımla <strong>buluşacağız</strong>. Sonra, hava güzel oldu mu seni denize <strong>götüreceğim</strong>. <strong>Planım</strong> bu!</div>
+              <div class="en" lang="en">So that they can get to know you, we’ll meet my old friends tomorrow. Then, as soon as the weather is nice, I’ll take you to the sea. That’s my plan!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAsI için, -DI mI</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr"><strong>Acaba</strong> Zehra <strong>büyüdüğü</strong> zaman hangi <strong>mesleği</strong> seçecek?</div>
+              <div class="en" lang="en">I wonder which profession Zehra will choose when she grows up.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIğI zaman</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Ne isterse! Yeter ki iyi bir <strong>eğitim</strong> alsın. <strong>Bilgi</strong> en büyük hazinedir.</div>
+              <div class="en" lang="en">Whatever she wants! As long as she gets a good education. Knowledge is the greatest treasure.</div>
+              <div class="gram" lang="en"><b>B2</b> yeter ki</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bence yazar olacak. Nitekim kitapları çok seviyor: dün <strong>kalın</strong> bir kitabı yedi!</div>
+              <div class="en" lang="en">I think she’ll be a writer. Indeed, she loves books: yesterday she ate a thick one!</div>
+              <div class="gram" lang="en"><b>B2</b> nitekim</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr"><strong>Durum</strong> çok güzel: ailece buradayız, hava harika. Mutsuz olmak için hiçbir <strong>sebep</strong> yok!</div>
+              <div class="en" lang="en">Things are very good: we’re here as a family, and the weather is wonderful. There’s no reason to be unhappy!</div>
+              <div class="gram" lang="en"><b>B1</b> ailece</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Evlendik evleneli hiç sıkılmadım. <strong>Sonuç</strong>: Seninle her yer evim!</div>
+              <div class="en" lang="en">Ever since we got married, I’ve never once been bored. The conclusion: with you, everywhere is home!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-DI -(y)AlI</code></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <div class="tulip-row" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2 2-3 5-3 7 0 1.7.9 3 2 3.6V17h2v-4.4c1.1-.6 2-1.9 2-3.6 0-2-1-5-3-7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2 2-3 5-3 7 0 1.7.9 3 2 3.6V17h2v-4.4c1.1-.6 2-1.9 2-3.6 0-2-1-5-3-7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2 2-3 5-3 7 0 1.7.9 3 2 3.6V17h2v-4.4c1.1-.6 2-1.9 2-3.6 0-2-1-5-3-7z"/></svg>
+      </div>
+    </div>
+
+    <div class="tasbih">
+      <p class="tasbih-title">Bu dersi kaç kez çalıştım?</p>
+      <p class="tasbih-sub" lang="en">Tap the button each time you finish the lesson.</p>
+      <div class="tasbih-body">
+        <output class="tasbih-screen" id="count">0</output>
+        <button class="tasbih-add" id="countAdd" type="button" aria-label="Add one">+1</button>
+        <div class="tasbih-row" lang="en">
+          <button id="countUndo" type="button">Undo</button>
+          <button id="countReset" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>Elif ile Yusuf · İstanbul teması</footer>
+  </div>
+
+  <script>
+    // Show or hide the English lines
+    const enToggle = document.getElementById('enToggle');
+
+    enToggle.onclick = () => {
+      const hidden = document.body.classList.toggle('hide-en');
+      enToggle.textContent = hidden ? 'Show English' : 'Hide English';
+    };
+
+    // Lesson counter: use a different name in countKey for each lesson
+    const countKey = 'lesson-count:elif-ile-yusuf-yolculuk';
+    const count = document.getElementById('count');
+
+    const setCount = (number) => {
+      count.textContent = number;
+      localStorage.setItem(countKey, number);
+    };
+
+    count.textContent = localStorage.getItem(countKey) || 0;
+
+    document.getElementById('countAdd').onclick = () => {
+      setCount(Number(count.textContent) + 1);
+    };
+
+    document.getElementById('countUndo').onclick = () => {
+      setCount(Math.max(0, Number(count.textContent) - 1));
+    };
+
+    document.getElementById('countReset').onclick = () => {
+      if (confirm('Reset the count to 0?')) setCount(0);
+    };
+  </script>
+  <script>
+    // Fallback: wire dark mode + hamburger only if ../theme.js didn't load (it sets data-theme when it does)
+    if (!document.documentElement.hasAttribute('data-theme')) {
+      const themeKey = 'koe-theme';
+      const themeIcon = document.querySelector('#themeToggle .icon');
+      const applyTheme = function (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (themeIcon) themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      };
+      applyTheme(localStorage.getItem(themeKey) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(themeKey, next);
+        applyTheme(next);
+      });
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      navToggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elif ile Yusuf 13: Japonya’dan misafir</title>
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tr-red:#E30A17;
+    --tr-red-dark:#a90c16;
+    --tr-cream:#fdf6ec;
+    --tr-gold:#c9a24b;
+    --tr-ink:#2b1b12;
+    --muted:#8a7a5f;
+    --card-bg:#fffdf9;
+    --card-border:rgba(201,162,75,0.35);
+    --shadow-1:rgba(43,27,18,0.18);
+    --shadow-2:rgba(43,27,18,0.08);
+    --audio-bg-1:#fbf1de;
+    --audio-bg-2:#f7e6c4;
+    --audio-border:rgba(201,162,75,0.4);
+    --note-bg:#fbf1de;
+    --note-text:#5a4a30;
+    --bg-glow:rgba(227,10,23,0.10);
+    --bubble-me:#fbe6e1;
+    --bubble-me-border:rgba(169,12,22,0.18);
+  }
+
+  html[data-theme="dark"]{
+    --tr-red:#ff5346;
+    --tr-red-dark:#ff9284;
+    --tr-cream:#15100c;
+    --tr-gold:#e3b768;
+    --tr-ink:#f0e6d8;
+    --muted:#b8a687;
+    --card-bg:#211a14;
+    --card-border:rgba(227,183,104,0.25);
+    --shadow-1:rgba(0,0,0,0.5);
+    --shadow-2:rgba(0,0,0,0.35);
+    --audio-bg-1:#2a2018;
+    --audio-bg-2:#241b13;
+    --audio-border:rgba(227,183,104,0.3);
+    --note-bg:#2a2018;
+    --note-text:#dcccac;
+    --bg-glow:rgba(227,10,23,0.18);
+    --bubble-me:#3a1f1a;
+    --bubble-me-border:rgba(255,146,132,0.22);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Poppins', sans-serif;
+    color:var(--tr-ink);
+    background:
+      radial-gradient(circle at 15% 10%, var(--bg-glow), transparent 40%),
+      radial-gradient(circle at 85% 85%, var(--bg-glow), transparent 40%),
+      var(--tr-cream);
+    padding:48px 16px 80px;
+    line-height:1.85;
+    transition: background .25s ease, color .25s ease;
+  }
+
+  /* subtle Turkish tile-inspired background pattern */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.05;
+    background-image:
+      radial-gradient(var(--tr-red) 2px, transparent 2px);
+    background-size:34px 34px;
+    z-index:0;
+  }
+
+  .page{
+    position:relative;
+    z-index:1;
+    max-width:820px;
+    margin:0 auto;
+    background:var(--card-bg);
+    border-radius:18px;
+    box-shadow:0 20px 60px var(--shadow-1), 0 2px 8px var(--shadow-2);
+    overflow:clip;
+    border:1px solid var(--card-border);
+    transition: background .25s ease, border-color .25s ease;
+  }
+
+  .banner{
+    background:linear-gradient(135deg, #E30A17 0%, #a90c16 100%);
+    color:#fffdf9;
+    padding:44px 32px 34px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .banner::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(120deg, rgba(255,255,255,0.08) 0%, transparent 45%);
+  }
+
+  .crescent-star{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:14px;
+    position:relative;
+    z-index:1;
+  }
+
+  .crescent-star svg{
+    width:34px;
+    height:34px;
+    fill:#fffdf9;
+    opacity:0.95;
+  }
+
+  .eyebrow{
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    font-weight:400;
+    color:rgba(255,253,249,0.85);
+    margin:0 0 8px;
+    position:relative;
+    z-index:1;
+  }
+
+  h1{
+    font-family:'Poppins', sans-serif;
+    font-weight:700;
+    font-size:clamp(2rem, 5vw, 2.9rem);
+    line-height:1.25;
+    margin:0;
+    letter-spacing:0.03em;
+    position:relative;
+    z-index:1;
+    text-shadow:0 2px 10px rgba(0,0,0,0.15);
+  }
+
+  .subtitle{
+    margin:10px 0 0;
+    font-weight:300;
+    color:rgba(255,253,249,0.9);
+    font-size:1.05rem;
+    position:relative;
+    z-index:1;
+  }
+
+  .gold-divider{
+    height:3px;
+    background:linear-gradient(90deg, transparent, var(--tr-gold), transparent);
+  }
+
+  .audio-wrap{
+    margin:26px 32px 0;
+    padding:18px 20px;
+    background:linear-gradient(135deg, var(--audio-bg-1), var(--audio-bg-2));
+    border:1px solid var(--audio-border);
+    border-radius:10px;
+    text-align:center;
+  }
+
+  .audio-label{
+    margin:0 0 10px;
+    font-weight:600;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    color:var(--tr-red-dark);
+  }
+
+  .audio-wrap audio{
+    width:100%;
+    max-width:520px;
+    accent-color:var(--tr-red);
+  }
+
+  .note{
+    margin:26px 32px 0;
+    padding:18px 20px;
+    background:var(--note-bg);
+    border-left:4px solid var(--tr-gold);
+    border-radius:6px;
+    font-size:0.92rem;
+    color:var(--note-text);
+    line-height:1.7;
+  }
+
+  .note strong{ color:var(--tr-red-dark); }
+
+  .toolbar{
+    position:sticky;
+    top: 12px;
+    z-index:2;
+    pointer-events:none;
+    display:flex;
+    justify-content:center;
+    margin:22px 32px 0;
+  }
+
+  .en-toggle{
+    pointer-events:auto;
+    font:inherit;
+    font-size:0.88rem;
+    font-weight:500;
+    line-height:1.4;
+    color:var(--tr-red-dark);
+    background:var(--card-bg);
+    border:1.5px solid var(--tr-gold);
+    border-radius:999px;
+    padding:9px 22px;
+    cursor:pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .en-toggle:hover{ border-color:var(--tr-red); background:var(--note-bg); }
+  .en-toggle:focus-visible{ outline:3px solid var(--tr-gold); outline-offset:2px; }
+
+  .story{ padding:36px 40px 20px; }
+
+  .scene + .scene{ margin-top:48px; }
+
+  .story h2{
+    font-weight:600;
+    text-align:center;
+    color:var(--tr-red-dark);
+    font-size:1.7rem;
+    line-height:1.35;
+    margin:0;
+  }
+
+  .story h2::before,
+  .story h2::after{
+    content:"❊";
+    color:var(--tr-gold);
+    font-size:1rem;
+    margin:0 14px;
+    vertical-align:middle;
+  }
+
+  .scene-sub{
+    text-align:center;
+    color:var(--note-text);
+    font-size:0.92rem;
+    margin:4px 0 0;
+  }
+
+  .dialog{
+    list-style:none;
+    margin:26px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .line{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    max-width:88%;
+  }
+
+  .avatar{
+    flex:none;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    font-size:0.95rem;
+    line-height:1;
+    color:#fffdf9;
+    background:#5a4a30;
+  }
+  .elif .avatar{ background:#E30A17; }
+  .anne .avatar{ background:#8c0a13; }
+  .baba .avatar{ background:#5a4a30; }
+  .rani .avatar{ background:#8a3f6b; }
+  .komsu .avatar{ background:#2f6b66; }
+  .satici .avatar{ background:#2c4a7c; }
+  .emre .avatar{ background:#4f6b2f; }
+  .yusuf .avatar{ background:#c9a24b; color:#2b1b12; }
+
+  .bubble{
+    min-width:0;
+    background:var(--note-bg);
+    border:1px solid var(--card-border);
+    border-radius:4px 16px 16px 16px;
+    padding:12px 18px 14px;
+    line-height:1.7;
+    overflow-wrap:break-word;
+  }
+
+  .name{
+    display:block;
+    font-weight:600;
+    font-size:0.8rem;
+    line-height:1.5;
+    color:var(--tr-red-dark);
+    margin-bottom:2px;
+  }
+
+  .bubble strong{ font-weight:600; }
+  .name strong{ font-weight:inherit; }
+
+  .en{
+    color:var(--note-text);
+    font-size:0.88rem;
+    line-height:1.6;
+    margin-top:6px;
+  }
+
+  /* Yusuf, the learner, speaks from the right */
+  .yusuf{ align-self:flex-end; flex-direction:row-reverse; }
+  .yusuf .bubble{
+    background:var(--bubble-me);
+    border-color:var(--bubble-me-border);
+    border-radius:16px 4px 16px 16px;
+  }
+
+  .gram{
+    margin-top:9px;
+    padding-top:7px;
+    border-top:1px solid var(--card-border);
+    font-size:0.8rem;
+    line-height:1.5;
+    color:var(--note-text);
+  }
+  .gram b{ font-weight:600; color:var(--tr-red-dark); margin-right:4px; }
+  .gram code{ font-family:ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace; font-size:0.95em; }
+
+  body.hide-en .en{ display:none; }
+
+  .tulip-row{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    padding:36px 0 14px;
+  }
+
+  .tulip-row svg{
+    width:26px;
+    height:26px;
+    fill:var(--tr-red);
+    opacity:0.85;
+  }
+
+  footer{
+    text-align:center;
+    padding:18px;
+    font-size:0.8rem;
+    color:var(--muted);
+    letter-spacing:0.05em;
+  }
+
+  @media (max-width:600px){
+    .story{ padding:28px 16px 12px; }
+    .note{ margin:22px 16px 0; }
+    .audio-wrap{ margin:22px 16px 0; }
+    .toolbar{ margin:20px 16px 0; }
+    .banner{ padding:34px 20px 26px; }
+    .story h2{ font-size:1.4rem; }
+    .story h2::before, .story h2::after{ margin:0 8px; }
+    .line{ max-width:100%; gap:8px; }
+    .avatar{ width:32px; height:32px; font-size:0.85rem; }
+    .bubble{ padding:10px 14px 12px; }
+  }
+
+  nav.site {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1.5rem 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  nav.site .brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--tr-ink);
+    text-decoration: none;
+    font-size: 1.05rem;
+    margin-right: auto;
+  }
+  nav.site a.link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+    padding: .3rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  nav.site a.link:hover { color: var(--tr-ink); }
+  nav.site a.link.active { color: var(--tr-red); border-color: var(--tr-red); }
+
+  nav.site .theme-toggle {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--card-border);
+    background: var(--card-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    line-height: 1;
+    transition: border-color .2s ease, transform .3s ease;
+  }
+  nav.site .theme-toggle:hover { border-color: var(--tr-red); transform: rotate(15deg); }
+
+  nav.site .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-left: auto;
+  }
+  nav.site .nav-toggle {
+    display: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--card-border);
+    background: var(--card-bg);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--tr-ink);
+    margin-left: auto;
+  }
+  @media (max-width: 1280px) {
+    nav.site { flex-wrap: wrap; }
+    nav.site .nav-toggle { display: inline-flex; }
+    nav.site .nav-links {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      margin: 1rem 0 0;
+    }
+    nav.site .nav-links.open { display: flex; }
+    nav.site { position: relative; z-index: 10; }
+    nav.site .nav-toggle {
+      position: fixed;
+      top: 12px;
+      right: max(16px, calc((100vw - 820px) / 2 + 16px));
+      z-index: 10;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    nav.site .nav-links.open {
+      position: fixed;
+      top: calc(12px + 2.1rem + 8px);
+      right: max(16px, calc((100vw - 820px) / 2 + 16px));
+      z-index: 10;
+      margin: 0;
+      padding: 1rem 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+  }
+
+  /* lesson counter (tasbih) */
+  .tasbih{ padding:20px 16px 34px; text-align:center; }
+  .tasbih-title{ margin:0; font-weight:600; color:var(--tr-red-dark); }
+  .tasbih-sub{ margin:2px 0 18px; font-size:0.88rem; color:var(--note-text); }
+
+  .tasbih-body{
+    width:220px;
+    margin:0 auto;
+    padding:24px 24px 30px;
+    background:linear-gradient(150deg, #E30A17, #8c0a13);
+    border:3px solid #c9a24b;
+    border-radius:72px 72px 96px 96px;
+    box-shadow:0 14px 30px var(--shadow-1);
+  }
+
+  .tasbih-screen{
+    display:block;
+    padding:8px 14px;
+    background:#dfe6cf;
+    color:#1d2a16;
+    border-radius:10px;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,0.35);
+    font:600 2.5rem/1.15 ui-monospace, Menlo, Consolas, monospace;
+    text-align:right;
+  }
+
+  .tasbih-add{
+    width:112px;
+    height:112px;
+    margin-top:22px;
+    background:#fbeed0;
+    color:#8c0a13;
+    border:4px solid #c9a24b;
+    border-radius:50%;
+    box-shadow:0 7px 0 #7a5a1e;
+    font:700 1.9rem 'Poppins', sans-serif;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .tasbih-add:active{ transform:translateY(5px); box-shadow:0 2px 0 #7a5a1e; }
+  .tasbih-row{ display:flex; justify-content:center; gap:10px; margin-top:22px; }
+  .tasbih-row button{
+    padding:8px 16px;
+    background:rgba(0,0,0,0.2);
+    color:#fffdf9;
+    border:1px solid rgba(255,253,249,0.6);
+    border-radius:999px;
+    font:500 0.82rem 'Poppins', sans-serif;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .tasbih-row button:hover{ background:rgba(0,0,0,0.35); }
+  .tasbih-body button:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+</style>
+</head>
+<body>
+  <nav class="site">
+    <a class="brand" href="../../index.html">Koe</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a class="link" href="../../index.html">Home</a>
+      <a class="link active" href="../index.html">Turkish Lessons</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><span class="icon">🌙</span></button>
+    </div>
+  </nav>
+  <div class="page">
+    <div class="banner">
+      <div class="crescent-star" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14.5 2C8.7 2 4 6.7 4 12.5S8.7 23 14.5 23c2.6 0 5-1 6.8-2.6-1.3.5-2.7.8-4.2.8-6 0-10.9-4.9-10.9-10.9 0-4 2.2-7.5 5.5-9.3-1.2.3-2.4.8-3.4 1.5C10.4 3 12.4 2 14.5 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.6-.5z"/></svg>
+      </div>
+      <p class="eyebrow">Türkçe Diyalog · A1–B2</p>
+      <h1>Japonya’dan misafir</h1>
+      <p class="subtitle">Elif ile Yusuf, 13. bölüm</p>
+    </div>
+    <div class="gold-divider"></div>
+
+    <div class="audio-wrap">
+      <p class="audio-label">🎧 Diyaloğu dinle</p>
+      <!-- Put your recording in this folder as elif-ile-yusuf-misafir.mp3, or change src below -->
+      <audio controls loop controlsList="nodownload" oncontextmenu="return false" preload="none" src="elif-ile-yusuf-misafir.mp3">
+        Tarayıcınız audio etiketini desteklemiyor.
+      </audio>
+    </div>
+
+    <div class="note">
+      Yusuf’un kuzeni Rani, Japonya’dan geliyor. Birlikte İstanbul’u geziyorlar ve pikniğe gidiyorlar. <strong>Kalın</strong> kelimeler 1001–1100 arası kelimeler.
+      <div class="en" lang="en">Yusuf’s cousin Rani comes from Japan. They visit Istanbul together and go on a picnic. The words in bold are words 1,001 to 1,100. The label under each line shows its level and grammar.</div>
+    </div>
+
+    <div class="toolbar">
+      <button class="en-toggle" id="enToggle" type="button" lang="en">Hide English</button>
+    </div>
+
+    <div class="story">
+      <section class="scene">
+        <h2>1. Misafir geliyor</h2>
+        <div class="scene-sub en" lang="en">A guest is coming</div>
+        <ol class="dialog">
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Elif, müjde! <strong>Kuzenim</strong> Rani <strong>Japonya</strong>’dan geliyor! Haftaya burada olacak.</div>
+              <div class="en" lang="en">Elif, good news! My cousin Rani is coming from Japan! She’ll be here next week.</div>
+              <div class="gram" lang="en"><b>A2</b> haftaya</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Ne güzel! Rani nasıl biri? Onu hiç görmedim.</div>
+              <div class="en" lang="en">How nice! What is Rani like? I’ve never seen her.</div>
+              <div class="gram" lang="en"><b>A2</b> nasıl bir(i)</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr"><strong>Esmer</strong>, <strong>kıvırcık</strong> saçlı, çok neşeli. On yıldır Tokyo’da yaşıyor, <strong>Japonca</strong> konuşmayı da biliyor.</div>
+              <div class="en" lang="en">She’s dark, with curly hair, and very cheerful. She’s lived in Tokyo for ten years, and she knows how to speak Japanese.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAyI bilmek</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Şu <strong>gri</strong> duvarlar hoşuma gitmiyor. Salonu açık maviye boyayalım!</div>
+              <div class="en" lang="en">I don’t like these grey walls. Let’s paint the living room light blue!</div>
+              <div class="gram" lang="en"><b>A2</b> hoşuna gitmek, açık + colour</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Ben <strong>turuncu</strong> ya da <strong>mor</strong> isterim! Zehra’nın odası da <strong>pembe</strong> olsun. Peki, hangimiz boyayacak?</div>
+              <div class="en" lang="en">I’d like orange or purple! And let’s make Zehra’s room pink. So, which of us is going to paint?</div>
+              <div class="gram" lang="en"><b>A2</b> hangimiz</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">İkimiz! Önce <strong>mobilyaları</strong> ortaya çekeriz, sonra boyarız.</div>
+              <div class="en" lang="en">Both of us! First we’ll pull the furniture into the middle, then we’ll paint.</div>
+              <div class="gram" lang="en"><b>A2</b> önce … sonra</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Eyvah! Dolabı çekeyim derken <strong>lambayı</strong> kırdım!</div>
+              <div class="en" lang="en">Oh no! While trying to pull the cupboard, I broke the lamp!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AyIm derken</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr"><strong>Kahverengi</strong> halıya da <strong>lacivert</strong> boya dökmüşsün! Beni duymazlıktan gelme, Yusuf!</div>
+              <div class="en" lang="en">And you’ve spilled navy blue paint on the brown carpet! Don’t pretend you can’t hear me, Yusuf!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAzlIktAn gelmek</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Benim döktüğümü itiraf ediyorum! Yenisini almaya söz veriyorum, <strong>faturası</strong> benden.</div>
+              <div class="en" lang="en">I admit that I spilled it! I promise to buy a new one, the bill is on me.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIğInI itiraf etmek, -mAyA söz vermek</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Kışlıkları kaldırmaya vakit bulamadım. Şu <strong>kazakları</strong>, <strong>montları</strong> ve <strong>eldivenleri</strong> bir <strong>poşete</strong> koyalım.</div>
+              <div class="en" lang="en">I haven’t found time to put the winter clothes away. Let’s put these jumpers, coats and gloves in a bag.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAyA vakit bulmak</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Montumun <strong>düğmesi</strong> kopmuş. <strong>Makası</strong> aradım aradım, bulamadım!</div>
+              <div class="en" lang="en">The button on my coat has come off. I looked and looked for the scissors, but I couldn’t find them!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIm -DIm</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bu evdekiler hiçbir şeyi yerine koymuyor! Neyse, Rani için bir <strong>battaniye</strong> bulabildim.</div>
+              <div class="en" lang="en">The people in this house never put anything back in its place! Anyway, I managed to find a blanket for Rani.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-DAkiler, -(y)AbildI</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr"><strong>Klima</strong> çalışmadı gitti! Usta ancak önümüzdeki hafta gelebilecekmiş.</div>
+              <div class="en" lang="en">The air conditioner just won’t work! The repairman says he can only come next week.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAdI gitti, önümüzdeki, -(y)Abilecek</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Ben banyoya <strong>sabun</strong> ve <strong>şampuan</strong> koyayım. Sen de <strong>bulaşıkları</strong> yıkamaya üşenme, lütfen!</div>
+              <div class="en" lang="en">I’ll put soap and shampoo in the bathroom. And please don’t be too lazy to wash the dishes!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAyA üşenmek</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Bir <strong>bulaşık makinesi</strong> almayı teklif ediyorum! Elde yıkamaktan bıktım.</div>
+              <div class="en" lang="en">I suggest buying a dishwasher! I’m fed up with washing by hand.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAyI teklif etmek, -mAktAn bıkmak</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Daha dün “<strong>Tencere</strong> yıkamayı severim” diyordun!</div>
+              <div class="en" lang="en">Only yesterday you were saying “I love washing saucepans”!</div>
+              <div class="gram" lang="en"><b>A2</b> <code>-mAyI sevmek</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Baksana, <strong>zil</strong> çalıyor! Ellerim ıslak.</div>
+              <div class="en" lang="en">Go and look, the doorbell’s ringing! My hands are wet.</div>
+              <div class="gram" lang="en"><b>A2</b> <code>-sAnA</code></div>
+            </div>
+          </li>
+          <li class="line komsu">
+            <span class="avatar" aria-hidden="true">K</span>
+            <div class="bubble">
+              <span class="name">Komşu</span>
+              <div class="tr">Komşuluk etmek önemlidir! Size <strong>börek</strong> getirdim: <strong>ununu</strong> da <strong>baharatını</strong> da kendim seçtim.</div>
+              <div class="en" lang="en">Being a good neighbour is important! I’ve brought you börek: I chose both the flour and the spices myself.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-lIk etmek</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Yaptığınız her şey birbirinden güzel! Size bir <strong>fincan</strong> kahve yapayım mı?</div>
+              <div class="en" lang="en">Everything you make is better than the last! Shall I make you a cup of coffee?</div>
+              <div class="gram" lang="en"><b>B2</b> birbirinden + adjective</div>
+            </div>
+          </li>
+          <li class="line komsu">
+            <span class="avatar" aria-hidden="true">K</span>
+            <div class="bubble">
+              <span class="name">Komşu</span>
+              <div class="tr">Olur! Ben <strong>ev hanımıyım</strong>, bir tek kahve içerken otururum.</div>
+              <div class="en" lang="en">Yes, please! I’m a housewife, I only sit down when I’m having coffee.</div>
+              <div class="gram" lang="en"><b>B1</b> bir tek</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Uçak yediye çeyrek kala iniyor! <strong>Garajın</strong> anahtarı sende var mı yok mu?</div>
+              <div class="en" lang="en">The plane lands at a quarter to seven! Have you got the garage key or not?</div>
+              <div class="gram" lang="en"><b>A2</b> <code>-(y)A … kala, var mı yok mu</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bende. Ama havaalanında en zor şey <strong>park etmektir</strong>!</div>
+              <div class="en" lang="en">I’ve got it. But at the airport, the hardest thing is parking!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAktIr</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Yusuf, Elif! Tam “Beni unuttular” diye düşünüyordum ki sizi gördüm!</div>
+              <div class="en" lang="en">Yusuf, Elif! I was just thinking “They’ve forgotten me” when I saw you!</div>
+              <div class="gram" lang="en"><b>B1</b> diye düşünmek</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Hoş geldin, Rani! Tıpkı Yusuf gibi <strong>gülümsüyorsun</strong>, gözlerin de onunkilerin aynısı!</div>
+              <div class="en" lang="en">Welcome, Rani! You smile just like Yusuf, and your eyes are exactly the same as his!</div>
+              <div class="gram" lang="en"><b>B1</b> aynısı</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Türkçeyi internette bir <strong>kursta</strong> öğrendim. Her sabah <strong>kulaklığımla</strong> dinleyebildiğim kadar dinledim.</div>
+              <div class="en" lang="en">I learned Turkish on an online course. Every morning I listened with my headphones as much as I could.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)Abildiği kadar</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr"><strong>Apartmandakiler</strong> seni çok merak ediyor. Nermin Hanım seni <strong>sarışın</strong> zannediyormuş!</div>
+              <div class="en" lang="en">Everyone in our building is curious about you. Nermin thought you were blonde!</div>
+              <div class="gram" lang="en"><b>B1</b> zannetmek</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Sarışın mı? Hiç de değilim!</div>
+              <div class="en" lang="en">Blonde? I’m not at all!</div>
+              <div class="gram" lang="en"><b>B1</b> hiç de … değil</div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="scene">
+        <h2>2. İstanbul gezisi</h2>
+        <div class="scene-sub en" lang="en">A trip to Istanbul</div>
+        <ol class="dialog">
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">İstanbul’u görmek için can atıyorum! <strong>Gidiş dönüş</strong> bilet aldınız mı?</div>
+              <div class="en" lang="en">I’m dying to see Istanbul! Did you buy return tickets?</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAk için can atmak</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Aldık! Otele <strong>rezervasyon</strong> yapmadık, çünkü Elif’in ailesi bizi bekliyor olacak.</div>
+              <div class="en" lang="en">We did! We haven’t booked a hotel, because Elif’s family will be waiting for us.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(I)yor olacak</code></div>
+            </div>
+          </li>
+          <li class="line anne">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="bubble">
+              <span class="name">Anne</span>
+              <div class="tr">Hoş geldiniz! <strong>Torunum</strong> ne kadar büyümüş! Onu görmeyi çok özledim.</div>
+              <div class="en" lang="en">Welcome! How my grandchild has grown! I’ve really missed seeing her.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAyI özlemek</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Rani, kızım, önce <strong>vapura</strong> binelim. Martılara <strong>simit</strong> atmayan, İstanbul’u gördüm demesin!</div>
+              <div class="en" lang="en">Rani, dear, let’s take the ferry first. Nobody who hasn’t thrown simit to the seagulls should say they’ve seen Istanbul!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAyAn</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr"><strong>Fotoğraf çekiyordum</strong>, bir baktım ki bir martı simidimi almış!</div>
+              <div class="en" lang="en">I was taking a photo, and the next thing I knew, a seagull had taken my simit!</div>
+              <div class="gram" lang="en"><b>B2</b> bir baktım ki</div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr">Bugün arka arkaya <strong>tramvaya</strong>, <strong>dolmuşa</strong> ve <strong>minibüse</strong> bineceğiz!</div>
+              <div class="en" lang="en">Today we’re going to take the tram, the shared taxi and the minibus one after another!</div>
+              <div class="gram" lang="en"><b>B1</b> arka arkaya</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Arabayla gitsek daha kolay olmaz mıydı? <strong>Ehliyetin</strong> yok mu, Emre?</div>
+              <div class="en" lang="en">Wouldn’t it be easier if we went by car? Haven’t you got a driving licence, Emre?</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAz mIydI</code></div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr">Yok ama kazanmak umuduyla sınava üç kere girdim!</div>
+              <div class="en" lang="en">No, but I’ve taken the test three times in the hope of passing!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAk umuduyla</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bir kere, araba kullanmaya ihtiyacımız yok. Dahası, trafik korkunç!</div>
+              <div class="en" lang="en">For one thing, we have no need to drive. What’s more, the traffic is awful!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>bir kere, dahası, -mAyA ihtiyacı olmak</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr"><strong>Yorulan</strong> var mı? <strong>Şurada</strong> eski bir <strong>kafe</strong> var, yan yana oturabiliriz.</div>
+              <div class="en" lang="en">Is anyone tired? There’s an old café over there, we can sit side by side.</div>
+              <div class="gram" lang="en"><b>A2</b> yan yana</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Bu kahve bana biraz acı gibi geldi. Bir <strong>ayran</strong> alabilir miyim?</div>
+              <div class="en" lang="en">This coffee seemed a bit bitter to me. Could I have an ayran?</div>
+              <div class="gram" lang="en"><b>B2</b> gibi gelmek</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Benim de canım <strong>kebap</strong> istiyor! İyi bir <strong>lokanta</strong> bulalım.</div>
+              <div class="en" lang="en">And I feel like a kebab! Let’s find a good restaurant.</div>
+              <div class="gram" lang="en"><b>A2</b> canı istemek</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Babamın bir arkadaşı <strong>aşçı</strong>. Eti <strong>kasaptan</strong> kendisi seçer; kilosu pahalı da olsa en iyisini alır.</div>
+              <div class="en" lang="en">A friend of my dad’s is a cook. He chooses the meat at the butcher’s himself; even if a kilo is expensive, he gets the best.</div>
+              <div class="gram" lang="en"><b>A2</b> kilosu</div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Bu <strong>sakalla</strong> lokantaya gidecek değilim! Önce <strong>berbere</strong> uğrayıp <strong>bıyığımı</strong> da düzelttireyim.</div>
+              <div class="en" lang="en">I’m not going to a restaurant with this beard! First let me stop at the barber’s and have my moustache trimmed too.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AcAk değil</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Kimi berbere gidiyor, kimi <strong>kuaföre</strong>! Ben de elbisemi <strong>terziden</strong> alayım.</div>
+              <div class="en" lang="en">Some are going to the barber’s, some to the hairdresser’s! And I’ll pick up my dress from the tailor’s.</div>
+              <div class="gram" lang="en"><b>B2</b> kimi … kimi</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Ben de <strong>bakkala</strong> gideyim. Zehra iki de bir su istiyor.</div>
+              <div class="en" lang="en">And I’ll go to the grocer’s. Zehra keeps asking for water.</div>
+              <div class="gram" lang="en"><b>B2</b> iki de bir</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Rani, neyin var? Ağrın olduğu yüzünden belli.</div>
+              <div class="en" lang="en">Rani, what’s the matter? It’s clear from your face that you’re in pain.</div>
+              <div class="gram" lang="en"><b>B2</b> yüzünden belli</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Dişim! Ama <strong>diş hekimine</strong> gitmekten çekiniyorum…</div>
+              <div class="en" lang="en">It’s my tooth! But I’m nervous about going to the dentist…</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAktAn çekinmek</code></div>
+            </div>
+          </li>
+          <li class="line anne">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="bubble">
+              <span class="name">Anne</span>
+              <div class="tr">Korkma, koltuğa oturmanla kalkman bir olur!</div>
+              <div class="en" lang="en">Don’t be afraid, you’ll be out of the chair as soon as you’ve sat down!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAsIylA -mAsI bir olmak</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Hakikaten öyle oldu! Şimdi çarşıda <strong>alışveriş yapabilir</strong> miyiz?</div>
+              <div class="en" lang="en">It really was like that! Can we go shopping in the bazaar now?</div>
+              <div class="gram" lang="en"><b>B2</b> hakikaten</div>
+            </div>
+          </li>
+          <li class="line satici">
+            <span class="avatar" aria-hidden="true">S</span>
+            <div class="bubble">
+              <span class="name">Satıcı</span>
+              <div class="tr">Buyurun! <strong>Kolye</strong>, <strong>küpe</strong>, <strong>tişört</strong>… Öteki dükkânlara bakmanıza gerek yok!</div>
+              <div class="en" lang="en">Come in! Necklaces, earrings, T-shirts… You don’t need to look at the other shops!</div>
+              <div class="gram" lang="en"><b>B1</b> öteki</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Bu küpeler kaça? Biri mavi, diğeri yeşil, ne hoş!</div>
+              <div class="en" lang="en">How much are these earrings? One is blue and the other is green, how nice!</div>
+              <div class="gram" lang="en"><b>B1</b> kaça, biri … diğeri</div>
+            </div>
+          </li>
+          <li class="line satici">
+            <span class="avatar" aria-hidden="true">S</span>
+            <div class="bubble">
+              <span class="name">Satıcı</span>
+              <div class="tr">Size yarı fiyatına vermeye razıyım!</div>
+              <div class="en" lang="en">I’m willing to give them to you at half price!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAyA razı olmak</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Alıyorum! Çantamı açtım, bir de ne göreyim: <strong>cüzdanım</strong> yok!</div>
+              <div class="en" lang="en">I’ll take them! I opened my bag, and what do I see: my purse is gone!</div>
+              <div class="gram" lang="en"><b>B2</b> bir de ne göreyim</div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr">Sakin ol! Onu kafede unuttuğunu fark ettim, işte burada.</div>
+              <div class="en" lang="en">Calm down! I noticed that you’d left it at the café. Here it is.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-DIğInI fark etmek</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Çok teşekkürler, Emre! Cüzdana bakmak hiç aklıma gelmemişti.</div>
+              <div class="en" lang="en">Thank you so much, Emre! It hadn’t even occurred to me to check my purse.</div>
+              <div class="gram" lang="en"><b>B1</b> aklına gelmek</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Tam dışarı çıkacaktık ki yağmur başladı! <strong>Şemsiye</strong> getiren var mı?</div>
+              <div class="en" lang="en">We were just about to go out when it started to rain! Did anyone bring an umbrella?</div>
+              <div class="gram" lang="en"><b>B2</b> <code>tam … -(y)AcAktI ki</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Ne bileyim, sabah hava güzeldi! Bu <strong>serin</strong> havada <strong>hamam</strong> iyi gelir, haydi oraya!</div>
+              <div class="en" lang="en">How should I know, the weather was nice this morning! In this cool weather a hammam does you good, come on, let’s go there!</div>
+              <div class="gram" lang="en"><b>B2</b> ne bileyim</div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr"><strong>Stadyuma</strong> gitseydik şimdiye kadar iki gol <strong>seyretmiş</strong> olurduk!</div>
+              <div class="en" lang="en">If we’d gone to the stadium, we’d have watched two goals by now!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mIş olurdu</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Kısaca söyleyeyim: İstanbul’da <strong>seyahat etmeyi</strong> öğrenmek zor ama çok eğlenceli!</div>
+              <div class="en" lang="en">Let me put it briefly: learning to travel around Istanbul is hard but a lot of fun!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>kısaca, -mAyI öğrenmek</code></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="scene">
+        <h2>3. Piknik</h2>
+        <div class="scene-sub en" lang="en">The picnic</div>
+        <ol class="dialog">
+          <li class="line anne">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="bubble">
+              <span class="name">Anne</span>
+              <div class="tr">Yarın <strong>piknik</strong> yapalım! Yağmur yağmaması koşuluyla, tabii.</div>
+              <div class="en" lang="en">Let’s have a picnic tomorrow! On condition that it doesn’t rain, of course.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAsI koşuluyla</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Komşuları da <strong>davet edelim</strong>! Gelmek isteyen gelsin, arabası olmayanı biz alırız.</div>
+              <div class="en" lang="en">Let’s invite the neighbours too! Anyone who wants to come can come, and we’ll pick up those without a car.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAk isteyen, olmayan</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Ne tür yemekler olacak? Ben her zamanki gibi <strong>sarımsaklı</strong> <strong>patlıcan</strong> isterim!</div>
+              <div class="en" lang="en">What kind of food will there be? I’d like aubergine with garlic, as always!</div>
+              <div class="gram" lang="en"><b>B1</b> ne tür, her zamanki gibi</div>
+            </div>
+          </li>
+          <li class="line anne">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="bubble">
+              <span class="name">Anne</span>
+              <div class="tr"><strong>Dolmaları</strong> önceden hazırladım: yarı etli, yarı sebzeli.</div>
+              <div class="en" lang="en">I’ve made the dolma in advance: half with meat, half with vegetables.</div>
+              <div class="gram" lang="en"><b>B2</b> önceden, yarı … yarı</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Ben <strong>sandviç</strong> ve <strong>tost</strong> yaparım. <strong>Havuçlu</strong> kek yapmayı da şöyle böyle bilirim.</div>
+              <div class="en" lang="en">I’ll make sandwiches and toasties. I also more or less know how to make carrot cake.</div>
+              <div class="gram" lang="en"><b>A2</b> şöyle böyle</div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Meyveler benden: irili ufaklı <strong>armutlar</strong>, <strong>çilekler</strong>, <strong>şeftaliler</strong> ve koca bir <strong>karpuz</strong>!</div>
+              <div class="en" lang="en">The fruit is on me: pears big and small, strawberries, peaches and a huge watermelon!</div>
+              <div class="gram" lang="en"><b>B2</b> irili ufaklı</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bu kadar meyve yetmiyormuş gibi bir de <strong>nar</strong> suyu almış!</div>
+              <div class="en" lang="en">As if so much fruit weren’t enough, he’s bought pomegranate juice too!</div>
+              <div class="gram" lang="en"><b>B2</b> yetmiyormuş gibi</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Ne güzel bir yer! Göl turkuaz renginde, dağlar da morumtırak.</div>
+              <div class="en" lang="en">What a beautiful place! The lake is turquoise, and the mountains are purplish.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>renginde, -(I)mtIrak</code></div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr">Rani, el ele tutuşup halay çekelim! <strong>Dans etmekten</strong> <strong>hoşlanır</strong> mısın?</div>
+              <div class="en" lang="en">Rani, let’s join hands and dance the halay! Do you like dancing?</div>
+              <div class="gram" lang="en"><b>A2</b> el ele</div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Hoşlanmak ne kelime, bayılırım!</div>
+              <div class="en" lang="en">Like it? I love it!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAk ne kelime</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Zehra, sakın söyleme: kimse bakmazken üç <strong>baklava</strong> yedim!</div>
+              <div class="en" lang="en">Zehra, don’t you dare tell: I ate three pieces of baklava while nobody was looking!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAzken</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Görmemiş gibi yapacaktım ama ağzının kenarı <strong>fıstık</strong> dolu!</div>
+              <div class="en" lang="en">I was going to act as if I hadn’t seen, but there’s pistachio all round your mouth!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAmIş gibi</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Sırf tadına bakmak için yedim! Öyle güzel ki sorma!</div>
+              <div class="en" lang="en">I only ate them to taste them! They’re so good, you can’t imagine!</div>
+              <div class="gram" lang="en"><b>B2</b> sırf, öyle … ki sorma</div>
+            </div>
+          </li>
+          <li class="line anne">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="bubble">
+              <span class="name">Anne</span>
+              <div class="tr"><strong>Cevizli</strong> de yapabilseydim daha çok çeşit olurdu.</div>
+              <div class="en" lang="en">If I could have made some with walnuts too, there would have been more variety.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)Abilseydi</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Bu tatlı Japonya’da da yapılabilir mi acaba?</div>
+              <div class="en" lang="en">I wonder if this dessert can be made in Japan too.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>passive + -(y)Abil, mI acaba</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Eşimle gurur duyuyorum! Tadına bakanlar hep tarifini ister.</div>
+              <div class="en" lang="en">I’m proud of my wife! Those who taste it always want the recipe.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>ile gurur duymak, -(y)AnlAr</code></div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr">Karpuzu kesmek üzereyken arkamda bir ses duydum!</div>
+              <div class="en" lang="en">I was just about to cut the watermelon when I heard a noise behind me!</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAk üzereyken</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Dönüp baktık: karşımıza bir <strong>ayı</strong> çıkmasın mı!</div>
+              <div class="en" lang="en">We turned and looked, and guess what: a bear was standing in front of us!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAsIn mI!</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Hiçbirimiz kımıldamayalım! <strong>Bisküvileri</strong> yavaşça yere bırakın.</div>
+              <div class="en" lang="en">None of us should move! Put the biscuits on the ground slowly.</div>
+              <div class="gram" lang="en"><b>A2</b> hiçbirimiz</div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr">Ağaca çıkacağım diye gömleğimi yırttım! Ayı ise dolmaları yiyip gitti!</div>
+              <div class="en" lang="en">I tore my shirt trying to climb a tree! And the bear ate the dolma and just left!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AcAğIm diye, -(y)Ip gitmek</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Aslında o kadar da büyük değildi. Zavallı ne yapsın, açtı!</div>
+              <div class="en" lang="en">It wasn’t really that big. What could the poor thing do, it was hungry!</div>
+              <div class="gram" lang="en"><b>B2</b> o kadar da … değil, ne yapsın</div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bir ayı göreceğimizi bilseydim evde otururdum!</div>
+              <div class="en" lang="en">If I’d known we were going to see a bear, I’d have stayed at home!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)AcAğInI bilseydim</code></div>
+            </div>
+          </li>
+          <li class="line anne">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="bubble">
+              <span class="name">Anne</span>
+              <div class="tr">Hiç yoktan güzel bir hikâyemiz oldu! Akşama doğru eve döneriz.</div>
+              <div class="en" lang="en">Out of nothing we’ve got a nice story! We’ll go home towards evening.</div>
+              <div class="gram" lang="en"><b>B2</b> hiç yoktan, akşama doğru</div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr"><strong>Plaja</strong> da uğrasak ya! <strong>Mayom</strong> arabada.</div>
+              <div class="en" lang="en">Why don’t we stop at the beach too! My swimming trunks are in the car.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-sAk ya</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Bu seferlik gitmeyiverelim. Zehra’nın uykusu var, <strong>pijamasını</strong> giydi bile!</div>
+              <div class="en" lang="en">Let’s just not go this time. Zehra is sleepy, she’s already put on her pyjamas!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAyIver-</code></div>
+            </div>
+          </li>
+          <li class="line yusuf">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <div class="bubble">
+              <span class="name">Yusuf</span>
+              <div class="tr">Rani, uçağın sabaha karşı kalkıyor. Üç saat önce orada olman söylendi.</div>
+              <div class="en" lang="en">Rani, your plane leaves in the early hours. They said you should be there three hours before.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>sabaha karşı, -mAsI söylenmek</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Gitmesine gidiyorum ama kalbim burada kalıyor!</div>
+              <div class="en" lang="en">I am going, yes, but my heart is staying here!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAsInA … ama</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Keşke gitmeseydin! <strong>Sence</strong> kışın yine gelebilir misin?</div>
+              <div class="en" lang="en">If only you weren’t going! Do you think you can come again in the winter?</div>
+              <div class="gram" lang="en"><b>B1</b> <code>keşke -mAsAydI</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Gelmeyi kabul ediyorum ama her gelişimde baklava isterim!</div>
+              <div class="en" lang="en">I agree to come, but I want baklava every time I come!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAyI kabul etmek, her -(y)IşIndA</code></div>
+            </div>
+          </li>
+          <li class="line anne">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="bubble">
+              <span class="name">Anne</span>
+              <div class="tr">Yolda acıkmaman için çantana börek koydum.</div>
+              <div class="en" lang="en">I’ve put some börek in your bag so that you don’t get hungry on the way.</div>
+              <div class="gram" lang="en"><b>B1</b> <code>-mAmAsI için</code></div>
+            </div>
+          </li>
+          <li class="line baba">
+            <span class="avatar" aria-hidden="true">B</span>
+            <div class="bubble">
+              <span class="name">Baba</span>
+              <div class="tr">Emre, Rani’den hoşlanmadığını iddia ediyor ama yüzü kıpkırmızı!</div>
+              <div class="en" lang="en">Emre claims that he doesn’t like Rani, but his face is bright red!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-DIğInI iddia etmek</code></div>
+            </div>
+          </li>
+          <li class="line elif">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Elif</span>
+              <div class="tr">Eskiden onu evden çıkmaya ikna edemezdik! Defne evlendi, darısı senin başına, Emre.</div>
+              <div class="en" lang="en">In the past we couldn’t persuade him to leave the house! Defne got married, may you be next, Emre.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mAyA ikna etmek, darısı başına</code></div>
+            </div>
+          </li>
+          <li class="line emre">
+            <span class="avatar" aria-hidden="true">E</span>
+            <div class="bubble">
+              <span class="name">Emre</span>
+              <div class="tr">Ben mi? Ben sadece dönüp dönüp Japonya biletlerine bakıyorum!</div>
+              <div class="en" lang="en">Me? I just keep looking at tickets to Japan again and again!</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-(y)Ip -(y)Ip</code></div>
+            </div>
+          </li>
+          <li class="line rani">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bubble">
+              <span class="name">Rani</span>
+              <div class="tr">Görüşürüz! Gelecek yıla kadar bin kelime daha öğrenmiş olacağım.</div>
+              <div class="en" lang="en">See you! By next year I’ll have learned another thousand words.</div>
+              <div class="gram" lang="en"><b>B2</b> <code>-mIş olacak</code></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <div class="tulip-row" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2 2-3 5-3 7 0 1.7.9 3 2 3.6V17h2v-4.4c1.1-.6 2-1.9 2-3.6 0-2-1-5-3-7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2 2-3 5-3 7 0 1.7.9 3 2 3.6V17h2v-4.4c1.1-.6 2-1.9 2-3.6 0-2-1-5-3-7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2 2-3 5-3 7 0 1.7.9 3 2 3.6V17h2v-4.4c1.1-.6 2-1.9 2-3.6 0-2-1-5-3-7z"/></svg>
+      </div>
+    </div>
+
+    <div class="tasbih">
+      <p class="tasbih-title">Bu dersi kaç kez çalıştım?</p>
+      <p class="tasbih-sub" lang="en">Tap the button each time you finish the lesson.</p>
+      <div class="tasbih-body">
+        <output class="tasbih-screen" id="count">0</output>
+        <button class="tasbih-add" id="countAdd" type="button" aria-label="Add one">+1</button>
+        <div class="tasbih-row" lang="en">
+          <button id="countUndo" type="button">Undo</button>
+          <button id="countReset" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>Elif ile Yusuf · İstanbul teması</footer>
+  </div>
+
+  <script>
+    // Show or hide the English lines
+    const enToggle = document.getElementById('enToggle');
+
+    enToggle.onclick = () => {
+      const hidden = document.body.classList.toggle('hide-en');
+      enToggle.textContent = hidden ? 'Show English' : 'Hide English';
+    };
+
+    // Lesson counter: use a different name in countKey for each lesson
+    const countKey = 'lesson-count:elif-ile-yusuf-misafir';
+    const count = document.getElementById('count');
+
+    const setCount = (number) => {
+      count.textContent = number;
+      localStorage.setItem(countKey, number);
+    };
+
+    count.textContent = localStorage.getItem(countKey) || 0;
+
+    document.getElementById('countAdd').onclick = () => {
+      setCount(Number(count.textContent) + 1);
+    };
+
+    document.getElementById('countUndo').onclick = () => {
+      setCount(Math.max(0, Number(count.textContent) - 1));
+    };
+
+    document.getElementById('countReset').onclick = () => {
+      if (confirm('Reset the count to 0?')) setCount(0);
+    };
+  </script>
+  <script>
+    // Fallback: wire dark mode + hamburger only if ../theme.js didn't load (it sets data-theme when it does)
+    if (!document.documentElement.hasAttribute('data-theme')) {
+      const themeKey = 'koe-theme';
+      const themeIcon = document.querySelector('#themeToggle .icon');
+      const applyTheme = function (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (themeIcon) themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      };
+      applyTheme(localStorage.getItem(themeKey) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(themeKey, next);
+        applyTheme(next);
+      });
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      navToggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+  </script>
+</body>
+</html>
