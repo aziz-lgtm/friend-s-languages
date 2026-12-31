@@ -35,9 +35,11 @@
   --accent-text: var(--ink);
   --glow: var(--glow-gold);
 
-  /* A language's own colour (lang) and a pale version of it (lang-soft); see [data-language] below */
+  /* A language's own colours; see [data-language] below. These are the fallbacks. */
   --lang: var(--gold);
+  --lang-dark: var(--ink);
   --lang-soft: var(--glow-gold);
+  --lang-glow: var(--glow-gold);
 
   /* The floating menu button and panel line up with the 820px page column */
   --menu-top: calc(12px + 2.1rem + 8px);
@@ -68,10 +70,31 @@
   --glow-red: rgba(227, 10, 23, 0.18);
 }
 
-/* Each language's colour. Any element with data-language="<slug>" uses it through bg-lang, text-lang… */
-[data-language="turkish"] {
+/*
+  Each language's colours: lang (main), lang-dark (headings), lang-soft (pale fill)
+  and lang-glow (page background glow). Used through bg-lang, text-lang-dark…
+  They apply inside any element with data-language="<slug>" (a card on the home page),
+  and to the whole page while that language's section is open (see below).
+  A new language adds one rule like this.
+*/
+[data-language="turkish"],
+:root:has([data-language-section="turkish"]) {
   --lang: var(--tr-red);
+  --lang-dark: var(--tr-red-dark);
   --lang-soft: var(--tr-red-soft);
+  --lang-glow: var(--glow-red);
+}
+
+/*
+  A language's pages (marked with data-language-section in app/[language]/layout.tsx)
+  use its colour for the nav accent and the background glow. The nav and <body> sit
+  outside that section, so the switch is made on <html> with :has(). It is pure CSS,
+  so the colour is right from the first paint.
+*/
+:root:has([data-language-section]) {
+  --accent: var(--lang);
+  --accent-text: var(--lang);
+  --glow: var(--lang-glow);
 }
 
 @theme inline {
@@ -90,6 +113,7 @@
   --color-tr-red-dark: var(--tr-red-dark);
   --color-tr-red-soft: var(--tr-red-soft);
   --color-lang: var(--lang);
+  --color-lang-dark: var(--lang-dark);
   --color-lang-soft: var(--lang-soft);
   --color-bubble-me: var(--bubble-me);
   --color-bubble-me-border: var(--bubble-me-border);
