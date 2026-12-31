@@ -1,7 +1,106 @@
 @import "tailwindcss";
 
-/* Site colours (light + dark) are added in feat/theme-and-layout */
+/* Dark mode follows the theme toggle (<html data-theme="dark">), not only the system setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Site colours. Each one has a light and a dark value, so Tailwind classes
+  such as bg-card or text-tr-red switch automatically with the theme.
+*/
+:root {
+  --cream: #fdf6ec;
+  --ink: #2b1b12;
+  --muted: #8a7a5f;
+  --gold: #c9a24b;
+  --card: #fffdf9;
+  --card-border: rgba(201, 162, 75, 0.35);
+  --soft: #fbf1de;
+  --soft-2: #f7e6c4;
+  --soft-text: #5a4a30;
+  --tr-red: #e30a17;
+  --tr-red-dark: #a90c16;
+  --bubble-me: #fbe6e1;
+  --bubble-me-border: rgba(169, 12, 22, 0.18);
+  --audio-border: rgba(201, 162, 75, 0.4);
+  --shadow-soft: rgba(43, 27, 18, 0.06);
+  --shadow-strong: rgba(43, 27, 18, 0.12);
+  --shadow-page-far: rgba(43, 27, 18, 0.18);
+  --shadow-page-near: rgba(43, 27, 18, 0.08);
+  --glow-gold: rgba(201, 162, 75, 0.18);
+  --glow-red: rgba(227, 10, 23, 0.1);
+
+  /* Section accent: gold on the home page. A language section overrides these. */
+  --accent: var(--gold);
+  --accent-text: var(--ink);
+  --glow: var(--glow-gold);
+
+  /* The floating menu button and panel line up with the 820px page column */
+  --menu-top: calc(12px + 2.1rem + 8px);
+  --menu-right: max(16px, calc((100vw - 820px) / 2 + 16px));
+}
+
+[data-theme="dark"] {
+  --cream: #15100c;
+  --ink: #f0e6d8;
+  --muted: #b8a687;
+  --gold: #e3b768;
+  --card: #211a14;
+  --card-border: rgba(227, 183, 104, 0.25);
+  --soft: #2a2018;
+  --soft-2: #241b13;
+  --soft-text: #dcccac;
+  --tr-red: #ff5346;
+  --tr-red-dark: #ff9284;
+  --bubble-me: #3a1f1a;
+  --bubble-me-border: rgba(255, 146, 132, 0.22);
+  --audio-border: rgba(227, 183, 104, 0.3);
+  --shadow-soft: rgba(0, 0, 0, 0.35);
+  --shadow-strong: rgba(0, 0, 0, 0.5);
+  --shadow-page-far: rgba(0, 0, 0, 0.5);
+  --shadow-page-near: rgba(0, 0, 0, 0.35);
+  --glow-gold: rgba(227, 183, 104, 0.1);
+  --glow-red: rgba(227, 10, 23, 0.18);
+}
 
 @theme inline {
   --font-sans: var(--font-poppins), sans-serif;
+
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-soft: var(--soft);
+  --color-soft-2: var(--soft-2);
+  --color-soft-text: var(--soft-text);
+  --color-tr-red: var(--tr-red);
+  --color-tr-red-dark: var(--tr-red-dark);
+  --color-bubble-me: var(--bubble-me);
+  --color-bubble-me-border: var(--bubble-me-border);
+  --color-audio-border: var(--audio-border);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+
+  --shadow-card: 0 8px 24px var(--shadow-soft);
+  --shadow-card-hover: 0 14px 32px var(--shadow-strong);
+  --shadow-page: 0 20px 60px var(--shadow-page-far), 0 2px 8px var(--shadow-page-near);
+  --shadow-menu: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+  --container-page: 820px;
+}
+
+@layer base {
+  body {
+    color: var(--color-ink);
+    background:
+      radial-gradient(circle at 15% 10%, var(--glow), transparent 40%),
+      radial-gradient(circle at 85% 85%, var(--glow), transparent 40%),
+      var(--color-cream);
+    line-height: 1.7;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
 }

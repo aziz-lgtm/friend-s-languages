@@ -54,8 +54,11 @@ components/                           every component styled with Tailwind class
   lesson/    LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
              Scene, DialogLine, LessonCounter
   tips/      SkillCard, TipArticle, TipExample, ComingSoon
+lib/
+  theme.ts                            theme storage key + the script that applies the theme before first paint
 data/
   types.ts                            Language, Level, Lesson, Scene, Line, Speaker, Skill, Tip
+  navigation.ts                       links in the site menu
   languages.ts                        list of languages (Turkish for now): names, colour, levels
   turkish/                            everything for one language lives in its own folder
     characters.ts                     speakers: name, initial, avatar colour
@@ -82,7 +85,9 @@ tsconfig.json, eslint.config.mjs, package.json
 
 ### 2. `feat/theme-and-layout`
 - Add the colour tokens (light + dark) as Tailwind theme colours in `globals.css`, and point the `dark:` variant at `data-theme`
-- Root layout with `SiteNav` (brand, Home, Turkish Lessons, hamburger on narrow screens) and `Footer`
+- Root layout with `SiteNav` (brand, Home, Turkish Lessons, hamburger below 1280px like the old site; Escape or a link click closes it)
+- `Footer` component that each page renders with its own text, as on the old site (lesson pages keep their footer inside the lesson card)
+- A section's accent colour and background glow are CSS variables: gold by default, switched to Turkish red in branch 5
 - `ThemeToggle`: same `koe-theme` key in `localStorage`, follows the system setting by default, and a small inline script stops the wrong theme flashing on load (this replaces the missing `theme.js`)
 - **Done when:** the theme survives a reload, the menu opens and closes, and both themes match the old pages
 
@@ -101,6 +106,7 @@ tsconfig.json, eslint.config.mjs, package.json
 ### 5. `feat/language-page`
 - `/[language]` with `generateStaticParams` (only `turkish` for now)
 - Hero, then three `SectionCard`s: Turkish A1, Turkish A2, Tips
+- Every page under `/turkish` switches the accent colour and background glow to Turkish red
 - **Done when:** the page matches `legacy/turkish/index.html` and each card opens the right page
 
 ### 6. `feat/tips-pages`
@@ -146,7 +152,7 @@ tsconfig.json, eslint.config.mjs, package.json
 ## Progress
 
 - [x] 1. `chore/setup-nextjs`
-- [ ] 2. `feat/theme-and-layout`
+- [x] 2. `feat/theme-and-layout`
 - [ ] 3. `feat/content-data`
 - [ ] 4. `feat/home-page`
 - [ ] 5. `feat/language-page`

@@ -77,6 +77,7 @@ app/                         routes (page files stay thin: they only compose com
   [language]/tips/…          skill cards and tips pages
 components/                  one component per file, grouped by feature
   ui/  home/  language/  level/  lesson/  tips/
+lib/                         small helpers, e.g. the theme script
 data/
   types.ts                   shared types: Language, Lesson, Scene, Line, Tip…
   languages.ts               the list of languages
