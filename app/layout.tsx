@@ -25,12 +25,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${poppins.variable} h-full antialiased`}
+      className={`${poppins.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-full flex-col font-sans">
+      {/* No fixed height on <html>: the background glow then spans the whole page, not one screen */}
+      <body className="flex min-h-screen flex-col font-sans">
         <SiteNav />
         {children}
       </body>

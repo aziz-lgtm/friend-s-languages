@@ -1,12 +1,15 @@
 import type { Language } from "@/data/types";
 import LanguageEmblem from "@/components/ui/LanguageEmblem";
-import { languageContent } from "./content";
 
 type LanguageHeroProps = {
   language: Language;
+  /** Small line above the title, in the language itself (e.g. "Türkçe Öğreniyorum") */
+  eyebrow: string;
+  title: string;
 };
 
-export default function LanguageHero({ language }: LanguageHeroProps) {
+// The top of every page in a language's section: emblem, eyebrow and title
+export default function LanguageHero({ language, eyebrow, title }: LanguageHeroProps) {
   return (
     <header className="pt-9 pb-7.5 text-center">
       <LanguageEmblem
@@ -17,10 +20,10 @@ export default function LanguageHero({ language }: LanguageHeroProps) {
       />
       {/* lang makes the capitals follow the language's rules (Turkish i → İ) */}
       <p lang={language.code} className="mb-2 text-[0.72rem] font-medium uppercase tracking-[0.3em] text-muted">
-        {language.tagline}
+        {eyebrow}
       </p>
       <h1 className="mb-2 text-[clamp(1.8rem,5vw,2.5rem)] font-semibold tracking-[0.02em] text-lang-dark">
-        {languageContent.title(language.name)}
+        {title}
       </h1>
     </header>
   );
