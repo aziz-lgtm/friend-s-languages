@@ -47,8 +47,8 @@ app/
   [language]/tips/[skill]/page.tsx    /turkish/tips/reading  tips for one skill
   not-found.tsx
 components/                           every component styled with Tailwind classes
-  ui/        SiteNav, ThemeToggle, Footer, BackLink, CrescentStar, TulipRow
-  home/      HomeHero, LanguageCard
+  ui/        SiteNav, ThemeToggle, Footer, BackLink, CrescentStar, LanguageEmblem, TulipRow
+  home/      HomeHero, LanguageList, LanguageCard, content.ts
   language/  LanguageHero, SectionCard
   level/     UnitCard
   lesson/    LessonBanner, AudioPlayer, LessonNote, EnglishToggle,
@@ -106,6 +106,7 @@ tsconfig.json, eslint.config.mjs, package.json
 ### 4. `feat/home-page`
 - `/`: hero ("The place for learning languages") and a `LanguageCard` for each entry in `data/languages.ts`
 - **Done when:** the page matches `legacy/index.html` and the Turkish card opens `/turkish`
+- **Result:** every measured element (headings, intro, card, emblem, tags, footer) has the same position, size and colour as the old page in light, dark and phone views; the card's tags come from the data (levels + lesson count)
 
 ### 5. `feat/language-page`
 - `/[language]` with `generateStaticParams` (only `turkish` for now)
@@ -158,7 +159,7 @@ tsconfig.json, eslint.config.mjs, package.json
 - [x] 1. `chore/setup-nextjs`
 - [x] 2. `feat/theme-and-layout`
 - [x] 3. `feat/content-data`
-- [ ] 4. `feat/home-page`
+- [x] 4. `feat/home-page`
 - [ ] 5. `feat/language-page`
 - [ ] 6. `feat/tips-pages`
 - [ ] 7. `feat/level-pages`

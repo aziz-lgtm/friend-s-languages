@@ -19,7 +19,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label="Toggle dark mode"
-      className="inline-flex size-[2.1rem] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-card-border bg-card p-0 text-base leading-none transition duration-300 hover:rotate-[15deg] hover:border-accent"
+      className="inline-flex size-[2.1rem] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-card-border bg-card p-0 text-base leading-none transition duration-300 hover:rotate-15 hover:border-accent"
     >
       {/* Both icons are rendered; CSS shows the right one, so there is no flash or hydration mismatch */}
       <span aria-hidden="true" className="dark:hidden">
