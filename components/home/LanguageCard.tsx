@@ -22,7 +22,7 @@ export default function LanguageCard({ language }: LanguageCardProps) {
           slug={language.slug}
           fallback={language.nativeName}
           className="size-11.5 flex-none gap-px rounded-xl bg-lang text-xl text-[#fffdf9]"
-          iconClassName="size-[17px] fill-[#fffdf9]"
+          iconClassName="size-4.25 fill-[#fffdf9]"
         />
         <div>
           <span lang={language.code} className="block text-[0.78rem] leading-[1.4] tracking-[0.08em] text-muted">
