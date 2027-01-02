@@ -42,3 +42,6 @@ next-env.d.ts
 
 # draft lessons in HTML, converted into data/ by hand
 /new-lessons.html
+
+# personal prompt for adding grammar cards and breakdowns to a lesson
+/GRAMMAR-PROMPT.md
