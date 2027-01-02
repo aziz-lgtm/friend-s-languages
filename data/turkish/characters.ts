@@ -17,6 +17,7 @@ export const characters = {
   babaanne: { name: "Babaanne", initial: "B", color: "#8a3f6b" },
   bankaci: { name: "Bankacı", initial: "B", color: "#2c4a7c" },
   buyukanne: { name: "Büyükanne", initial: "B", color: "#8a3f6b" },
+  carlos: { name: "Carlos", initial: "C", color: "#b5541c" },
   ciftci: { name: "Çiftçi", initial: "Ç", color: "#2f6b66" },
   dede: { name: "Dede", initial: "D", color: "#2c4a7c" },
   defne: { name: "Defne", initial: "D", color: "#8a3f6b" },
@@ -52,6 +53,7 @@ export const characters = {
   selin: { name: "Selin", initial: "S", color: "#8a3f6b" },
   sunucu: { name: "Sunucu", initial: "S", color: "#2c4a7c" },
   tamirci: { name: "Tamirci", initial: "T", color: "#2c4a7c" },
+  usta: { name: "Usta", initial: "U", color: "#b5541c" },
   yonetmen: { name: "Yönetmen", initial: "Y", color: "#b5541c" },
   zehra: { name: "Zehra", initial: "Z", color: "#b4447a" },
 } satisfies Record<string, Speaker>;
