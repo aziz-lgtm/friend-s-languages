@@ -32,6 +32,25 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Merhaba", meaning: "hello" },
+            {
+              word: "günaydın",
+              meaning: "good morning",
+              parts: [
+                { form: "gün", meaning: "day" },
+                { form: "aydın", meaning: "bright" },
+              ],
+            },
+            {
+              word: "Nasılsınız",
+              meaning: "how are you",
+              parts: [
+                { form: "nasıl", meaning: "how" },
+                { form: "-sınız", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -55,6 +74,55 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "İyiyim",
+              meaning: "I’m fine",
+              parts: [
+                { form: "iyi", meaning: "good, fine" },
+                { form: "-yim", meaning: "personal ending: I" },
+              ],
+            },
+            {
+              word: "teşekkür ederim",
+              meaning: "thank you",
+              parts: [
+                { form: "teşekkür", meaning: "thanks" },
+                { form: "et-", meaning: "verb stem: do" },
+                { form: "-er", meaning: "the tense for habits, also used in set phrases" },
+                { form: "-im", meaning: "personal ending: I" },
+              ],
+              note: "The t of et- softens to d before a vowel.",
+            },
+            {
+              word: "Benim",
+              meaning: "my",
+              parts: [
+                { form: "ben", meaning: "I" },
+                { form: "-im", meaning: "of" },
+              ],
+            },
+            {
+              word: "ismim",
+              meaning: "my name",
+              parts: [
+                { form: "isim", meaning: "name" },
+                { form: "-im", meaning: "possessive ending: my" },
+              ],
+              note: "İsim loses its second i before this ending.",
+            },
+            { word: "Bu", meaning: "this" },
+            { word: "da", meaning: "and, too" },
+            {
+              word: "nişanlım",
+              meaning: "my fiancée",
+              parts: [
+                { form: "nişan", meaning: "engagement" },
+                { form: "-lı", meaning: "with, having" },
+                { form: "-m", meaning: "possessive ending: my" },
+              ],
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -72,6 +140,28 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Hoş geldiniz",
+              meaning: "welcome",
+              parts: [
+                { form: "hoş", meaning: "pleasant" },
+                { form: "gel-", meaning: "verb stem: come" },
+                { form: "-di", meaning: "past tense" },
+                { form: "-niz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+            { word: "Siz", meaning: "you, polite or plural" },
+            {
+              word: "nerelisiniz",
+              meaning: "where are you from",
+              parts: [
+                { form: "nere", meaning: "which place" },
+                { form: "-li", meaning: "from" },
+                { form: "-siniz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -96,6 +186,48 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Ben", meaning: "I" },
+            {
+              word: "Endonezyalıyım",
+              meaning: "I’m Indonesian",
+              parts: [
+                { form: "Endonezya", meaning: "Indonesia" },
+                { form: "-lı", meaning: "from" },
+                { form: "-yım", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "ama", meaning: "but" },
+            { word: "şimdi", meaning: "now" },
+            {
+              word: "burada",
+              meaning: "here",
+              parts: [
+                { form: "bura", meaning: "this place" },
+                { form: "-da", meaning: "place ending: in, at" },
+              ],
+            },
+            {
+              word: "yaşıyorum",
+              meaning: "I live",
+              parts: [
+                { form: "yaşa-", meaning: "verb stem: live" },
+                { form: "-yor", meaning: "present tense" },
+                { form: "-um", meaning: "personal ending: I" },
+              ],
+              note: "Before -yor, the final a of yaşa- becomes ı.",
+            },
+            { word: "O", meaning: "he, she, it" },
+            {
+              word: "İstanbullu",
+              meaning: "from Istanbul",
+              parts: [
+                { form: "İstanbul", meaning: "Istanbul" },
+                { form: "-lu", meaning: "from" },
+              ],
+              note: "“He is” and “she is” have no personal ending.",
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -114,6 +246,20 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Hanım", meaning: "Ms, after a woman’s first name" },
+            { word: "siz", meaning: "you, polite or plural" },
+            { word: "de", meaning: "too" },
+            { word: "öğrenci", meaning: "student" },
+            {
+              word: "misiniz",
+              meaning: "are you …?",
+              parts: [
+                { form: "mi", meaning: "makes a yes/no question" },
+                { form: "-siniz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -131,6 +277,29 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Hayır", meaning: "no" },
+            { word: "öğrenci", meaning: "student" },
+            {
+              word: "değilim",
+              meaning: "I’m not",
+              parts: [
+                { form: "değil", meaning: "not" },
+                { form: "-im", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "Ben", meaning: "I" },
+            { word: "de", meaning: "too" },
+            {
+              word: "öğretmenim",
+              meaning: "I’m a teacher",
+              parts: [
+                { form: "öğretmen", meaning: "teacher" },
+                { form: "-im", meaning: "personal ending: I" },
+              ],
+              note: "The same form can also mean “my teacher”. The rest of the sentence tells you which.",
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -149,6 +318,34 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Bey", meaning: "Mr, after a man’s first name" },
+            {
+              word: "nerede",
+              meaning: "where",
+              parts: [
+                { form: "nere", meaning: "which place" },
+                { form: "-de", meaning: "place ending: in, at" },
+              ],
+            },
+            {
+              word: "Türkçe",
+              meaning: "Turkish, the language",
+              parts: [
+                { form: "Türk", meaning: "Turk" },
+                { form: "-çe", meaning: "makes the name of a language" },
+              ],
+            },
+            {
+              word: "konuşuyorsunuz",
+              meaning: "you speak",
+              parts: [
+                { form: "konuş-", meaning: "verb stem: speak" },
+                { form: "-uyor", meaning: "present tense" },
+                { form: "-sunuz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -179,6 +376,65 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Okulda",
+              meaning: "at school",
+              parts: [
+                { form: "okul", meaning: "school" },
+                { form: "-da", meaning: "place ending: in, at" },
+              ],
+            },
+            {
+              word: "arkadaşlarım",
+              meaning: "my friends",
+              parts: [
+                { form: "arkadaş", meaning: "friend" },
+                { form: "-lar", meaning: "plural" },
+                { form: "-ım", meaning: "possessive ending: my" },
+              ],
+            },
+            { word: "ile", meaning: "with" },
+            {
+              word: "konuşuyorum",
+              meaning: "I speak",
+              parts: [
+                { form: "konuş-", meaning: "verb stem: speak" },
+                { form: "-uyor", meaning: "present tense" },
+                { form: "-um", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "Az", meaning: "a little" },
+            {
+              word: "biliyorum",
+              meaning: "I know",
+              parts: [
+                { form: "bil-", meaning: "verb stem: know" },
+                { form: "-iyor", meaning: "present tense" },
+                { form: "-um", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "ama", meaning: "but" },
+            { word: "çok", meaning: "a lot" },
+            {
+              word: "konuşmak",
+              meaning: "to speak",
+              parts: [
+                { form: "konuş-", meaning: "verb stem: speak" },
+                { form: "-mak", meaning: "to, the basic form of a verb" },
+              ],
+            },
+            {
+              word: "istiyorum",
+              meaning: "I want",
+              parts: [
+                { form: "iste-", meaning: "verb stem: want" },
+                { form: "-yor", meaning: "present tense" },
+                { form: "-um", meaning: "personal ending: I" },
+              ],
+              note: "Before -yor, the final e of iste- becomes i.",
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -203,6 +459,43 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Ne güzel",
+              meaning: "how nice",
+              parts: [
+                { form: "ne", meaning: "what, how" },
+                { form: "güzel", meaning: "nice, beautiful" },
+              ],
+            },
+            { word: "Bu", meaning: "this" },
+            {
+              word: "kitabı",
+              meaning: "the book, as an object",
+              parts: [
+                { form: "kitap", meaning: "book" },
+                { form: "-ı", meaning: "object ending" },
+              ],
+              note: "The p of kitap softens to b before a vowel.",
+            },
+            {
+              word: "ne zaman",
+              meaning: "when",
+              parts: [
+                { form: "ne", meaning: "what" },
+                { form: "zaman", meaning: "time" },
+              ],
+            },
+            {
+              word: "aldınız",
+              meaning: "you got",
+              parts: [
+                { form: "al-", meaning: "verb stem: get, buy" },
+                { form: "-dı", meaning: "past tense" },
+                { form: "-nız", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -221,6 +514,38 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "İki", meaning: "two" },
+            { word: "gün", meaning: "day, days" },
+            { word: "önce", meaning: "ago, before" },
+            {
+              word: "aldım",
+              meaning: "I got",
+              parts: [
+                { form: "al-", meaning: "verb stem: get, buy" },
+                { form: "-dı", meaning: "past tense" },
+                { form: "-m", meaning: "personal ending: I" },
+              ],
+            },
+            {
+              word: "Bugün",
+              meaning: "today",
+              parts: [
+                { form: "bu", meaning: "this" },
+                { form: "gün", meaning: "day" },
+              ],
+            },
+            {
+              word: "okuyacağım",
+              meaning: "I’m going to read",
+              parts: [
+                { form: "oku-", meaning: "verb stem: read" },
+                { form: "-yacak", meaning: "future" },
+                { form: "-ım", meaning: "personal ending: I" },
+              ],
+              note: "The final k of -yacak softens to ğ before a vowel.",
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -260,6 +585,49 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "bu", meaning: "this" },
+            { word: "kitap", meaning: "book" },
+            { word: "çok", meaning: "very" },
+            {
+              word: "eskiymiş",
+              meaning: "it turns out it’s old",
+              parts: [
+                { form: "eski", meaning: "old" },
+                { form: "-y-", meaning: "joins the ending to a vowel" },
+                { form: "-miş", meaning: "shows you have just found out or heard it" },
+              ],
+            },
+            {
+              word: "İçinde",
+              meaning: "inside it",
+              parts: [
+                { form: "iç", meaning: "inside" },
+                { form: "-i", meaning: "possessive ending: its" },
+                { form: "-n-", meaning: "joins the two endings" },
+                { form: "-de", meaning: "place ending: in, at" },
+              ],
+            },
+            { word: "bir", meaning: "a, one" },
+            {
+              word: "öğrencinin",
+              meaning: "a student’s",
+              parts: [
+                { form: "öğrenci", meaning: "student" },
+                { form: "-nin", meaning: "owner ending: of" },
+              ],
+            },
+            {
+              word: "ismi",
+              meaning: "name",
+              parts: [
+                { form: "isim", meaning: "name" },
+                { form: "-i", meaning: "possessive ending: his, her" },
+              ],
+              note: "İsim loses its second i before this ending.",
+            },
+            { word: "var", meaning: "there is" },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -297,6 +665,56 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Evet", meaning: "yes" },
+            { word: "ama", meaning: "but" },
+            { word: "yeni", meaning: "new" },
+            {
+              word: "kitaplardan",
+              meaning: "than the books",
+              parts: [
+                { form: "kitap", meaning: "book" },
+                { form: "-lar", meaning: "plural" },
+                { form: "-dan", meaning: "comparison ending: than" },
+              ],
+            },
+            {
+              word: "daha iyi",
+              meaning: "better",
+              parts: [
+                { form: "daha", meaning: "more" },
+                { form: "iyi", meaning: "good" },
+              ],
+            },
+            {
+              word: "Derse",
+              meaning: "to the lesson",
+              parts: [
+                { form: "ders", meaning: "lesson" },
+                { form: "-e", meaning: "direction ending: to" },
+              ],
+              note: "Başlamak (to start) needs this ending.",
+            },
+            {
+              word: "başlamadan önce",
+              meaning: "before starting",
+              parts: [
+                { form: "başla-", meaning: "verb stem: start" },
+                { form: "-madan", meaning: "used with önce: before doing" },
+                { form: "önce", meaning: "before" },
+              ],
+            },
+            { word: "çay", meaning: "tea" },
+            {
+              word: "içelim mi",
+              meaning: "shall we drink",
+              parts: [
+                { form: "iç-", meaning: "verb stem: drink" },
+                { form: "-elim", meaning: "let’s" },
+                { form: "mi", meaning: "makes a yes/no question" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -321,6 +739,47 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Evet", meaning: "yes" },
+            { word: "lütfen", meaning: "please" },
+            {
+              word: "Çayı",
+              meaning: "tea, as an object",
+              parts: [
+                { form: "çay", meaning: "tea" },
+                { form: "-ı", meaning: "object ending" },
+              ],
+            },
+            {
+              word: "her zaman",
+              meaning: "always",
+              parts: [
+                { form: "her", meaning: "every" },
+                { form: "zaman", meaning: "time" },
+              ],
+            },
+            { word: "sıcak", meaning: "hot" },
+            {
+              word: "içerim",
+              meaning: "I drink",
+              parts: [
+                { form: "iç-", meaning: "verb stem: drink" },
+                { form: "-er", meaning: "the tense for habits and general facts" },
+                { form: "-im", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "Soğuk", meaning: "cold" },
+            { word: "çay", meaning: "tea" },
+            {
+              word: "içemem",
+              meaning: "I can’t drink",
+              parts: [
+                { form: "iç-", meaning: "verb stem: drink" },
+                { form: "-eme", meaning: "can’t" },
+                { form: "-m", meaning: "personal ending: I" },
+              ],
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -339,6 +798,31 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Ben", meaning: "I" },
+            { word: "su", meaning: "water" },
+            {
+              word: "alabilir miyim",
+              meaning: "may I have",
+              parts: [
+                { form: "al-", meaning: "verb stem: get, take" },
+                { form: "-abil", meaning: "can, may" },
+                { form: "-ir", meaning: "the tense for habits and general facts" },
+                { form: "mi", meaning: "makes a yes/no question" },
+                { form: "-yim", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "Ekmek", meaning: "bread" },
+            { word: "de", meaning: "too" },
+            {
+              word: "var mı",
+              meaning: "is there",
+              parts: [
+                { form: "var", meaning: "there is" },
+                { form: "mı", meaning: "makes a yes/no question" },
+              ],
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -364,6 +848,52 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Ekmek", meaning: "bread" },
+            { word: "yok", meaning: "there isn’t" },
+            {
+              word: "özür dilerim",
+              meaning: "I’m sorry",
+              parts: [
+                { form: "özür", meaning: "apology" },
+                { form: "dile-", meaning: "verb stem: wish, ask for" },
+                { form: "-r", meaning: "the tense for habits and general facts" },
+                { form: "-im", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "Ama", meaning: "but" },
+            { word: "çay", meaning: "tea" },
+            { word: "hazır", meaning: "ready" },
+            {
+              word: "olunca",
+              meaning: "when it is",
+              parts: [
+                { form: "ol-", meaning: "verb stem: be, become" },
+                { form: "-unca", meaning: "when" },
+              ],
+            },
+            {
+              word: "şunlardan",
+              meaning: "some of those",
+              parts: [
+                { form: "şu", meaning: "that" },
+                { form: "-n-", meaning: "joins the ending" },
+                { form: "-lar", meaning: "plural" },
+                { form: "-dan", meaning: "from, some of" },
+              ],
+            },
+            {
+              word: "yiyebilirsiniz",
+              meaning: "you can eat",
+              parts: [
+                { form: "ye-", meaning: "verb stem: eat" },
+                { form: "-yebil", meaning: "can" },
+                { form: "-ir", meaning: "the tense for habits and general facts" },
+                { form: "-siniz", meaning: "personal ending: you, polite or plural" },
+              ],
+              note: "The e of ye- becomes i before y.",
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -382,6 +912,48 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Bunları",
+              meaning: "these, as an object",
+              parts: [
+                { form: "bu", meaning: "this" },
+                { form: "-n-", meaning: "joins the ending" },
+                { form: "-lar", meaning: "plural" },
+                { form: "-ı", meaning: "object ending" },
+              ],
+            },
+            {
+              word: "yerken",
+              meaning: "while eating",
+              parts: [
+                { form: "ye-", meaning: "verb stem: eat" },
+                { form: "-r", meaning: "the tense for habits and general facts" },
+                { form: "-ken", meaning: "while" },
+              ],
+            },
+            { word: "çok", meaning: "very" },
+            { word: "mutlu", meaning: "happy" },
+            {
+              word: "oluyorum",
+              meaning: "I become, I feel",
+              parts: [
+                { form: "ol-", meaning: "verb stem: be, become" },
+                { form: "-uyor", meaning: "present tense" },
+                { form: "-um", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "Kim", meaning: "who" },
+            {
+              word: "yaptı",
+              meaning: "made",
+              parts: [
+                { form: "yap-", meaning: "verb stem: make, do" },
+                { form: "-tı", meaning: "past tense" },
+              ],
+              note: "No personal ending means he, she or it.",
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -400,6 +972,81 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Annem",
+              meaning: "my mum",
+              parts: [
+                { form: "anne", meaning: "mum" },
+                { form: "-m", meaning: "possessive ending: my" },
+              ],
+            },
+            { word: "Herkes", meaning: "everyone" },
+            {
+              word: "annemin",
+              meaning: "my mum’s",
+              parts: [
+                { form: "anne", meaning: "mum" },
+                { form: "-m", meaning: "possessive ending: my" },
+                { form: "-in", meaning: "owner ending: of" },
+              ],
+            },
+            {
+              word: "yaptığı",
+              meaning: "that she makes",
+              parts: [
+                { form: "yap-", meaning: "verb stem: make, do" },
+                { form: "-tık", meaning: "turns the verb into a “that …” or “which …” phrase" },
+                { form: "-ı", meaning: "possessive ending: her" },
+              ],
+              note: "The final k of -tık softens to ğ before a vowel.",
+            },
+            {
+              word: "kurabiyeleri",
+              meaning: "biscuits, as an object",
+              parts: [
+                { form: "kurabiye", meaning: "biscuit" },
+                { form: "-ler", meaning: "plural" },
+                { form: "-i", meaning: "object ending" },
+              ],
+            },
+            { word: "çok", meaning: "a lot" },
+            {
+              word: "sever",
+              meaning: "loves",
+              parts: [
+                { form: "sev-", meaning: "verb stem: love, like" },
+                { form: "-er", meaning: "the tense for habits and general facts" },
+              ],
+            },
+            { word: "Bey", meaning: "Mr, after a man’s first name" },
+            {
+              word: "Türkçeyi",
+              meaning: "Turkish, as an object",
+              parts: [
+                { form: "Türk", meaning: "Turk" },
+                { form: "-çe", meaning: "makes the name of a language" },
+                { form: "-yi", meaning: "object ending" },
+              ],
+            },
+            {
+              word: "neden",
+              meaning: "why",
+              parts: [
+                { form: "ne", meaning: "what" },
+                { form: "-den", meaning: "from" },
+              ],
+            },
+            {
+              word: "öğreniyorsunuz",
+              meaning: "you are learning",
+              parts: [
+                { form: "öğren-", meaning: "verb stem: learn" },
+                { form: "-iyor", meaning: "present tense" },
+                { form: "-sunuz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -425,6 +1072,44 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Elif’in",
+              meaning: "Elif’s",
+              parts: [
+                { form: "Elif", meaning: "a name" },
+                { form: "-in", meaning: "owner ending: of" },
+              ],
+              note: "An apostrophe separates a name from its ending.",
+            },
+            {
+              word: "babasıyla",
+              meaning: "with her father",
+              parts: [
+                { form: "baba", meaning: "father" },
+                { form: "-sı", meaning: "possessive ending: her" },
+                { form: "-yla", meaning: "with" },
+              ],
+            },
+            {
+              word: "daha iyi",
+              meaning: "better",
+              parts: [
+                { form: "daha", meaning: "more" },
+                { form: "iyi", meaning: "good" },
+              ],
+            },
+            {
+              word: "konuşabilmek",
+              meaning: "to be able to speak",
+              parts: [
+                { form: "konuş-", meaning: "verb stem: speak" },
+                { form: "-abil", meaning: "can" },
+                { form: "-mek", meaning: "to, the basic form of a verb" },
+              ],
+            },
+            { word: "için", meaning: "for, in order to" },
+          ],
         },
         {
           speaker: "elif",
@@ -450,6 +1135,66 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Babam",
+              meaning: "my dad",
+              parts: [
+                { form: "baba", meaning: "father" },
+                { form: "-m", meaning: "possessive ending: my" },
+              ],
+            },
+            {
+              word: "Yusuf’u",
+              meaning: "Yusuf, as an object",
+              parts: [
+                { form: "Yusuf", meaning: "a name" },
+                { form: "-u", meaning: "object ending" },
+              ],
+              note: "An apostrophe separates a name from its ending.",
+            },
+            { word: "çok", meaning: "very much" },
+            {
+              word: "sevdiğini",
+              meaning: "that he loves",
+              parts: [
+                { form: "sev-", meaning: "verb stem: love, like" },
+                { form: "-dik", meaning: "turns the verb into a “that …” or “which …” phrase" },
+                { form: "-i", meaning: "possessive ending: his" },
+                { form: "-ni", meaning: "object ending" },
+              ],
+              note: "The final k of -dik softens to ğ before a vowel.",
+            },
+            {
+              word: "söylüyor",
+              meaning: "says",
+              parts: [
+                { form: "söyle-", meaning: "verb stem: say" },
+                { form: "-yor", meaning: "present tense" },
+              ],
+              note: "Before -yor, the final e of söyle- becomes ü.",
+            },
+            { word: "ama", meaning: "but" },
+            {
+              word: "bunu",
+              meaning: "this, as an object",
+              parts: [
+                { form: "bu", meaning: "this" },
+                { form: "-n-", meaning: "joins the ending" },
+                { form: "-u", meaning: "object ending" },
+              ],
+            },
+            {
+              word: "anlamıyor",
+              meaning: "doesn’t understand",
+              parts: [
+                { form: "anla-", meaning: "verb stem: understand" },
+                { form: "-ma", meaning: "not" },
+                { form: "-yor", meaning: "present tense" },
+              ],
+              note: "Before -yor, the a of -ma becomes ı.",
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -468,6 +1213,48 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Nasıl yani",
+              meaning: "what do you mean",
+              parts: [
+                { form: "nasıl", meaning: "how" },
+                { form: "yani", meaning: "so, I mean" },
+              ],
+            },
+            { word: "Hangi", meaning: "which" },
+            {
+              word: "kelimeleri",
+              meaning: "words, as an object",
+              parts: [
+                { form: "kelime", meaning: "word" },
+                { form: "-ler", meaning: "plural" },
+                { form: "-i", meaning: "object ending" },
+              ],
+            },
+            {
+              word: "bilmediğini",
+              meaning: "that he doesn’t know",
+              parts: [
+                { form: "bil-", meaning: "verb stem: know" },
+                { form: "-me", meaning: "not" },
+                { form: "-dik", meaning: "turns the verb into a “that …” or “which …” phrase" },
+                { form: "-i", meaning: "possessive ending: his" },
+                { form: "-ni", meaning: "object ending" },
+              ],
+              note: "The final k of -dik softens to ğ before a vowel.",
+            },
+            {
+              word: "biliyor musunuz",
+              meaning: "do you know",
+              parts: [
+                { form: "bil-", meaning: "verb stem: know" },
+                { form: "-iyor", meaning: "present tense" },
+                { form: "mu", meaning: "makes a yes/no question" },
+                { form: "-sunuz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -480,7 +1267,7 @@ const lesson: Lesson<TurkishSpeaker> = {
             points: [
               {
                 title: "“Used to” and “was doing”: -(I)yordu",
-                build: "de- (say) + -iyor + -du (past)",
+                build: "de- (say) + -yor + -du (past)",
                 explanation: "**-(I)yor** plus the past ending describes something that was going on, or kept happening, in the past. Here **eskiden** (in the past) and **sabahları** (in the mornings) show that it was a habit. The verb **de-** is irregular: its **e** becomes **i** before **-yor**.",
                 example: { text: "Sen aradığında uyu**yordum**.", translation: "I was sleeping when you called." },
               },
@@ -492,6 +1279,88 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Eskiden",
+              meaning: "in the past",
+              parts: [
+                { form: "eski", meaning: "old" },
+                { form: "-den", meaning: "from" },
+              ],
+            },
+            {
+              word: "sabahları",
+              meaning: "in the mornings",
+              parts: [
+                { form: "sabah", meaning: "morning" },
+                { form: "-ları", meaning: "on a time word: regularly" },
+              ],
+            },
+            {
+              word: "babama",
+              meaning: "to my dad",
+              parts: [
+                { form: "baba", meaning: "father" },
+                { form: "-m", meaning: "possessive ending: my" },
+                { form: "-a", meaning: "direction ending: to" },
+              ],
+            },
+            {
+              word: "iyi akşamlar",
+              meaning: "good evening",
+              parts: [
+                { form: "iyi", meaning: "good" },
+                { form: "akşam", meaning: "evening" },
+                { form: "-lar", meaning: "plural" },
+              ],
+            },
+            {
+              word: "diyordu",
+              meaning: "he used to say",
+              parts: [
+                { form: "de-", meaning: "verb stem: say" },
+                { form: "-yor", meaning: "going on or repeated" },
+                { form: "-du", meaning: "past tense" },
+              ],
+              note: "Before -yor, the e of de- becomes i.",
+            },
+            { word: "Şimdi", meaning: "now" },
+            {
+              word: "babam",
+              meaning: "my dad",
+              parts: [
+                { form: "baba", meaning: "father" },
+                { form: "-m", meaning: "possessive ending: my" },
+              ],
+            },
+            {
+              word: "ona",
+              meaning: "to him",
+              parts: [
+                { form: "o", meaning: "he, she, it" },
+                { form: "-n-", meaning: "joins the ending" },
+                { form: "-a", meaning: "direction ending: to" },
+              ],
+            },
+            {
+              word: "her gün",
+              meaning: "every day",
+              parts: [
+                { form: "her", meaning: "every" },
+                { form: "gün", meaning: "day" },
+              ],
+            },
+            { word: "sayı", meaning: "number, numbers" },
+            {
+              word: "saydırıyor",
+              meaning: "makes someone count",
+              parts: [
+                { form: "say-", meaning: "verb stem: count" },
+                { form: "-dır", meaning: "make someone do it" },
+                { form: "-ıyor", meaning: "present tense" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -509,6 +1378,39 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Sıfır", meaning: "zero" },
+            { word: "bir", meaning: "one" },
+            { word: "iki", meaning: "two" },
+            { word: "üç", meaning: "three" },
+            { word: "dört", meaning: "four" },
+            { word: "beş", meaning: "five" },
+            { word: "altı", meaning: "six" },
+            { word: "yedi", meaning: "seven" },
+            { word: "sekiz", meaning: "eight" },
+            { word: "dokuz", meaning: "nine" },
+            { word: "on", meaning: "ten" },
+            { word: "Ama", meaning: "but" },
+            {
+              word: "ondan sonra",
+              meaning: "after that",
+              parts: [
+                { form: "o", meaning: "that" },
+                { form: "-n-", meaning: "joins the ending" },
+                { form: "-dan", meaning: "from" },
+                { form: "sonra", meaning: "after" },
+              ],
+            },
+            { word: "çok", meaning: "very" },
+            {
+              word: "kötüyüm",
+              meaning: "I’m bad",
+              parts: [
+                { form: "kötü", meaning: "bad" },
+                { form: "-yüm", meaning: "personal ending: I" },
+              ],
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -527,6 +1429,66 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Az", meaning: "a little" },
+            {
+              word: "biliyorum",
+              meaning: "I know",
+              parts: [
+                { form: "bil-", meaning: "verb stem: know" },
+                { form: "-iyor", meaning: "present tense" },
+                { form: "-um", meaning: "personal ending: I" },
+              ],
+            },
+            {
+              word: "dediğiniz hâlde",
+              meaning: "although you say",
+              parts: [
+                { form: "de-", meaning: "verb stem: say" },
+                { form: "-dik", meaning: "turns the verb into a “that …” or “which …” phrase" },
+                { form: "-iniz", meaning: "possessive ending: your, polite or plural" },
+                { form: "hâlde", meaning: "although" },
+              ],
+              note: "The final k of -dik softens to ğ before a vowel.",
+            },
+            {
+              word: "çok iyi",
+              meaning: "very well",
+              parts: [
+                { form: "çok", meaning: "very" },
+                { form: "iyi", meaning: "good, well" },
+              ],
+            },
+            {
+              word: "konuşuyorsunuz",
+              meaning: "you speak",
+              parts: [
+                { form: "konuş-", meaning: "verb stem: speak" },
+                { form: "-uyor", meaning: "present tense" },
+                { form: "-sunuz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+            {
+              word: "Haftada",
+              meaning: "per week",
+              parts: [
+                { form: "hafta", meaning: "week" },
+                { form: "-da", meaning: "place ending, here: per" },
+              ],
+            },
+            { word: "kaç", meaning: "how many" },
+            { word: "gün", meaning: "day, days" },
+            {
+              word: "gelebilirsiniz",
+              meaning: "you can come",
+              parts: [
+                { form: "gel-", meaning: "verb stem: come" },
+                { form: "-ebil", meaning: "can" },
+                { form: "-ir", meaning: "the tense for habits and general facts" },
+                { form: "-siniz", meaning: "personal ending: you, polite or plural" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -545,6 +1507,41 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "İşimin",
+              meaning: "of my work",
+              parts: [
+                { form: "iş", meaning: "work" },
+                { form: "-im", meaning: "possessive ending: my" },
+                { form: "-in", meaning: "owner ending: of" },
+              ],
+            },
+            { word: "çok", meaning: "a lot" },
+            {
+              word: "olmasına rağmen",
+              meaning: "despite being",
+              parts: [
+                { form: "ol-", meaning: "verb stem: be, become" },
+                { form: "-ma", meaning: "turns the verb into a noun" },
+                { form: "-sı", meaning: "possessive ending: its" },
+                { form: "-na", meaning: "direction ending, needed by rağmen" },
+                { form: "rağmen", meaning: "despite" },
+              ],
+            },
+            { word: "üç", meaning: "three" },
+            { word: "gün", meaning: "day, days" },
+            {
+              word: "gelebilirim",
+              meaning: "I can come",
+              parts: [
+                { form: "gel-", meaning: "verb stem: come" },
+                { form: "-ebil", meaning: "can" },
+                { form: "-ir", meaning: "the tense for habits and general facts" },
+                { form: "-im", meaning: "personal ending: I" },
+              ],
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -577,6 +1574,68 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Bence",
+              meaning: "in my view",
+              parts: [
+                { form: "ben", meaning: "I" },
+                { form: "-ce", meaning: "in the view of" },
+              ],
+            },
+            {
+              word: "evde",
+              meaning: "at home",
+              parts: [
+                { form: "ev", meaning: "home, house" },
+                { form: "-de", meaning: "place ending: in, at" },
+              ],
+            },
+            {
+              word: "kendi kendine",
+              meaning: "on his own",
+              parts: [
+                { form: "kendi", meaning: "self" },
+                { form: "kendi", meaning: "self" },
+                { form: "-n-", meaning: "joins the ending" },
+                { form: "-e", meaning: "direction ending: to" },
+              ],
+            },
+            {
+              word: "okumaktansa",
+              meaning: "rather than reading",
+              parts: [
+                { form: "oku-", meaning: "verb stem: read" },
+                { form: "-mak", meaning: "to, the basic form of a verb" },
+                { form: "-tansa", meaning: "rather than" },
+              ],
+            },
+            {
+              word: "buraya",
+              meaning: "to here",
+              parts: [
+                { form: "bura", meaning: "this place" },
+                { form: "-ya", meaning: "direction ending: to" },
+              ],
+            },
+            {
+              word: "gelmesi",
+              meaning: "his coming",
+              parts: [
+                { form: "gel-", meaning: "verb stem: come" },
+                { form: "-me", meaning: "turns the verb into a noun" },
+                { form: "-si", meaning: "possessive ending: his" },
+              ],
+            },
+            {
+              word: "daha iyi",
+              meaning: "better",
+              parts: [
+                { form: "daha", meaning: "more" },
+                { form: "iyi", meaning: "good" },
+              ],
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -601,6 +1660,79 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Size",
+              meaning: "to you",
+              parts: [
+                { form: "siz", meaning: "you, polite or plural" },
+                { form: "-e", meaning: "direction ending: to" },
+              ],
+            },
+            { word: "şu", meaning: "that" },
+            {
+              word: "kitabı",
+              meaning: "the book, as an object",
+              parts: [
+                { form: "kitap", meaning: "book" },
+                { form: "-ı", meaning: "object ending" },
+              ],
+              note: "The p of kitap softens to b before a vowel.",
+            },
+            { word: "da", meaning: "too" },
+            {
+              word: "vereyim",
+              meaning: "let me give",
+              parts: [
+                { form: "ver-", meaning: "verb stem: give" },
+                { form: "-eyim", meaning: "let me" },
+              ],
+            },
+            {
+              word: "Her gün",
+              meaning: "every day",
+              parts: [
+                { form: "her", meaning: "every" },
+                { form: "gün", meaning: "day" },
+              ],
+            },
+            {
+              word: "okuduğunuz sürece",
+              meaning: "as long as you read",
+              parts: [
+                { form: "oku-", meaning: "verb stem: read" },
+                { form: "-duk", meaning: "turns the verb into a “that …” or “which …” phrase" },
+                { form: "-unuz", meaning: "possessive ending: your, polite or plural" },
+                { form: "sürece", meaning: "as long as" },
+              ],
+              note: "The final k of -duk softens to ğ before a vowel.",
+            },
+            {
+              word: "Türkçeniz",
+              meaning: "your Turkish",
+              parts: [
+                { form: "Türk", meaning: "Turk" },
+                { form: "-çe", meaning: "makes the name of a language" },
+                { form: "-niz", meaning: "possessive ending: your, polite or plural" },
+              ],
+            },
+            {
+              word: "daha güzel",
+              meaning: "nicer, better",
+              parts: [
+                { form: "daha", meaning: "more" },
+                { form: "güzel", meaning: "nice, beautiful" },
+              ],
+            },
+            {
+              word: "olur",
+              meaning: "becomes",
+              parts: [
+                { form: "ol-", meaning: "verb stem: be, become" },
+                { form: "-ur", meaning: "the tense for habits and general facts" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -625,6 +1757,58 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Buraya",
+              meaning: "to here",
+              parts: [
+                { form: "bura", meaning: "this place" },
+                { form: "-ya", meaning: "direction ending: to" },
+              ],
+            },
+            {
+              word: "bir yıl önce",
+              meaning: "a year ago",
+              parts: [
+                { form: "bir", meaning: "a, one" },
+                { form: "yıl", meaning: "year" },
+                { form: "önce", meaning: "ago, before" },
+              ],
+            },
+            {
+              word: "gelseydim",
+              meaning: "if I had come",
+              parts: [
+                { form: "gel-", meaning: "verb stem: come" },
+                { form: "-se", meaning: "if" },
+                { form: "-ydi", meaning: "past tense" },
+                { form: "-m", meaning: "personal ending: I" },
+              ],
+            },
+            { word: "şimdi", meaning: "now" },
+            {
+              word: "Türkçe",
+              meaning: "Turkish, in Turkish",
+              parts: [
+                { form: "Türk", meaning: "Turk" },
+                { form: "-çe", meaning: "makes the name of a language" },
+              ],
+            },
+            { word: "bir", meaning: "a, one" },
+            { word: "kitap", meaning: "book" },
+            {
+              word: "yazıyor olurdum",
+              meaning: "I would be writing",
+              parts: [
+                { form: "yaz-", meaning: "verb stem: write" },
+                { form: "-ıyor", meaning: "going on now" },
+                { form: "ol-", meaning: "verb stem: be" },
+                { form: "-ur", meaning: "together with -du: would" },
+                { form: "-du", meaning: "past tense" },
+                { form: "-m", meaning: "personal ending: I" },
+              ],
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -655,6 +1839,80 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Arkadaşlarınız",
+              meaning: "your friends",
+              parts: [
+                { form: "arkadaş", meaning: "friend" },
+                { form: "-lar", meaning: "plural" },
+                { form: "-ınız", meaning: "possessive ending: your, polite or plural" },
+              ],
+            },
+            {
+              word: "varsa",
+              meaning: "if there are",
+              parts: [
+                { form: "var", meaning: "there is, there are" },
+                { form: "-sa", meaning: "if" },
+              ],
+            },
+            {
+              word: "onlar",
+              meaning: "they",
+              parts: [
+                { form: "o", meaning: "he, she, it" },
+                { form: "-n-", meaning: "joins the ending" },
+                { form: "-lar", meaning: "plural" },
+              ],
+            },
+            { word: "da", meaning: "too" },
+            {
+              word: "gelsin",
+              meaning: "let them come",
+              parts: [
+                { form: "gel-", meaning: "verb stem: come" },
+                { form: "-sin", meaning: "let him, her or them" },
+              ],
+            },
+            { word: "Ama", meaning: "but" },
+            {
+              word: "burada",
+              meaning: "here",
+              parts: [
+                { form: "bura", meaning: "this place" },
+                { form: "-da", meaning: "place ending: in, at" },
+              ],
+            },
+            { word: "sadece", meaning: "only" },
+            {
+              word: "Türkçe",
+              meaning: "Turkish, the language",
+              parts: [
+                { form: "Türk", meaning: "Turk" },
+                { form: "-çe", meaning: "makes the name of a language" },
+              ],
+            },
+            {
+              word: "konuşulur",
+              meaning: "is spoken",
+              parts: [
+                { form: "konuş-", meaning: "verb stem: speak" },
+                { form: "-ul", meaning: "passive: is done" },
+                { form: "-ur", meaning: "the tense for habits and general facts" },
+              ],
+            },
+            { word: "Yarın", meaning: "tomorrow" },
+            {
+              word: "başlayalım mı",
+              meaning: "shall we start",
+              parts: [
+                { form: "başla-", meaning: "verb stem: start" },
+                { form: "-yalım", meaning: "let’s" },
+                { form: "mı", meaning: "makes a yes/no question" },
+              ],
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -685,6 +1943,82 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Yarın", meaning: "tomorrow" },
+            { word: "biz", meaning: "we" },
+            {
+              word: "gidip",
+              meaning: "go and",
+              parts: [
+                { form: "git-", meaning: "verb stem: go" },
+                { form: "-ip", meaning: "and" },
+              ],
+              note: "The t of git- softens to d before a vowel.",
+            },
+            { word: "yeni", meaning: "new" },
+            {
+              word: "evimize",
+              meaning: "to our home",
+              parts: [
+                { form: "ev", meaning: "home, house" },
+                { form: "-imiz", meaning: "possessive ending: our" },
+                { form: "-e", meaning: "direction ending: to" },
+              ],
+              note: "Bakmak (to look at) needs this ending.",
+            },
+            {
+              word: "bakacağız",
+              meaning: "we will look",
+              parts: [
+                { form: "bak-", meaning: "verb stem: look" },
+                { form: "-acak", meaning: "future" },
+                { form: "-ız", meaning: "personal ending: we" },
+              ],
+              note: "The final k of -acak softens to ğ before a vowel.",
+            },
+            { word: "Ev", meaning: "home, house" },
+            {
+              word: "ne büyük ne de küçük",
+              meaning: "neither big nor small",
+              parts: [
+                { form: "ne", meaning: "neither" },
+                { form: "büyük", meaning: "big" },
+                { form: "ne de", meaning: "nor" },
+                { form: "küçük", meaning: "small" },
+              ],
+            },
+            { word: "ama", meaning: "but" },
+            {
+              word: "orada",
+              meaning: "there",
+              parts: [
+                { form: "ora", meaning: "that place" },
+                { form: "-da", meaning: "place ending: in, at" },
+              ],
+            },
+            { word: "çok", meaning: "very" },
+            { word: "mutlu", meaning: "happy" },
+            {
+              word: "olacağımıza",
+              meaning: "that we will be",
+              parts: [
+                { form: "ol-", meaning: "verb stem: be, become" },
+                { form: "-acak", meaning: "future" },
+                { form: "-ımız", meaning: "possessive ending: our" },
+                { form: "-a", meaning: "direction ending, needed by inanmak" },
+              ],
+              note: "The final k of -acak softens to ğ before a vowel.",
+            },
+            {
+              word: "inanıyorum",
+              meaning: "I believe",
+              parts: [
+                { form: "inan-", meaning: "verb stem: believe" },
+                { form: "-ıyor", meaning: "present tense" },
+                { form: "-um", meaning: "personal ending: I" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -703,6 +2037,24 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Sen", meaning: "you" },
+            { word: "ve", meaning: "and" },
+            { word: "ben", meaning: "I" },
+            { word: "beraber", meaning: "together" },
+            {
+              word: "olduktan sonra",
+              meaning: "after being, once we are",
+              parts: [
+                { form: "ol-", meaning: "verb stem: be, become" },
+                { form: "-duktan", meaning: "used with sonra: after doing" },
+                { form: "sonra", meaning: "after" },
+              ],
+            },
+            { word: "her", meaning: "every" },
+            { word: "ev", meaning: "home, house" },
+            { word: "güzel", meaning: "nice, beautiful" },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -721,6 +2073,19 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            { word: "Tamam", meaning: "OK, all right" },
+            { word: "pazartesi", meaning: "Monday, on Monday" },
+            {
+              word: "görüşmek üzere",
+              meaning: "see you",
+              parts: [
+                { form: "görüş-", meaning: "verb stem: see each other" },
+                { form: "-mek", meaning: "to, the basic form of a verb" },
+                { form: "üzere", meaning: "with the aim of" },
+              ],
+            },
+          ],
         },
         {
           speaker: "yusuf",
@@ -738,6 +2103,26 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Hoşça kal",
+              meaning: "goodbye",
+              parts: [
+                { form: "hoş", meaning: "pleasant" },
+                { form: "-ça", meaning: "makes “-ly”: pleasantly" },
+                { form: "kal-", meaning: "verb stem: stay" },
+              ],
+            },
+            {
+              word: "hocam",
+              meaning: "my teacher",
+              parts: [
+                { form: "hoca", meaning: "teacher" },
+                { form: "-m", meaning: "possessive ending: my" },
+              ],
+              note: "A respectful way to speak to a teacher.",
+            },
+          ],
         },
         {
           speaker: "elif",
@@ -756,6 +2141,43 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "öğretmene",
+              meaning: "to a teacher",
+              parts: [
+                { form: "öğretmen", meaning: "teacher" },
+                { form: "-e", meaning: "direction ending: to" },
+              ],
+            },
+            {
+              word: "hoşça kalın",
+              meaning: "goodbye, polite or plural",
+              parts: [
+                { form: "hoş", meaning: "pleasant" },
+                { form: "-ça", meaning: "makes “-ly”: pleasantly" },
+                { form: "kal-", meaning: "verb stem: stay" },
+                { form: "-ın", meaning: "polite or plural command" },
+              ],
+            },
+            {
+              word: "demen",
+              meaning: "your saying",
+              parts: [
+                { form: "de-", meaning: "verb stem: say" },
+                { form: "-me", meaning: "turns the verb into a noun" },
+                { form: "-n", meaning: "possessive ending: your" },
+              ],
+            },
+            {
+              word: "gerekiyor",
+              meaning: "is necessary",
+              parts: [
+                { form: "gerek-", meaning: "verb stem: be necessary" },
+                { form: "-iyor", meaning: "present tense" },
+              ],
+            },
+          ],
         },
         {
           speaker: "ogretmen",
@@ -787,6 +2209,52 @@ const lesson: Lesson<TurkishSpeaker> = {
               },
             ],
           },
+          words: [
+            {
+              word: "Önemli değil",
+              meaning: "it doesn’t matter",
+              parts: [
+                { form: "önem", meaning: "importance" },
+                { form: "-li", meaning: "with, having" },
+                { form: "değil", meaning: "not" },
+              ],
+            },
+            { word: "Hata", meaning: "mistake" },
+            {
+              word: "yapan",
+              meaning: "who makes",
+              parts: [
+                { form: "yap-", meaning: "verb stem: make, do" },
+                { form: "-an", meaning: "who, that" },
+              ],
+            },
+            { word: "öğrenci", meaning: "student" },
+            {
+              word: "öğrenen",
+              meaning: "who learns",
+              parts: [
+                { form: "öğren-", meaning: "verb stem: learn" },
+                { form: "-en", meaning: "who, that" },
+              ],
+            },
+            {
+              word: "öğrencidir",
+              meaning: "is a student",
+              parts: [
+                { form: "öğrenci", meaning: "student" },
+                { form: "-dir", meaning: "is, for a general truth" },
+              ],
+            },
+            {
+              word: "Güle güle",
+              meaning: "goodbye, said by the person who stays",
+              parts: [
+                { form: "gül-", meaning: "verb stem: laugh, smile" },
+                { form: "-e", meaning: "while doing" },
+              ],
+              note: "Said twice, it literally means “smiling, smiling”.",
+            },
+          ],
         },
       ],
     },

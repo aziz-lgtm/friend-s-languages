@@ -16,6 +16,7 @@ Getting there takes a lot of good material: dialogs at every level, clear tips, 
 - **The line-by-line translation can be hidden.** Read with the English first, then hide it and test yourself.
 - **Every line is labelled.** A tag shows its level (A1–B2) and the grammar it uses, such as `-(I)yor` or `-mAk istemek`, so learners see the structures they are meeting.
 - **The grammar is one tap away.** Underlined words open a card that explains how the form is built and when to use it. So far only Turkish A1 unit 1 has these cards.
+- **Every line can be taken apart.** “Word by word” lists each word with its meaning, and the stem and endings it is built from. This is also only in Turkish A1 unit 1 so far.
 - **Key words stand out.** Words from the core vocabulary list are in bold.
 - **Audio, once it's recorded.** A lesson shows a player as soon as its recording has been added. There are no recordings yet.
 - **A practice counter** remembers how many times you've studied each lesson, saved in your browser.
@@ -125,7 +126,28 @@ A dialog line from `data/turkish/lessons/a1/unit-1.ts`:
 - `pattern: true` marks a grammar note that is a suffix pattern, shown in a code font.
 - `[square brackets]` mark the words that open a grammar card. Each pair needs one entry in `grammar.points`, in the same order; the build stops if the numbers differ. A line without cards needs neither.
 - A grammar point can have its own `level` when it differs from the level of the line.
+- `words` (left out above) fills the “Word by word” list. It is optional, and follows the order of the line.
 - `speaker` must be one of the language's characters (name, initial and avatar colour, defined once in `characters.ts`). TypeScript rejects a misspelled speaker or an unknown level.
+
+One entry of `words`, for the same line:
+
+```ts
+words: [
+  {
+    word: "konuşuyorsunuz",
+    meaning: "you speak",
+    parts: [
+      { form: "konuş-", meaning: "verb stem: speak" },
+      { form: "-uyor", meaning: "present tense" },
+      { form: "-sunuz", meaning: "personal ending: you, polite or plural" },
+    ],
+  },
+  // …
+],
+```
+
+- `word` is spelled exactly as in the line. The build stops if it isn't there or is out of order. Names without an ending can be left out.
+- `parts` is for words with endings or made of several words. Add a `note` when a sound changes, such as *kitap* → *kitabı*.
 
 All the shapes are defined in [`data/types.ts`](data/types.ts).
 

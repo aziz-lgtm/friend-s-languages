@@ -11,6 +11,7 @@ export const lessonContent = {
   grammarBuild: "How it’s built",
   grammarExample: "Another example",
   close: "Close",
+  wordByWord: "Word by word",
   counterHint: "Tap the button each time you finish the lesson.",
   addOne: "Add one",
   undo: "Undo",
