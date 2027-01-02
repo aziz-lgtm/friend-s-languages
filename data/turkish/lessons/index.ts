@@ -19,6 +19,7 @@ import a2Unit5 from "./a2/unit-5";
 import a2Unit6 from "./a2/unit-6";
 import a2Unit7 from "./a2/unit-7";
 import a2Unit8 from "./a2/unit-8";
+import a2Unit9 from "./a2/unit-9";
 
 export const levels: Level[] = [
   {
@@ -31,6 +32,6 @@ export const levels: Level[] = [
     slug: "a2",
     cefr: "A2",
     description: "Learn with the dialog",
-    lessons: [a2Unit1, a2Unit2, a2Unit3, a2Unit4, a2Unit5, a2Unit6, a2Unit7, a2Unit8],
+    lessons: [a2Unit1, a2Unit2, a2Unit3, a2Unit4, a2Unit5, a2Unit6, a2Unit7, a2Unit8, a2Unit9],
   },
 ];
