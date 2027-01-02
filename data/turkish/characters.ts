@@ -9,6 +9,8 @@
 // gorevli keeps #2f6b66 from earlier lessons; the A2 unit 8 draft used #5a4a30.
 // polis keeps #2c4a7c from earlier lessons; the A2 unit 12 draft used #5a4a30.
 // ogrenci keeps #2f6b66 from earlier lessons; the A2 unit 12 draft used #8a3f6b.
+// gazeteci keeps #2f6b66 from earlier lessons; the A2 unit 13 draft used #5a4a30.
+// garson keeps #2c4a7c from earlier lessons; the A2 unit 13 draft used #8a3f6b.
 import type { Speaker } from "@/data/types";
 
 export const characters = {
@@ -33,6 +35,7 @@ export const characters = {
   garson: { name: "Garson", initial: "G", color: "#2c4a7c" },
   gazeteci: { name: "Gazeteci", initial: "G", color: "#2f6b66" },
   gorevli: { name: "Görevli", initial: "G", color: "#2f6b66" },
+  gozetmen: { name: "Gözetmen", initial: "G", color: "#8a3f6b" },
   halit: { name: "Halit", initial: "H", color: "#2c4a7c" },
   hasan: { name: "Hasan", initial: "H", color: "#b5541c" },
   hemsire: { name: "Hemşire", initial: "H", color: "#6b3f7a" },
