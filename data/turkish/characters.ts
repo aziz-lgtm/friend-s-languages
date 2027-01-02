@@ -3,8 +3,9 @@
 // satici (the seller) has had different avatar colours: teal (#2f6b66)
 // in A1 units 3 and 8, blue (#2c4a7c) in unit 10, and orange (#b5541c) in the
 // A2 unit 6 draft. It now uses teal everywhere.
-// doktor is teal in A1 unit 4; the A2 unit 3 draft made it blue (#2c4a7c). It stays teal.
+// doktor is teal in A1 unit 4; the A2 unit 3 and 7 drafts made it blue (#2c4a7c). It stays teal.
 // lukas is teal in A1 unit 7; the A2 unit 4 draft made him blue (#2c4a7c). He stays teal.
+// sunucu is blue in A2 unit 2; the A2 unit 7 draft made it teal (#2f6b66). It stays blue.
 import type { Speaker } from "@/data/types";
 
 export const characters = {
@@ -26,6 +27,7 @@ export const characters = {
   garson: { name: "Garson", initial: "G", color: "#2c4a7c" },
   gazeteci: { name: "Gazeteci", initial: "G", color: "#2f6b66" },
   gorevli: { name: "Görevli", initial: "G", color: "#2f6b66" },
+  halit: { name: "Halit", initial: "H", color: "#2c4a7c" },
   hemsire: { name: "Hemşire", initial: "H", color: "#6b3f7a" },
   itfaiyeci: { name: "İtfaiyeci", initial: "İ", color: "#b5541c" },
   ivan: { name: "Ivan", initial: "I", color: "#2f6b66" },
@@ -44,6 +46,7 @@ export const characters = {
   sekreter: { name: "Sekreter", initial: "S", color: "#2c4a7c" },
   sunucu: { name: "Sunucu", initial: "S", color: "#2c4a7c" },
   tamirci: { name: "Tamirci", initial: "T", color: "#2c4a7c" },
+  yonetmen: { name: "Yönetmen", initial: "Y", color: "#b5541c" },
   zehra: { name: "Zehra", initial: "Z", color: "#b4447a" },
 } satisfies Record<string, Speaker>;
 
