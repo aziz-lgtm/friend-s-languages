@@ -1,7 +1,8 @@
 // The speakers in the Turkish lessons
 //
-// satici (the seller) had two avatar colours on the old pages: teal (#2f6b66)
-// in A1 units 3 and 8, blue (#2c4a7c) in unit 10. It now uses teal everywhere.
+// satici (the seller) has had different avatar colours: teal (#2f6b66)
+// in A1 units 3 and 8, blue (#2c4a7c) in unit 10, and orange (#b5541c) in the
+// A2 unit 6 draft. It now uses teal everywhere.
 // doktor is teal in A1 unit 4; the A2 unit 3 draft made it blue (#2c4a7c). It stays teal.
 // lukas is teal in A1 unit 7; the A2 unit 4 draft made him blue (#2c4a7c). He stays teal.
 import type { Speaker } from "@/data/types";
@@ -10,8 +11,11 @@ export const characters = {
   yusuf: { name: "Yusuf", initial: "Y", color: "#c9a24b", textColor: "#2b1b12", learner: true },
   anne: { name: "Anne", initial: "A", color: "#8c0a13" },
   baba: { name: "Baba", initial: "B", color: "#5a4a30" },
+  babaanne: { name: "Babaanne", initial: "B", color: "#8a3f6b" },
+  bankaci: { name: "Bankacı", initial: "B", color: "#2c4a7c" },
   buyukanne: { name: "Büyükanne", initial: "B", color: "#8a3f6b" },
   ciftci: { name: "Çiftçi", initial: "Ç", color: "#2f6b66" },
+  dede: { name: "Dede", initial: "D", color: "#2c4a7c" },
   defne: { name: "Defne", initial: "D", color: "#8a3f6b" },
   dinleyici: { name: "Dinleyici", initial: "D", color: "#2f6b66" },
   doktor: { name: "Doktor", initial: "D", color: "#2f6b66" },
@@ -24,6 +28,7 @@ export const characters = {
   gorevli: { name: "Görevli", initial: "G", color: "#2f6b66" },
   hemsire: { name: "Hemşire", initial: "H", color: "#6b3f7a" },
   itfaiyeci: { name: "İtfaiyeci", initial: "İ", color: "#b5541c" },
+  ivan: { name: "Ivan", initial: "I", color: "#2f6b66" },
   kaan: { name: "Kaan", initial: "K", color: "#2c4a7c" },
   kadin: { name: "Kadın", initial: "K", color: "#6b3f7a" },
   komsu: { name: "Komşu", initial: "K", color: "#2f6b66" },
