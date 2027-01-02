@@ -104,6 +104,7 @@ export type Scene<S extends string = string> = {
 export type Line<S extends string = string> = {
   /** Key into the language's characters */
   speaker: S;
+  /** [Square brackets] mark the words that open a grammar card, one pair for each of grammar.points, in order */
   text: string;
   translation: string;
   grammar: GrammarTag;
@@ -115,6 +116,22 @@ export type GrammarTag = {
   note: string;
   /** True when the note is a suffix pattern such as "-(I)yor", shown in a code font */
   pattern?: boolean;
+  /** Grammar cards for the words in [square brackets] in the line's text */
+  points?: GrammarPoint[];
+};
+
+/** What a grammar card says. It explains the grammar; the line already has its own translation. */
+export type GrammarPoint = {
+  /** The grammar's name, e.g. "Past tense: -DI" */
+  title: string;
+  /** Only when it differs from the level of the line, e.g. an A1 ending in a B2 line */
+  level?: CefrLevel;
+  /** The form taken apart, e.g. "al- (get) + -dı (past) + -nız (you)" */
+  build: string;
+  /** The rule: when to use it and how it changes */
+  explanation: string;
+  /** A new sentence with the same grammar */
+  example: { text: string; translation: string };
 };
 
 export type SkillSlug = "pronunciation" | "reading" | "writing" | "listening";
