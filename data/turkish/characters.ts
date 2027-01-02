@@ -11,6 +11,9 @@
 // ogrenci keeps #2f6b66 from earlier lessons; the A2 unit 12 draft used #8a3f6b.
 // gazeteci keeps #2f6b66 from earlier lessons; the A2 unit 13 draft used #5a4a30.
 // garson keeps #2c4a7c from earlier lessons; the A2 unit 13 draft used #8a3f6b.
+// hemsire keeps #6b3f7a from earlier lessons; the A2 unit 14 draft used #8a3f6b.
+// babaanne keeps #8a3f6b from earlier lessons; the A2 unit 14 draft used #5a4a30.
+// dede keeps #2c4a7c from earlier lessons; the A2 unit 14 draft used #5a4a30.
 import type { Speaker } from "@/data/types";
 
 export const characters = {
@@ -39,12 +42,14 @@ export const characters = {
   halit: { name: "Halit", initial: "H", color: "#2c4a7c" },
   hasan: { name: "Hasan", initial: "H", color: "#b5541c" },
   hemsire: { name: "Hemşire", initial: "H", color: "#6b3f7a" },
+  hostes: { name: "Hostes", initial: "H", color: "#8a3f6b" },
   itfaiyeci: { name: "İtfaiyeci", initial: "İ", color: "#b5541c" },
   ivan: { name: "Ivan", initial: "I", color: "#2f6b66" },
   kaan: { name: "Kaan", initial: "K", color: "#2c4a7c" },
   kadin: { name: "Kadın", initial: "K", color: "#6b3f7a" },
   kadir: { name: "Kadir", initial: "K", color: "#b5541c" },
   komsu: { name: "Komşu", initial: "K", color: "#2f6b66" },
+  kuyumcu: { name: "Kuyumcu", initial: "K", color: "#b5541c" },
   lukas: { name: "Lukas", initial: "L", color: "#2f6b66" },
   memur: { name: "Memur", initial: "M", color: "#2f6b66" },
   mina: { name: "Mina", initial: "M", color: "#6b3f7a" },
