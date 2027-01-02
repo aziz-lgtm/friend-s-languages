@@ -108,6 +108,19 @@ export type Line<S extends string = string> = {
   text: string;
   translation: string;
   grammar: GrammarTag;
+  /** The line taken apart word by word, in the order of the line. Names can be left out */
+  words?: Word[];
+};
+
+/** A word or set phrase of a line, e.g. "Okulda" */
+export type Word = {
+  /** Exactly as in the line */
+  word: string;
+  meaning: string;
+  /** The stem and endings it is built from, e.g. { form: "-da", meaning: "place ending: in, at" } */
+  parts?: { form: string; meaning: string }[];
+  /** A sound change or something else worth knowing */
+  note?: string;
 };
 
 /** The level and grammar point of a line, e.g. { level: "A1", note: "-(I)yor", pattern: true } */

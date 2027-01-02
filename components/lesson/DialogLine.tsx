@@ -1,6 +1,7 @@
 import type { Line, Speaker } from "@/data/types";
 import GrammarTag from "./GrammarTag";
 import LineText from "./LineText";
+import WordByWord from "./WordByWord";
 
 type DialogLineProps = {
   line: Line;
@@ -41,6 +42,7 @@ export default function DialogLine({ line, speaker, languageCode }: DialogLinePr
           {line.translation}
         </div>
         <GrammarTag grammar={line.grammar} />
+        {line.words && <WordByWord words={line.words} text={line.text} languageCode={languageCode} />}
       </div>
     </li>
   );
