@@ -15,6 +15,7 @@ Getting there takes a lot of good material: dialogs at every level, clear tips, 
 - **A story, not a word list.** Each lesson is a dialog between recurring characters, so learners follow people they know from lesson to lesson.
 - **The line-by-line translation can be hidden.** Read with the English first, then hide it and test yourself.
 - **Every line is labelled.** A tag shows its level (A1–B2) and the grammar it uses, such as `-(I)yor` or `-mAk istemek`, so learners see the structures they are meeting.
+- **The grammar is one tap away.** Underlined words open a card that explains how the form is built and when to use it. So far only Turkish A1 unit 1 has these cards.
 - **Key words stand out.** Words from the core vocabulary list are in bold.
 - **Audio, once it's recorded.** A lesson shows a player as soon as its recording has been added. There are no recordings yet.
 - **A practice counter** remembers how many times you've studied each lesson, saved in your browser.
@@ -97,25 +98,33 @@ public/audio/turkish/a1/…    lesson recordings (mp3)
 
 ### A lesson as data
 
-Two dialog lines from `data/turkish/lessons/a1/unit-1.ts`:
+A dialog line from `data/turkish/lessons/a1/unit-1.ts`:
 
 ```ts
 {
-  speaker: "yusuf",
-  text: "**İyiyim**, **teşekkür ederim**. Benim **ismim** Yusuf. **Bu** da nişanlım Elif.",
-  translation: "I’m fine, thank you. My name is Yusuf. And this is my fiancée, Elif.",
-  grammar: { level: "A1", note: "possessives" },
-},
-{
   speaker: "ogretmen",
-  text: "Yusuf Bey, **nerede** Türkçe **konuşuyorsunuz**?",
+  text: "Yusuf Bey, **nerede** Türkçe [**konuşuyorsunuz**]?",
   translation: "Yusuf Bey, where do you speak Turkish?",
-  grammar: { level: "A1", note: "-(I)yor", pattern: true },
+  grammar: {
+    level: "A1",
+    note: "-(I)yor",
+    pattern: true,
+    points: [
+      {
+        title: "Present tense: -(I)yor",
+        build: "konuş- (speak) + -uyor (present) + -sunuz (you)",
+        explanation: "**-(I)yor** is for what is happening now and for what you do regularly these days. Its first vowel matches the verb: **alıyor**, **geliyor**, **konuşuyor**, **gülüyor**. The **-yor** part never changes. If the verb ends in **a** or **e**, that vowel narrows: **başla-** → **başlıyor**.",
+        example: { text: "Her gün Türkçe çalış**ıyorum**.", translation: "I study Turkish every day." },
+      },
+    ],
+  },
 },
 ```
 
 - `**double asterisks**` mark core vocabulary and are rendered in bold.
 - `pattern: true` marks a grammar note that is a suffix pattern, shown in a code font.
+- `[square brackets]` mark the words that open a grammar card. Each pair needs one entry in `grammar.points`, in the same order; the build stops if the numbers differ. A line without cards needs neither.
+- A grammar point can have its own `level` when it differs from the level of the line.
 - `speaker` must be one of the language's characters (name, initial and avatar colour, defined once in `characters.ts`). TypeScript rejects a misspelled speaker or an unknown level.
 
 All the shapes are defined in [`data/types.ts`](data/types.ts).
@@ -181,7 +190,7 @@ Every contribution moves the mission forward, big or small.
 ### Ways to help
 
 - **Write content.** New dialogs, more levels, or tips for Reading, Writing and Listening (those pages are waiting).
-- **Check the language.** Fix translations, grammar labels or unnatural phrasing. Native speakers and teachers are especially welcome.
+- **Check the language.** Fix translations, grammar labels, grammar cards or unnatural phrasing. Native speakers and teachers are especially welcome.
 - **Record audio.** Narrate a dialog so learners can listen along.
 - **Bring a new language.** Start with a few dialogs and the language entry.
 - **Write code.** Fix a bug, pick up an [open issue](https://github.com/aziz-lgtm/friend-s-languages/issues), or improve accessibility and design.
@@ -208,6 +217,7 @@ Every contribution moves the mission forward, big or small.
 - Write dialogs the way people really talk, not textbook sentences.
 - Every line needs a translation and a grammar tag with its CEFR level (A1, A2, B1 or B2).
 - Mark core vocabulary in bold with `**…**`.
+- A grammar card explains the grammar and doesn't repeat the line's translation. Give each ending a card the first time it appears in a lesson.
 - Keep characters consistent with earlier lessons in the same series.
 
 ## License

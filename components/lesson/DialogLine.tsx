@@ -1,15 +1,17 @@
 import type { Line, Speaker } from "@/data/types";
-import RichText from "@/components/ui/RichText";
 import GrammarTag from "./GrammarTag";
+import LineText from "./LineText";
 
 type DialogLineProps = {
   line: Line;
   speaker: Speaker;
+  /** Language of the lesson, e.g. "tr" */
+  languageCode: string;
 };
 
 // One line of the dialog: avatar, then a bubble with the name, the line, its English and its grammar tag.
 // The learner (Yusuf) speaks from the right.
-export default function DialogLine({ line, speaker }: DialogLineProps) {
+export default function DialogLine({ line, speaker, languageCode }: DialogLineProps) {
   const fromRight = speaker.learner === true;
 
   return (
@@ -33,7 +35,7 @@ export default function DialogLine({ line, speaker }: DialogLineProps) {
       >
         <span className="mb-0.5 block text-[0.8rem] font-semibold leading-normal text-lang-dark">{speaker.name}</span>
         <div>
-          <RichText text={line.text} strongClassName="font-semibold" />
+          <LineText text={line.text} grammar={line.grammar} languageCode={languageCode} />
         </div>
         <div lang="en" className="mt-1.5 text-[0.88rem] leading-[1.6] text-soft-text in-data-[english=hidden]:hidden">
           {line.translation}

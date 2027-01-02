@@ -22,7 +22,7 @@ export default function Scene({ scene, language }: SceneProps) {
         {scene.lines.map((line, index) => {
           const speaker = language.characters[line.speaker];
           if (!speaker) throw new Error(`Unknown speaker "${line.speaker}" in scene "${scene.title}"`);
-          return <DialogLine key={index} line={line} speaker={speaker} />;
+          return <DialogLine key={index} line={line} speaker={speaker} languageCode={language.code} />;
         })}
       </ol>
     </section>
