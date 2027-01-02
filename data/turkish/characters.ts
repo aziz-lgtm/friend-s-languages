@@ -7,6 +7,8 @@
 // lukas is teal in A1 unit 7; the A2 unit 4 draft made him blue (#2c4a7c). He stays teal.
 // sunucu is blue in A2 unit 2; the A2 unit 7 draft made it teal (#2f6b66). It stays blue.
 // gorevli keeps #2f6b66 from earlier lessons; the A2 unit 8 draft used #5a4a30.
+// polis keeps #2c4a7c from earlier lessons; the A2 unit 12 draft used #5a4a30.
+// ogrenci keeps #2f6b66 from earlier lessons; the A2 unit 12 draft used #8a3f6b.
 import type { Speaker } from "@/data/types";
 
 export const characters = {
@@ -46,6 +48,7 @@ export const characters = {
   mudur: { name: "Müdür", initial: "M", color: "#2c4a7c" },
   ogrenci: { name: "Öğrenci", initial: "Ö", color: "#2f6b66" },
   ogretmen: { name: "Öğretmen", initial: "Ö", color: "#2f6b66" },
+  papagan: { name: "Papağan", initial: "P", color: "#2e7d32" },
   patron: { name: "Patron", initial: "P", color: "#2c4a7c" },
   polis: { name: "Polis", initial: "P", color: "#2c4a7c" },
   profesor: { name: "Profesör", initial: "P", color: "#2c4a7c" },
@@ -57,6 +60,7 @@ export const characters = {
   selin: { name: "Selin", initial: "S", color: "#8a3f6b" },
   sunucu: { name: "Sunucu", initial: "S", color: "#2c4a7c" },
   tamirci: { name: "Tamirci", initial: "T", color: "#2c4a7c" },
+  temel: { name: "Temel", initial: "T", color: "#b5541c" },
   usta: { name: "Usta", initial: "U", color: "#b5541c" },
   yonetmen: { name: "Yönetmen", initial: "Y", color: "#b5541c" },
   zehra: { name: "Zehra", initial: "Z", color: "#b4447a" },
