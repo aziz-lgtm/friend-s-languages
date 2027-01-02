@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LanguageHero from "@/components/language/LanguageHero";
 import { languageContent } from "@/components/language/content";
 import UnitList from "@/components/level/UnitList";
+import BackLink from "@/components/ui/BackLink";
 import PageShell from "@/components/ui/PageShell";
 import { requireLanguage, requireLevel } from "@/lib/page-data";
 
@@ -28,7 +29,10 @@ export default async function LevelPage({ params }: PageProps<"/[language]/[leve
   const { language, level } = await loadLevel(params);
 
   return (
-    <PageShell footer={languageContent.footer(language.name)}>
+    <PageShell
+      back={<BackLink href={`/${language.slug}`} label={languageContent.title(language.name)} />}
+      footer={languageContent.footer(language.name)}
+    >
       {/* Same heading as the language page, as on the old site */}
       <LanguageHero language={language} eyebrow={language.tagline} title={languageContent.title(language.name)} />
       <UnitList language={language} level={level} />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languageContent } from "@/components/language/content";
 import AudioPlayer from "@/components/lesson/AudioPlayer";
 import EnglishToggle from "@/components/lesson/EnglishToggle";
 import LessonBanner from "@/components/lesson/LessonBanner";
@@ -7,6 +8,7 @@ import LessonNote from "@/components/lesson/LessonNote";
 import LessonShell from "@/components/lesson/LessonShell";
 import LessonStory from "@/components/lesson/LessonStory";
 import { lessonContent } from "@/components/lesson/content";
+import BackLink from "@/components/ui/BackLink";
 import { requireLanguage, requireLesson, requireLevel } from "@/lib/page-data";
 import { hasRecording } from "@/lib/recordings";
 
@@ -43,7 +45,15 @@ export default async function LessonPage({ params }: PageProps<"/[language]/[lev
       {hasRecording(audioSrc) && (
         <AudioPlayer src={audioSrc} label={language.ui.listen} unsupported={language.ui.audioUnsupported} />
       )}
-      <EnglishToggle intro={<LessonNote note={lesson.note} />}>
+      <EnglishToggle
+        back={
+          <BackLink
+            href={`/${language.slug}/${level.slug}`}
+            label={languageContent.levelTitle(language.name, level.slug)}
+          />
+        }
+        intro={<LessonNote note={lesson.note} />}
+      >
         <LessonStory language={language} lesson={lesson} />
       </EnglishToggle>
       <LessonCounter counterKey={lesson.counterKey} title={language.ui.counterTitle} />

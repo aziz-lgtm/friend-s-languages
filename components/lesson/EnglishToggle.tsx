@@ -4,22 +4,25 @@ import { useState, type ReactNode } from "react";
 import { lessonContent } from "./content";
 
 type EnglishToggleProps = {
+  /** Back button, left of the toggle */
+  back: ReactNode;
   /** Shown above the button (the lesson note) */
   intro: ReactNode;
   /** Shown below the button (the story) */
   children: ReactNode;
 };
 
-// Sticky "Hide English / Show English" button between the note and the story.
+// Sticky bar between the note and the story: the back button and "Hide English / Show English".
 // English parts inside carry in-data-[english=hidden]:hidden, so hiding them is pure CSS.
-export default function EnglishToggle({ intro, children }: EnglishToggleProps) {
+export default function EnglishToggle({ back, intro, children }: EnglishToggleProps) {
   const [hidden, setHidden] = useState(false);
 
   return (
     // "contents" adds no box, so the button stays sticky through the whole lesson card
     <div data-english={hidden ? "hidden" : "shown"} className="contents">
       {intro}
-      <div className="pointer-events-none sticky top-3 z-2 mx-8 mt-5.5 flex justify-center max-sm:mx-4 max-sm:mt-5">
+      <div className="pointer-events-none sticky top-3 z-2 mx-8 mt-5.5 flex justify-center gap-2.5 max-sm:mx-4 max-sm:mt-5">
+        {back}
         <button
           type="button"
           lang="en"
