@@ -185,5 +185,5 @@ tsconfig.json, eslint.config.mjs, package.json
 - **Routes are per language** (`/[language]/…`), so a second language is added through data, not new page files.
 - **Nav:** Home and Turkish Lessons. Each new language adds a link.
 - **Tips:** only Pronunciation & Speaking has content. Reading, Writing and Listening show a "coming soon" page until their content exists.
-- **Audio:** the player points at `public/audio/turkish/<level>/<file>.mp3`. The mp3 files still need to be added.
+- **Audio:** a lesson shows its player only when `public/audio/<language>/<level>/<file>.mp3` exists. There are no recordings yet.
 - **Avatar colours:** the shop seller (`satici`) used two colours on the old pages (teal in A1 units 3 and 8, blue in unit 10); it is teal everywhere now.

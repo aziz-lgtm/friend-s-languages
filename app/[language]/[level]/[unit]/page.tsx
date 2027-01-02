@@ -8,6 +8,7 @@ import LessonShell from "@/components/lesson/LessonShell";
 import LessonStory from "@/components/lesson/LessonStory";
 import { lessonContent } from "@/components/lesson/content";
 import { requireLanguage, requireLesson, requireLevel } from "@/lib/page-data";
+import { hasRecording } from "@/lib/recordings";
 
 // One page per lesson: every level and unit of each language (the language comes from the parent layout)
 export function generateStaticParams({ params }: { params: { language: string } }) {
@@ -33,15 +34,15 @@ export async function generateMetadata({ params }: PageProps<"/[language]/[level
 
 export default async function LessonPage({ params }: PageProps<"/[language]/[level]/[unit]">) {
   const { language, level, lesson } = await loadLesson(params);
+  const audioSrc = lessonContent.audioSrc(language.slug, level.slug, lesson.audio);
 
   return (
     <LessonShell footer={language.series.footer} languageCode={language.code}>
       <LessonBanner language={language} lesson={lesson} />
-      <AudioPlayer
-        src={lessonContent.audioSrc(language.slug, level.slug, lesson.audio)}
-        label={language.ui.listen}
-        unsupported={language.ui.audioUnsupported}
-      />
+      {/* No player until the lesson's recording has been added */}
+      {hasRecording(audioSrc) && (
+        <AudioPlayer src={audioSrc} label={language.ui.listen} unsupported={language.ui.audioUnsupported} />
+      )}
       <EnglishToggle intro={<LessonNote note={lesson.note} />}>
         <LessonStory language={language} lesson={lesson} />
       </EnglishToggle>

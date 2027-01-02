@@ -84,7 +84,7 @@ export type Lesson<S extends string = string> = {
   /** Episode number in the series */
   episode: number;
   title: string;
-  /** Audio file name, served from public/audio/<language>/<level>/ */
+  /** The recording's file name in public/audio/<language>/<level>/. The player is hidden until the file exists */
   audio: string;
   /** localStorage key of the practice counter, kept from the old site so counts carry over */
   counterKey: string;
