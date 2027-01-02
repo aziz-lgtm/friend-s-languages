@@ -2,7 +2,7 @@
 
 **Learn a language the way people really speak it, from your first words to B2.**
 
-Koe is a free, open-source website for learning languages through short dialog stories. Every lesson is a scene from everyday life: a first day at school, shopping, a family dinner, a trip. You read along, listen, hide the translation when you're ready, and pick up new words one lesson at a time.
+Koe is a free, open-source website for learning languages through short dialog stories. Every lesson is a scene from everyday life: a first day at school, shopping, a family dinner, a trip. You read along, hide the translation when you're ready, and pick up new words one lesson at a time.
 
 ## The mission
 
@@ -16,7 +16,7 @@ Getting there takes a lot of good material: dialogs at every level, clear tips, 
 - **The line-by-line translation can be hidden.** Read with the English first, then hide it and test yourself.
 - **Every line is labelled.** A tag shows its level (A1–B2) and the grammar it uses, such as `-(I)yor` or `-mAk istemek`, so learners see the structures they are meeting.
 - **Key words stand out.** Words from the core vocabulary list are in bold.
-- **Narrated audio** for every dialog. Recordings are still being added.
+- **Audio, once it's recorded.** A lesson shows a player as soon as its recording has been added. There are no recordings yet.
 - **A practice counter** remembers how many times you've studied each lesson, saved in your browser.
 - **Tips by skill:** Pronunciation & Speaking, Reading, Writing and Listening.
 
@@ -24,7 +24,7 @@ Getting there takes a lot of good material: dialogs at every level, clear tips, 
 
 | Language | Lessons | Tips |
 |---|---|---|
-| Turkish | 12 dialogs from the "Elif ile Yusuf" series (11 in the A1 section, 1 in A2), with grammar from A1 up to B2 | Pronunciation & Speaking (3 tips). Reading, Writing and Listening are waiting for content |
+| Turkish | Dialogs from the "Elif ile Yusuf" series in two sections, A1 and A2, with grammar from A1 up to B2 | Pronunciation & Speaking (3 tips). Reading, Writing and Listening are waiting for content |
 
 ## Project status
 
@@ -81,6 +81,7 @@ lib/
   theme.ts                   applies the saved light/dark theme before the first paint
   page-data.ts               finds the language, level, lesson or skill in a URL, or shows the 404 page
   lesson-count.ts            the practice counter's storage (localStorage, kept in step across tabs)
+  recordings.ts              checks whether a lesson's recording has been added
 data/
   types.ts                   shared types: Language, Lesson, Scene, Line, Tip…
   languages.ts               light list of languages (for the menu)
@@ -130,7 +131,7 @@ Everything below is data. You don't need to touch a component or a route: the bu
    - `slug`: the file name (`"unit-12"`). It becomes the URL `/turkish/a1/unit-12`.
    - `episode`: the episode number in the series, shown under the title.
    - `title`, `note` and the `scenes` with their `lines`. Every line needs a `speaker` from `characters.ts`, a `translation` and a `grammar` tag.
-   - `audio`: the recording's file name, e.g. `"elif-ile-yusuf-yeni-ev.mp3"` (see [Audio](#audio)).
+   - `audio`: the recording's file name, e.g. `"elif-ile-yusuf-yeni-ev.mp3"`. Fill it in even if there is no recording yet (see [Audio](#audio)).
    - `counterKey`: a new, unique key such as `"lesson-count:elif-ile-yusuf-yeni-ev"`. Learners' practice counts are saved under it, so never change it once the lesson is live.
 3. Import the lesson in `data/turkish/lessons/index.ts` and add it to its level's `lessons` list. The list order is the order on the level page.
 4. Run `npm run dev` and open the new page.
@@ -148,6 +149,8 @@ Tips live in `data/turkish/tips/`, one file per skill. To fill one of the empty 
 ### Audio
 
 Recordings go in `public/audio/<language>/<level>/`, named after the lesson's `audio` field. For example, `audio: "elif-ile-yusuf-ilk-ders.mp3"` in `data/turkish/lessons/a1/unit-1.ts` is played from `public/audio/turkish/a1/elif-ile-yusuf-ilk-ders.mp3`. Use MP3, and keep files small (mono, around 64 kbps is plenty for speech).
+
+A lesson without a recording shows no player. Once its file is in place, the player appears after the next `npm run build`, or when you refresh the page in `npm run dev`.
 
 ### A language
 

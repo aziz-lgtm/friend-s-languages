@@ -15,7 +15,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Koe — The place for learning languages",
   description:
-    "Learn languages through short dialog stories with narrated audio.",
+    "Learn languages through short dialog stories.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
