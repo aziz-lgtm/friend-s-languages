@@ -3,6 +3,7 @@
 // satici (the seller) had two avatar colours on the old pages: teal (#2f6b66)
 // in A1 units 3 and 8, blue (#2c4a7c) in unit 10. It now uses teal everywhere.
 // doktor is teal in A1 unit 4; the A2 unit 3 draft made it blue (#2c4a7c). It stays teal.
+// lukas is teal in A1 unit 7; the A2 unit 4 draft made him blue (#2c4a7c). He stays teal.
 import type { Speaker } from "@/data/types";
 
 export const characters = {
@@ -29,8 +30,10 @@ export const characters = {
   mina: { name: "Mina", initial: "M", color: "#6b3f7a" },
   mudur: { name: "Müdür", initial: "M", color: "#2c4a7c" },
   ogretmen: { name: "Öğretmen", initial: "Ö", color: "#2f6b66" },
+  patron: { name: "Patron", initial: "P", color: "#2c4a7c" },
   polis: { name: "Polis", initial: "P", color: "#2c4a7c" },
   rani: { name: "Rani", initial: "R", color: "#8a3f6b" },
+  rehber: { name: "Rehber", initial: "R", color: "#2f6b66" },
   satici: { name: "Satıcı", initial: "S", color: "#2f6b66" },
   sekreter: { name: "Sekreter", initial: "S", color: "#2c4a7c" },
   sunucu: { name: "Sunucu", initial: "S", color: "#2c4a7c" },
