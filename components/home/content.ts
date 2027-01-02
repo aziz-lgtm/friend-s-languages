@@ -1,5 +1,7 @@
 // Text on the home page (the language picker)
 export const homeContent = {
+  /** Name of this page on back buttons */
+  name: "Home",
   eyebrow: "Welcome to Koe",
   title: "The place for learning languages",
   intro:

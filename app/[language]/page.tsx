@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { homeContent } from "@/components/home/content";
 import LanguageHero from "@/components/language/LanguageHero";
 import SectionList from "@/components/language/SectionList";
 import { languageContent } from "@/components/language/content";
+import BackLink from "@/components/ui/BackLink";
 import PageShell from "@/components/ui/PageShell";
 import { requireLanguage } from "@/lib/page-data";
 
@@ -14,7 +16,10 @@ export default async function LanguagePage({ params }: PageProps<"/[language]">)
   const language = requireLanguage((await params).language);
 
   return (
-    <PageShell footer={languageContent.footer(language.name)}>
+    <PageShell
+      back={<BackLink href="/" label={homeContent.name} />}
+      footer={languageContent.footer(language.name)}
+    >
       <LanguageHero language={language} eyebrow={language.tagline} title={languageContent.title(language.name)} />
       <SectionList language={language} />
     </PageShell>

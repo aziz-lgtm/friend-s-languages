@@ -30,8 +30,10 @@ export default async function SkillPage({ params }: PageProps<"/[language]/tips/
   const { language, skill } = await loadSkill(params);
 
   return (
-    <PageShell footer={languageContent.footer(language.name)}>
-      <BackLink href={`/${language.slug}/tips`} label={tipsContent.allTips} />
+    <PageShell
+      back={<BackLink href={`/${language.slug}/tips`} label={tipsContent.allTips} />}
+      footer={languageContent.footer(language.name)}
+    >
       <LanguageHero language={language} eyebrow={`${language.ui.tips} · ${skill.nativeName}`} title={skill.name} />
       <SkillTips language={language} skill={skill} />
     </PageShell>

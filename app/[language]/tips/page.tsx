@@ -16,8 +16,10 @@ export default async function TipsPage({ params }: PageProps<"/[language]/tips">
   const language = requireLanguage((await params).language);
 
   return (
-    <PageShell footer={languageContent.footer(language.name)}>
-      <BackLink href={`/${language.slug}`} label={languageContent.title(language.name)} />
+    <PageShell
+      back={<BackLink href={`/${language.slug}`} label={languageContent.title(language.name)} />}
+      footer={languageContent.footer(language.name)}
+    >
       <LanguageHero language={language} eyebrow={language.ui.tips} title={tipsContent.title} />
       <SkillGrid language={language} />
     </PageShell>
